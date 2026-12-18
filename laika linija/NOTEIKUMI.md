@@ -54,11 +54,9 @@ Katrā sadaļā secība:
 Artefakti un liecības failā jātur **vizuāli un strukturāli nodalīti** (nevis sajaukti vienā
 plūsmā) — piemēram, divas sadaļas "Artefakti" un "Liecības", katra ar saviem 3 apakšblokiem.
 
-## Obligāts `cardData` JSON bloks (lai darbotos galvenās lapas kartītes)
+## Obligāts `cardData` JSON bloks
 
-`demokratija.html` laika skalā katram gadam rāda 6 kartītes (3 artefakti + 3 liecības), kas
-attēlu/tekstu ielādē tieši no `laika linija/<gads>.html`, izmantojot `fetch()`. Lai tas strādātu,
-**katra gada failā tieši pirms `</body>` jābūt šādam blokam** (skat. `1817.html` kā paraugu):
+Katram gada failam tieši pirms `</body>` jāsatur šāds bloks (skat. `1817.html` kā paraugu):
 
 ```html
 <script type="application/json" id="cardData">
@@ -85,8 +83,10 @@ attēlu/tekstu ielādē tieši no `laika linija/<gads>.html`, izmantojot `fetch(
 - `caption`/`excerpt` jābūt īsam (derīgs kartītes priekšskatījumam, ne pilns raksts) — pilns
   izklāsts paliek pašā HTML lapas saturā.
 
-## Nākamais solis pēc faila izveides
+`laika-skala.html` izvēlētā gada failu ielādē tieši, nolasa tā `cardData` bloku un attēlo kartītes.
+Jaunu gadu pievienojot, nav jāmaina `laika-skala.html` — pietiek izveidot gada HTML failu ar derīgu
+`cardData` bloku.
 
-Kad `laika linija/<gads>.html` ir izveidots, pārbaudīts un satur `cardData` bloku, galvenās lapas
-kartītes to atradīs automātiski — **nekas papildus `demokratija.html` nav jāmaina**. Ja fails
-neeksistē vai neielādējas, attiecīgā gada kartītes paliek kā pagaidu/neizpētīts stāvoklis.
+Laika skala jāatver caur HTTP/HTTPS (piemēram, vietējo tīmekļa serveri), jo pārlūkprogrammas
+drošības ierobežojumi liedz `fetch()` ielādēt blakus failus, ja lapa atvērta ar `file://`.
+Ja attiecīgā gada fails vēl nav izveidots, laika skalā redzami vietturi.

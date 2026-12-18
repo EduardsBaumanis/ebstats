@@ -52,6 +52,7 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <h3>Artefakti un liecības</h3>
 <p class="desc">Trīs sabiedrības slāņi izvēlētajā gadā — parastais strādnieks/zemnieks, vidusslānis un sabiedrības 1%. Kartītes ielādē reālu saturu no izpētītiem gadiem; pārējie gadi vēl gaida izpēti.</p>
 <div id="artifacts" class="yr-cols"></div>
+<p class="note" id="artifactStatus" role="status" aria-live="polite"></p>
 </div>
 </section>
 </main>
@@ -94,46 +95,91 @@ function renderStrip(){
   });
 }
 const artifacts=document.getElementById('artifacts');
+const artifactStatus=document.getElementById('artifactStatus');
 const CLASSES=['Latvietis parastais','Latvietis vidusslānis','Latvietis 1%'];
-/* Katra izpētītā gada saturs (sk. laika linija/NOTEIKUMI.md). Tā pati informācija, kas glabājas
-   attiecīgā laika linija/<gads>.html faila "cardData" blokā — dublēta šeit, jo pārlūks file://
-   lapās bloķē fetch()/XHR uz citiem lokāliem failiem (CORS), tāpēc dinamiska ielāde no ārējā
-   faila šeit nestrādātu bez servera. Pievienojot jaunu izpētītu gadu, ieraksts jāpievieno abās
-   vietās. */
-const YEAR_DATA={
-1817:{artifacts:[
-  {img:"https://openvirtualworlds.org/omeka/files/original/15/792/IMG_0080.jpg",caption:"Tradicionāla Kurzemes zemnieku sēta ar salmu jumtu (Rucava, \"Vecķērves\"). Ēka celta ap 1840.–1850. g., bet pārstāv to pašu sadzīves veidu, kāds bija arī 1817. gadā.",conf:"verified"},
-  {img:"https://upload.wikimedia.org/wikipedia/commons/f/f7/Bm05120am.jpg",caption:"Johans Frīdrihs fon Reke — Kurzemes Literatūras un mākslas biedrības (dib. 1817) dibinātājs. Vācbaltietis — 1817. g. atsevišķa etniski latviska vidusslāņa Jelgavā praktiski nebija.",conf:"verified"},
-  {img:"https://upload.wikimedia.org/wikipedia/commons/b/be/Alexander_I_by_Fran%C3%A7ois_G%C3%A9rard.jpg",caption:"Cars Aleksandrs I, portrets gleznots tieši 1817. gadā — tajā pašā gadā apstiprināja Kurzemes zemnieku likumu.",conf:"verified"}
-],testimonies:[
-  {excerpt:"\"...kalpone reti maksā vairāk par 10 rubļiem, bet bērns — aptuveni 4 rubļus.\" — A. Hupels apraksta zemnieku stāvokli tieši pirms 1817./1819. g. reformas.",conf:"verified"},
-  {excerpt:"1817. gada 7. aprīlī Jelgavā nodibināta Kurzemes Literatūras un mākslas biedrība (127 biedri) — vidusslāņa pozīcijas tolaik ieņēma gandrīz tikai vācbaltieši, nevis etniskie latvieši.",conf:"verified"},
-  {excerpt:"\"Taisnīgums zemniekiem netiks sasniegts, ja katrs kungs tiks atzīts par viņu vienīgo tiesnesi.\" — cars Aleksandrs I vēstulē landrātam Frīdriham fon Sīversam, par zemnieku tiesu reformu.",conf:"verified"}
-]}
-};
-function confDot(conf){return '<span class="conf-dot '+(conf==='verified'?'verified':conf==='unverified'?'unverified':'none')+'"></span>';}
 function buildCard(kickerLabel,item,href){
   const hasLink=!!(href&&item&&item.conf!=='none');
   const el=document.createElement(hasLink?'a':'div');
   el.className='yr-card'+(item?'':' placeholder');
   if(hasLink){el.href=href;el.target='_blank';el.rel='noopener';}
-  const thumb=item&&item.img?'<img class="thumb" src="'+item.img+'" alt="" loading="lazy">':'<div class="thumb-ph">'+(item?'“ ”':'?')+'</div>';
-  const txt=item?(item.caption||item.excerpt||''):'Šis gads vēl nav izpētīts — koncepta vietturis.';
-  el.innerHTML=thumb+'<div class="body"><div class="kicker">'+kickerLabel+(item?confDot(item.conf):'')+'</div><div class="txt">'+txt+'</div></div>';
+  if(item&&item.img){
+    const img=document.createElement('img');
+    img.className='thumb';img.src=item.img;img.alt='';img.loading='lazy';
+    el.appendChild(img);
+  }else{
+    const thumb=document.createElement('div');
+    thumb.className='thumb-ph';thumb.textContent=item?'“ ”':'?';
+    el.appendChild(thumb);
+  }
+  const body=document.createElement('div');body.className='body';
+  const kicker=document.createElement('div');kicker.className='kicker';kicker.textContent=kickerLabel;
+  if(item){
+    const dot=document.createElement('span');
+    dot.className='conf-dot '+(item.conf==='verified'?'verified':item.conf==='unverified'?'unverified':'none');
+    kicker.appendChild(dot);
+  }
+  const txt=document.createElement('div');txt.className='txt';
+  txt.textContent=item?(item.caption||item.excerpt||''):'Šis gads vēl nav izpētīts — koncepta vietturis.';
+  body.append(kicker,txt);el.appendChild(body);
   return el;
 }
-function drawArtifacts(){
-  const data=YEAR_DATA[year]||null;
+function renderArtifacts(data,currentYear){
   artifacts.innerHTML='';
-  const href=data?('laika linija/'+year+'.html'):null;
+  const href='laika linija/'+currentYear+'.html';
   for(let i=0;i<3;i++){
     const col=document.createElement('div');
     const head=document.createElement('div');
     head.className='yr-col-head';head.textContent=CLASSES[i];
     col.appendChild(head);
-    col.appendChild(buildCard('Artefakts Nr.'+(i+1),data&&data.artifacts&&data.artifacts[i],href));
-    col.appendChild(buildCard('Liecība Nr.'+(i+1),data&&data.testimonies&&data.testimonies[i],href));
+    col.appendChild(buildCard('Artefakts Nr.'+(i+1),data?data.artifacts[i]:null,href));
+    col.appendChild(buildCard('Liecība Nr.'+(i+1),data?data.testimonies[i]:null,href));
     artifacts.appendChild(col);
+  }
+}
+let artifactRequestId=0,artifactController;
+function setArtifactStatus(message){
+  artifactStatus.textContent=message;
+}
+function parseYearData(html,currentYear){
+  const page=new DOMParser().parseFromString(html,'text/html');
+  const block=page.querySelector('script#cardData[type="application/json"]');
+  if(!block)throw new Error('trūkst cardData bloka');
+  const data=JSON.parse(block.textContent);
+  if(data.year!==currentYear||!Array.isArray(data.artifacts)||data.artifacts.length!==3||
+     !Array.isArray(data.testimonies)||data.testimonies.length!==3){
+    throw new Error('cardData struktūra neatbilst prasītajam gadam');
+  }
+  return data;
+}
+async function drawArtifacts(){
+  const currentYear=year,requestId=++artifactRequestId;
+  if(artifactController)artifactController.abort();
+  artifactController=null;
+  renderArtifacts(null,currentYear);
+  if(location.protocol==='file:'){
+    setArtifactStatus('Priekšskatījumu ielāde nedarbojas, atverot šo lapu ar file://. Atveriet projektu caur lokālu tīmekļa serveri.');
+    return;
+  }
+  artifactController=new AbortController();
+  setArtifactStatus('Ielādē '+currentYear+'. gada datus…');
+  try{
+    const response=await fetch('laika linija/'+currentYear+'.html',{signal:artifactController.signal});
+    if(requestId!==artifactRequestId)return;
+    if(response.status===404){
+      renderArtifacts(null,currentYear);
+      setArtifactStatus(currentYear+'. gada lapa vēl nav pievienota.');
+      return;
+    }
+    if(!response.ok)throw new Error('servera atbilde '+response.status);
+    const data=parseYearData(await response.text(),currentYear);
+    if(requestId!==artifactRequestId)return;
+    renderArtifacts(data,currentYear);
+    setArtifactStatus('');
+  }catch(error){
+    if(error.name==='AbortError'||requestId!==artifactRequestId)return;
+    console.error('Neizdevās ielādēt '+currentYear+'. gada kartītes.',error);
+    renderArtifacts(null,currentYear);
+    setArtifactStatus('Neizdevās ielādēt '+currentYear+'. gada datus: '+error.message);
   }
 }
 function renderAxis(){

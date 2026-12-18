@@ -1,0 +1,30 @@
+:root{--bg:#ffffff;--ink:#1a1a1a;--ink2:#666666;--muted:#878787;--grid:#e7e7e7;--border:rgba(11,11,11,0.12);--neutral:#f2f2f2;
+--c-dl:#257de0;--c-dw:#00b894;--c-x:#ec4647;--c-o:#a8a8a8;--c-n:#6a4ce2;--c-war:#c4c4c4;--c-nazi:#8a6a3c;
+--eth-ru:#e15759;--eth-be:#59a14f;--eth-ua:#d4b106;--eth-pl:#b07aa1;--eth-lt:#ff9da7;--eth-je:#9c755f;--eth-de:#9aa0a6;--eth-ro:#76b7b2;--eth-ee:#f28e2b;--eth-other:#c9c9c9}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--muted:#878787;--grid:#303030;--border:rgba(255,255,255,0.12);--neutral:#262626;
+--c-dl:#338ced;--c-dw:#00a888;--c-x:#eb6263;--c-o:#6a6a6a;--c-n:#9887ef;--c-war:#4a4a4a;--c-nazi:#a9875a;
+--eth-ru:#ff7b7d;--eth-be:#7bc96f;--eth-ua:#f5dd6e;--eth-pl:#cf9ac0;--eth-lt:#ffbac1;--eth-je:#c2967d;--eth-de:#c4c9cd;--eth-ro:#95d1cc;--eth-ee:#f5a855;--eth-other:#525252}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:920px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:26px;font-weight:500;margin:0 0 .5rem}
+h2{font-size:19px;font-weight:500;margin:0 0 .25rem}
+p{margin:.25rem 0 1rem}
+.lead{color:var(--ink2);max-width:720px}
+section{border-top:1px solid var(--border);padding:2rem 0 1rem}
+.desc{color:var(--ink2);font-size:14px;margin-bottom:.75rem}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:.25rem 0 8px;font-size:12px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.chart{position:relative;width:100%}
+label.tg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-bottom:8px;cursor:pointer}
+.seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:transparent;color:var(--ink2);font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--neutral);color:var(--ink);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.sources{font-size:13px;color:var(--ink2)}
+.sources li{margin-bottom:4px}
+.sources a{color:var(--c-dl)}
+.back{display:inline-block;font-size:13px;color:var(--c-dl);margin-bottom:.5rem;text-decoration:none}
+.back:hover{text-decoration:underline}

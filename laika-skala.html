@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laika skala — Latvieši demokrātijā un okupācijā</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+#strip div{cursor:pointer}
+.spotlight{background:linear-gradient(180deg,var(--neutral),var(--bg));border:1px solid var(--border);border-radius:18px;padding:1.5rem 1.5rem 1.75rem;margin-top:1.5rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.spotlight h3{font-size:21px;font-weight:600;margin:0 0 .25rem}
+.spotlight .desc{margin-bottom:1.1rem}
+.yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:680px){.yr-cols{grid-template-columns:1fr}}
+.yr-col-head{font-size:13px;font-weight:600;color:var(--ink);text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+.yr-card{display:block;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.07);text-decoration:none;color:var(--ink);margin-bottom:12px;transition:transform .15s ease,box-shadow .15s ease}
+a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14);border-color:var(--c-dl)}
+.yr-card.placeholder{opacity:.5;cursor:default}
+.yr-card .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--neutral)}
+.yr-card .thumb-ph{width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--neutral);color:var(--muted);font-size:26px}
+.yr-card .body{padding:9px 11px}
+.yr-card .kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--c-dl);font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between;gap:6px}
+.yr-card .kicker .conf-dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:2px}
+.yr-card .conf-dot.verified{background:#1b9e4b}
+.yr-card .conf-dot.unverified{background:#c7960f}
+.yr-card .conf-dot.none{background:var(--muted)}
+.yr-card .txt{font-size:12.5px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Atpakaļ uz galveno lapu</a>
+<h1>Laika skala</h1>
+<label class="tg"><input type="checkbox" id="showAncient"> Rādīt aptuvenus datus kopš 9. gadsimta</label>
+
+<section>
+<p class="desc">Pavelc slīdni vai klikšķini uz laika skalas. Stabiņi rāda vai nu konkrētajā gadā dzīvojošos latviešus, vai cilvēkgadus, kas no skalas sākuma līdz izvēlētajam gadam nodzīvoti zem katra varas veida.</p>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:.5rem 0 12px">
+<div><div id="yr" style="font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums">1959</div><div id="pd" style="font-size:13px;color:var(--ink2)">Padomju okupācija</div></div>
+<div class="seg" role="group" aria-label="Joslu diagrammas režīms"><button id="mSnap" aria-pressed="true">Konkrētais gads</button><button id="mCum" aria-pressed="false">Summā kopš skalas sākuma</button></div>
+</div>
+<div style="position:relative">
+<div id="strip" style="display:flex;width:100%;height:28px;gap:2px"></div>
+<div id="mk" style="position:absolute;top:-4px;height:36px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);pointer-events:none"></div>
+</div>
+<input type="range" id="sl" min="1817" max="2026" step="1" value="1959" aria-label="Gads" style="margin:10px 0 0">
+<div id="axisLabels" style="position:relative;height:16px;font-size:11px;color:var(--ink2);margin-bottom:1.25rem"></div>
+<div class="chart" style="height:250px"><canvas id="c3" role="img" aria-label="Horizontāla joslu diagramma, kas rāda latviešus pēc varas veida izvēlētajā gadā uz slīdņa."></canvas></div>
+<p class="note" id="note3"></p>
+
+<div class="spotlight">
+<h3>Artefakti un liecības</h3>
+<p class="desc">Trīs sabiedrības slāņi izvēlētajā gadā — parastais strādnieks/zemnieks, vidusslānis un sabiedrības 1%. Kartītes ielādē reālu saturu no izpētītiem gadiem; pārējie gadi vēl gaida izpēti.</p>
+<div id="artifacts" class="yr-cols"></div>
+</div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="shared.js"></script>
+<script>
+const yrs=[],SN={},CU={},run=[0,0,0,0];
+let minYear=SERF,cumMax=160;
+function compute(){
+  yrs.length=0;run[0]=run[1]=run[2]=run[3]=0;
+  for(let y=minYear;y<=MAXY;y++){
+    yrs.push(y);const L=at(A.L,y),o=at(A.O,y),w=at(A.W,y),s=st(y);
+    const v=[s==='d'?L:0,w,s==='x'?L:0,o+(s==='o'?L:0)];
+    v.forEach((x,i)=>{run[i]+=x;});
+    SN[y]=v.map(Math.round);CU[y]=run.map(x=>+(x/1000).toFixed(1));
+  }
+  cumMax=Math.ceil((run[0]+run[1]+run[2]+run[3])/1000/10)*10;
+}
+
+const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim();
+const ink=V('--ink'),ink2=V('--ink2'),grid=V('--grid'),surf=V('--bg');
+const C={dl:V('--c-dl'),dw:V('--c-dw'),x:V('--c-x'),o:V('--c-o')};
+
+let mode='snap',year=1959,c3;
+const fmt3=v=>mode==='snap'?(v/1000).toFixed(2)+'M':v.toFixed(1)+'M';
+const lbl={id:'lbl',afterDatasetsDraw(c){const x=c.ctx,d=c.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0)||1;x.save();x.fillStyle=ink;x.font='12px system-ui,sans-serif';x.textBaseline='middle';c.getDatasetMeta(0).data.forEach((b,i)=>{x.fillText(fmt3(d[i])+'  ('+Math.round(100*d[i]/t)+'%)',b.x+6,b.y);});x.restore();}};
+
+const sl=document.getElementById('sl'),mk=document.getElementById('mk'),strip=document.getElementById('strip'),axisLabels=document.getElementById('axisLabels'),bS=document.getElementById('mSnap'),bC=document.getElementById('mCum');
+
+function renderStrip(){
+  strip.innerHTML='';
+  const visible=ERAS.filter(e=>e.e>minYear);
+  visible.forEach((e,i)=>{
+    const s=Math.max(e.s,minYear),div=document.createElement('div');
+    div.style.flex=(e.e-s);div.style.background=colorOf[e.c];div.title=s+'–'+e.e+' '+e.t;
+    if(i===0)div.style.borderRadius='4px 0 0 4px';
+    if(i===visible.length-1)div.style.borderRadius='0 4px 4px 0';
+    strip.appendChild(div);
+  });
+}
+const artifacts=document.getElementById('artifacts');
+const CLASSES=['Latvietis parastais','Latvietis vidusslānis','Latvietis 1%'];
+/* Katra izpētītā gada saturs (sk. laika linija/NOTEIKUMI.md). Tā pati informācija, kas glabājas
+   attiecīgā laika linija/<gads>.html faila "cardData" blokā — dublēta šeit, jo pārlūks file://
+   lapās bloķē fetch()/XHR uz citiem lokāliem failiem (CORS), tāpēc dinamiska ielāde no ārējā
+   faila šeit nestrādātu bez servera. Pievienojot jaunu izpētītu gadu, ieraksts jāpievieno abās
+   vietās. */
+const YEAR_DATA={
+1817:{artifacts:[
+  {img:"https://openvirtualworlds.org/omeka/files/original/15/792/IMG_0080.jpg",caption:"Tradicionāla Kurzemes zemnieku sēta ar salmu jumtu (Rucava, \"Vecķērves\"). Ēka celta ap 1840.–1850. g., bet pārstāv to pašu sadzīves veidu, kāds bija arī 1817. gadā.",conf:"verified"},
+  {img:"https://upload.wikimedia.org/wikipedia/commons/f/f7/Bm05120am.jpg",caption:"Johans Frīdrihs fon Reke — Kurzemes Literatūras un mākslas biedrības (dib. 1817) dibinātājs. Vācbaltietis — 1817. g. atsevišķa etniski latviska vidusslāņa Jelgavā praktiski nebija.",conf:"verified"},
+  {img:"https://upload.wikimedia.org/wikipedia/commons/b/be/Alexander_I_by_Fran%C3%A7ois_G%C3%A9rard.jpg",caption:"Cars Aleksandrs I, portrets gleznots tieši 1817. gadā — tajā pašā gadā apstiprināja Kurzemes zemnieku likumu.",conf:"verified"}
+],testimonies:[
+  {excerpt:"\"...kalpone reti maksā vairāk par 10 rubļiem, bet bērns — aptuveni 4 rubļus.\" — A. Hupels apraksta zemnieku stāvokli tieši pirms 1817./1819. g. reformas.",conf:"verified"},
+  {excerpt:"1817. gada 7. aprīlī Jelgavā nodibināta Kurzemes Literatūras un mākslas biedrība (127 biedri) — vidusslāņa pozīcijas tolaik ieņēma gandrīz tikai vācbaltieši, nevis etniskie latvieši.",conf:"verified"},
+  {excerpt:"\"Taisnīgums zemniekiem netiks sasniegts, ja katrs kungs tiks atzīts par viņu vienīgo tiesnesi.\" — cars Aleksandrs I vēstulē landrātam Frīdriham fon Sīversam, par zemnieku tiesu reformu.",conf:"verified"}
+]}
+};
+function confDot(conf){return '<span class="conf-dot '+(conf==='verified'?'verified':conf==='unverified'?'unverified':'none')+'"></span>';}
+function buildCard(kickerLabel,item,href){
+  const hasLink=!!(href&&item&&item.conf!=='none');
+  const el=document.createElement(hasLink?'a':'div');
+  el.className='yr-card'+(item?'':' placeholder');
+  if(hasLink){el.href=href;el.target='_blank';el.rel='noopener';}
+  const thumb=item&&item.img?'<img class="thumb" src="'+item.img+'" alt="" loading="lazy">':'<div class="thumb-ph">'+(item?'“ ”':'?')+'</div>';
+  const txt=item?(item.caption||item.excerpt||''):'Šis gads vēl nav izpētīts — koncepta vietturis.';
+  el.innerHTML=thumb+'<div class="body"><div class="kicker">'+kickerLabel+(item?confDot(item.conf):'')+'</div><div class="txt">'+txt+'</div></div>';
+  return el;
+}
+function drawArtifacts(){
+  const data=YEAR_DATA[year]||null;
+  artifacts.innerHTML='';
+  const href=data?('laika linija/'+year+'.html'):null;
+  for(let i=0;i<3;i++){
+    const col=document.createElement('div');
+    const head=document.createElement('div');
+    head.className='yr-col-head';head.textContent=CLASSES[i];
+    col.appendChild(head);
+    col.appendChild(buildCard('Artefakts Nr.'+(i+1),data&&data.artifacts&&data.artifacts[i],href));
+    col.appendChild(buildCard('Liecība Nr.'+(i+1),data&&data.testimonies&&data.testimonies[i],href));
+    artifacts.appendChild(col);
+  }
+}
+function renderAxis(){
+  axisLabels.innerHTML='';
+  const minGap=6,pctOf=y=>100*(y-minYear)/(MAXY-minYear);
+  const candidates=[];
+  ERAS.forEach(e=>{if(e.lbl&&e.s>minYear&&e.s<MAXY)candidates.push(e.s);});
+  const shown=[{y:minYear,pct:0,edge:'l'}];
+  candidates.forEach(y=>{
+    const last=shown[shown.length-1],pct=Math.max(pctOf(y),last.pct+minGap);
+    if(pct<=100-minGap)shown.push({y,pct});
+  });
+  shown.push({y:MAXY,pct:100,edge:'r'});
+  shown.forEach(p=>{
+    const sp=document.createElement('span');sp.style.position='absolute';sp.textContent=p.y;
+    if(p.edge==='l')sp.style.left='0';
+    else if(p.edge==='r')sp.style.right='0';
+    else{sp.style.left=p.pct+'%';sp.style.transform='translateX(-50%)';}
+    axisLabels.appendChild(sp);
+  });
+}
+
+function draw3(){
+  document.getElementById('yr').textContent=year;
+  document.getElementById('pd').textContent=per(year);
+  mk.style.left=(100*(year-minYear)/(MAXY-minYear))+'%';
+  c3.data.datasets[0].data=mode==='snap'?SN[year]:CU[year];
+  c3.options.scales.x.max=mode==='snap'?1600:cumMax;
+  c3.update();
+  document.getElementById('note3').textContent=mode==='snap'?'Miljoni latviešu, kas dzīvoja '+year+'. gadā, sadalīti pēc varas veida.':'Miljoni cilvēkgadu no '+minYear+'. līdz '+year+'. gadam (katru gadu dzīvojošo latviešu skaits, summēts).';
+}
+
+function rebuild(my){
+  minYear=my;compute();
+  if(year<minYear)year=minYear;
+  sl.min=minYear;sl.value=year;
+  renderStrip();renderAxis();
+  const tickStep=(MAXY-minYear)>400?100:25;
+
+  if(c3)c3.destroy();
+  c3=new Chart(document.getElementById('c3'),{type:'bar',plugins:[lbl],
+  data:{labels:['Demokrātija, Latvijā','Demokrātija, ārzemēs','Okupācijā','Cita nebrīve'],datasets:[{data:SN[year],backgroundColor:[C.dl,C.dw,C.x,C.o],borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',barThickness:24,minBarLength:2}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:{duration:150},layout:{padding:{right:110}},
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmt3(c.parsed.x)+(mode==='snap'?' latvieši':' cilvēkgadi')}}},
+  scales:{x:{min:0,max:1600,grid:{color:grid},border:{display:false},ticks:{color:ink2,callback:v=>mode==='snap'?(v/1000).toFixed(2)+'M':v+'M'}},y:{grid:{display:false},ticks:{color:ink2}}}}});
+
+  draw3();
+  drawArtifacts();
+}
+
+document.getElementById('showAncient').addEventListener('change',e=>{rebuild(e.target.checked?ANCIENT:SERF);});
+sl.addEventListener('input',e=>{year=+e.target.value;draw3();drawArtifacts();});
+strip.addEventListener('click',e=>{const r=strip.getBoundingClientRect();year=Math.max(minYear,Math.min(MAXY,Math.round(minYear+(MAXY-minYear)*(e.clientX-r.left)/r.width)));sl.value=year;draw3();drawArtifacts();});
+bS.addEventListener('click',()=>{mode='snap';bS.setAttribute('aria-pressed','true');bC.setAttribute('aria-pressed','false');draw3();});
+bC.addEventListener('click',()=>{mode='cum';bC.setAttribute('aria-pressed','true');bS.setAttribute('aria-pressed','false');draw3();});
+
+rebuild(SERF);
+reportHeightToParent();
+</script>
+</body>
+</html>

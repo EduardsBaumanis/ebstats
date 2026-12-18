@@ -103,6 +103,7 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <h3>Artefakti un liecības</h3>
 <p class="desc">Trīs sabiedrības slāņi izvēlētajā gadā — parastais strādnieks/zemnieks, vidusslānis un sabiedrības 1%. Kartītes ielādē reālu saturu no izpētītiem gadiem; pārējie gadi vēl gaida izpēti.</p>
 <div id="artifacts" class="yr-cols"></div>
+<p class="note" id="artifactStatus" role="status" aria-live="polite"></p>
 </div>
 </section>
 
@@ -156,6 +157,19 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 </ul>
 </section>
 
+<section>
+<h2>Latviešu pirktspēja: vēsturiskie tuvinājumi</h2>
+<p class="desc">Vienots algu un patēriņa groza rādītājs visam periodam nav pieejams, tāpēc redzami divi atsevišķi mēri ar atšķirīgām bāzēm.</p>
+<h3 style="font-size:15px;font-weight:500;margin:.8rem 0 .2rem">Reālais IKP uz iedzīvotāju — ilgtermiņa aizstājējrādītājs</h3>
+<p class="desc">Indekss, 2022 = 100. Pirms Latvijas datu sākuma izmantots Maddison datubāzes vēsturiskais PSRS telpas atpakaļrādījums, pārrēķināts, lai 1973. gadā sakristu ar Latvijas aplēsi. Tas raksturo ekonomikas izlaidi uz cilvēku, nevis vidējo algu vai mājsaimniecības patēriņu.</p>
+<div class="chart" style="height:340px"><canvas id="c5" role="img" aria-label="Pirktspējas tuvinājuma līniju grafiks: reālais IKP uz iedzīvotāju kā indekss pret 2022. gadu, ar reģionālu vēsturisko aizstājējrādītāju no 1860. gada un Latvijas datiem no 1973. gada."></canvas></div>
+<p class="note">Pirms 1860. gada datu nav; reģionālais aizstājējrādītājs ir ļoti aptuvens un nav Latvijas algu dati. 1941.–1945. gadā avotā trūkst novērojumu. Retie 1860.–1973. gada reģionālie punkti un 1974.–1979. gada Latvijas punkti ir lineāri interpolēti. Latvijas sērija turpināta ar Pasaules Bankas PPP koriģētā IKP uz iedzīvotāju gada pieauguma attiecībām līdz 2025. gadam; 2026. gadam pilna gada datu vēl nav.</p>
+<h3 style="font-size:15px;font-weight:500;margin:1.2rem 0 .2rem">Dienas algas pirktspēja pamatpārtikas grozā</h3>
+<p class="desc">Indekss, 1929 = 100. Latvijas lauku dienstrādnieku vidējā vīriešu un sieviešu dienas alga dalīta ar vienāda groza — 1 kg rupjmaizes, 1 l piena un 1 kg kartupeļu — cenu.</p>
+<div class="chart" style="height:240px"><canvas id="c6" role="img" aria-label="Līniju grafiks par lauku dienstrādnieku dienas algas pirktspēju trīs produktu pamatpārtikas grozā 1924.–1939. gadā, indekss 1929. gads vienāds ar 100."></canvas></div>
+<p class="note">1922.–1923. gads nav iekļauts, jo cenu sērijā šajos gados cenas vēl norādītas Latvijas rubļos, bet algu sērijā — latos. Šis ir lauku dienstrādnieku, nevis visu Latvijas iedzīvotāju rādītājs. Grozs ir ilustratīvs un neietver mājokli, nodokļus vai citus patēriņa izdevumus.</p>
+</section>
+
 <section class="sources">
 <h2 style="color:var(--ink)">Avoti</h2>
 <ul style="padding-left:1.2rem">
@@ -174,6 +188,9 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <li><a href="https://link.springer.com/chapter/10.1007/978-3-030-51245-3_17">Springer — Latviešu diaspora un emigrācija kopš 2000. gada</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Latvians_in_Russia">Wikipedia — Latvieši Krievijā</a> (1926., 2002., 2010., 2021. gada tautas skaitīšanas)</li>
 <li><a href="https://www.statista.com/statistics/1016235/total-population-latvia-1950-2020/">ANO DESA / Statista — Latvijas iedzīvotāju skaits kopš 1800. gada</a></li>
+<li>Norkus et al., <a href="https://hdl.handle.net/21.12137/SFILNE">Average Daily Wage of Day Agricultural Workers in Latvia, 1919–1939</a> un <a href="https://hdl.handle.net/21.12137/NISDN4">Annual Average Retail Prices of Food in Latvia, 1913–1939</a> (LiDA; CC BY-SA 4.0).</li>
+<li>Our World in Data, <a href="https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database">Maddison Project Database 2023: GDP per capita</a> (Latvija un vēsturiskais reģiona aizstājējrādītājs).</li>
+<li>Pasaules Banka, <a href="https://api.worldbank.org/v2/country/LVA/indicator/NY.GDP.PCAP.PP.KD?format=json">Latvijas IKP uz iedzīvotāju, PPP (nemainīgos 2021. gada starptautiskajos dolāros)</a>.</li>
 </ul>
 </section>
 </main>
@@ -270,12 +287,10 @@ function renderStrip(){
   });
 }
 const artifacts=document.getElementById('artifacts');
+const artifactStatus=document.getElementById('artifactStatus');
 const CLASSES=['Latvietis parastais','Latvietis vidusslānis','Latvietis 1%'];
-/* Katra izpētītā gada saturs (sk. laika linija/NOTEIKUMI.md). Tā pati informācija, kas glabājas
-   attiecīgā laika linija/<gads>.html faila "cardData" blokā — dublēta šeit, jo pārlūks file://
-   lapās bloķē fetch()/XHR uz citiem lokāliem failiem (CORS), tāpēc dinamiska ielāde no ārējā
-   faila šeit nestrādātu bez servera. Pievienojot jaunu izpētītu gadu, ieraksts jāpievieno abās
-   vietās. */
+/* 1817. gada dati ir file:// priekšskatījuma rezerves kopija. Tīmekļa serverī kartītes ielādē
+   no attiecīgā gada lapas cardData bloka, tāpēc jaunam gadam jāpievieno tikai tā gada HTML fails. */
 const YEAR_DATA={
 1817:{artifacts:[
   {img:"https://openvirtualworlds.org/omeka/files/original/15/792/IMG_0080.jpg",caption:"Tradicionāla Kurzemes zemnieku sēta ar salmu jumtu (Rucava, \"Vecķērves\"). Ēka celta ap 1840.–1850. g., bet pārstāv to pašu sadzīves veidu, kāds bija arī 1817. gadā.",conf:"verified"},
@@ -298,10 +313,9 @@ function buildCard(kickerLabel,item,href){
   el.innerHTML=thumb+'<div class="body"><div class="kicker">'+kickerLabel+(item?confDot(item.conf):'')+'</div><div class="txt">'+txt+'</div></div>';
   return el;
 }
-function drawArtifacts(){
-  const data=YEAR_DATA[year]||null;
+function renderArtifacts(data,currentYear){
   artifacts.innerHTML='';
-  const href=data?('laika linija/'+year+'.html'):null;
+  const href=data?('laika linija/'+currentYear+'.html'):null;
   for(let i=0;i<3;i++){
     const col=document.createElement('div');
     const head=document.createElement('div');
@@ -310,6 +324,54 @@ function drawArtifacts(){
     col.appendChild(buildCard('Artefakts Nr.'+(i+1),data&&data.artifacts&&data.artifacts[i],href));
     col.appendChild(buildCard('Liecība Nr.'+(i+1),data&&data.testimonies&&data.testimonies[i],href));
     artifacts.appendChild(col);
+  }
+}
+function parseYearData(html,currentYear){
+  const page=new DOMParser().parseFromString(html,'text/html');
+  const block=page.querySelector('script#cardData[type="application/json"]');
+  if(!block)throw new Error('trūkst cardData bloka');
+  const data=JSON.parse(block.textContent);
+  if(data.year!==currentYear||!Array.isArray(data.artifacts)||data.artifacts.length!==3||
+     !Array.isArray(data.testimonies)||data.testimonies.length!==3){
+    throw new Error('cardData struktūra neatbilst prasītajam gadam');
+  }
+  return data;
+}
+let artifactRequestId=0,artifactController;
+function setArtifactStatus(message){
+  artifactStatus.textContent=message;
+}
+async function drawArtifacts(){
+  const currentYear=year,requestId=++artifactRequestId;
+  if(artifactController)artifactController.abort();
+  artifactController=null;
+  renderArtifacts(null,currentYear);
+  if(location.protocol==='file:'){
+    const data=YEAR_DATA[currentYear]||null;
+    renderArtifacts(data,currentYear);
+    setArtifactStatus(data?'':'Gada priekšskatījumus nevar ielādēt no file://. Atveriet projektu caur lokālu tīmekļa serveri.');
+    return;
+  }
+  artifactController=new AbortController();
+  setArtifactStatus('Ielādē '+currentYear+'. gada datus…');
+  try{
+    const response=await fetch('laika linija/'+currentYear+'.html',{signal:artifactController.signal});
+    if(requestId!==artifactRequestId)return;
+    if(response.status===404){
+      renderArtifacts(null,currentYear);
+      setArtifactStatus(currentYear+'. gada lapa vēl nav pievienota.');
+      return;
+    }
+    if(!response.ok)throw new Error('servera atbilde '+response.status);
+    const data=parseYearData(await response.text(),currentYear);
+    if(requestId!==artifactRequestId)return;
+    renderArtifacts(data,currentYear);
+    setArtifactStatus('');
+  }catch(error){
+    if(error.name==='AbortError'||requestId!==artifactRequestId)return;
+    console.error('Neizdevās ielādēt '+currentYear+'. gada kartītes.',error);
+    renderArtifacts(null,currentYear);
+    setArtifactStatus('Neizdevās ielādēt '+currentYear+'. gada datus: '+error.message);
   }
 }
 function renderAxis(){
@@ -436,6 +498,85 @@ function renderRegionMap(){
   scale.innerHTML='<span>'+lo.toFixed(1)+'%</span><span class="bar" style="background:linear-gradient(90deg,'+loColor+','+hiColor+')"></span><span>'+hi.toFixed(1)+'%</span>';
 }
 renderRegionMap();
+
+const regionalGdpAnchors=[
+  [1860,1525],[1865,1176],[1870,1596],[1875,1328],[1880,1343],[1885,1379],
+  [1890,1380],[1895,1651],[1900,1906],[1905,1935],[1910,2149],[1913,2254],
+  [1915,2216],[1917,1729],[1918,1058],[1919,913],[1920,917],[1921,838],
+  [1922,974],[1925,1776],[1929,2209],[1930,2308],[1935,2971],[1939,3566],
+  [1940,3417],[1946,3049],[1949,4181],[1950,4529],[1955,5281],[1960,6288],
+  [1965,7387],[1970,8886],[1972,8995],[1973,9658]
+];
+const latviaGdp=[
+  [1973,12506],[1980,13739],[1981,13970],[1982,14190],[1983,14376],[1984,14682],
+  [1985,14273],[1986,14539],[1987,14360],[1988,14875],[1989,15661],[1990,15806],
+  [1991,13774.934],[1992,9411.195],[1993,8439.33],[1994,8704.267],[1995,8709.07],
+  [1996,8947.269],[1997,9773.499],[1998,10429.767],[1999,10707.706],[2000,11309.74],
+  [2001,12103.828],[2002,13015.475],[2003,14142.125],[2004,15371.182],[2005,17069.656],
+  [2006,19128.69],[2007,21042.367],[2008,20342.2],[2009,17582.111],[2010,17140.227],
+  [2011,18428],[2012,19970.031],[2013,20581.918],[2014,21168.535],[2015,22179.42],
+  [2016,22913.023],[2017,23893.832],[2018,25039.865],[2019,25858.602],[2020,25453.064],
+  [2021,26738.615],[2022,27220.303]
+];
+const worldBankGdp={2022:37718.7098,2023:37277.7217,2024:37615.0762,2025:38800.5425};
+const interpolatePoints=(points,year)=>{
+  if(year<points[0][0]||year>points[points.length-1][0])return null;
+  for(let i=0;i<points.length-1;i++){
+    const[a,va]=points[i],[b,vb]=points[i+1];
+    if(year>=a&&year<=b)return va+(vb-va)*(year-a)/(b-a);
+  }
+  return points[points.length-1][1];
+};
+const annualYears=Array.from({length:2026-1817+1},(_,i)=>1817+i);
+const regionalBeforeWar=regionalGdpAnchors.filter(p=>p[0]<=1940);
+const regionalAfterWar=regionalGdpAnchors.filter(p=>p[0]>=1946);
+const regional1973=regionalGdpAnchors.find(p=>p[0]===1973)[1];
+const latvia1973=latviaGdp.find(p=>p[0]===1973)[1];
+const latvia2022=latviaGdp.find(p=>p[0]===2022)[1];
+const regionalScale=latvia1973/regional1973;
+const regionalIndex=annualYears.map(y=>{
+  let value=null;
+  if(y>=1860&&y<=1940)value=interpolatePoints(regionalBeforeWar,y);
+  else if(y>=1946&&y<=1973)value=interpolatePoints(regionalAfterWar,y);
+  return value===null?null:+(value*regionalScale/latvia2022*100).toFixed(1);
+});
+const latviaIndex=annualYears.map(y=>{
+  let value;
+  if(y>=1973&&y<=2022)value=interpolatePoints(latviaGdp,y);
+  else if(y>2022&&worldBankGdp[y])value=latvia2022*worldBankGdp[y]/worldBankGdp[2022];
+  else return null;
+  return +(value/latvia2022*100).toFixed(1);
+});
+const basketIndex=[
+  [1924,120.1],[1925,122.7],[1926,128.1],[1927,119.9],[1928,97.9],[1929,100],
+  [1930,148],[1931,111.8],[1932,96.2],[1933,109.4],[1934,138.1],[1935,149.8],
+  [1936,150.9],[1937,173.2],[1938,193.5],[1939,193.9]
+];
+const powerTicks={color:ink2,autoSkip:false,maxRotation:0,callback:function(v){
+  const y=+this.getLabelForValue(v);
+  return [1817,1860,1900,1925,1950,1975,2000,2026].includes(y)?y:'';
+}};
+new Chart(document.getElementById('c5'),{type:'line',
+  data:{labels:annualYears,datasets:[
+    {label:'Reģionālais aizstājējrādītājs (līdz 1972)',data:regionalIndex,borderColor:C.o,borderDash:[6,4],borderWidth:2,pointRadius:0,pointHitRadius:6,tension:0,spanGaps:false},
+    {label:'Latvija (1973–2025)',data:latviaIndex,borderColor:C.dl,borderWidth:2,pointRadius:0,pointHitRadius:6,tension:0,spanGaps:false}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:true,labels:{color:ink2,usePointStyle:true,boxWidth:8}},tooltip:{filter:i=>i.parsed.y!==null,callbacks:{title:i=>i[0].label,label:c=>' '+c.dataset.label+': '+c.parsed.y.toFixed(1)}}},
+    scales:{x:{grid:{display:false},ticks:powerTicks},y:{min:0,grid:{color:grid},border:{display:false},ticks:{color:ink2,callback:v=>v}}}
+  }
+});
+new Chart(document.getElementById('c6'),{type:'line',
+  data:{labels:basketIndex.map(p=>p[0]),datasets:[{
+    label:'Grozā nopērkamais apjoms pret 1929. gadu',
+    data:basketIndex.map(p=>p[1]),borderColor:C.dl,backgroundColor:C.dl,
+    borderWidth:2,pointRadius:3,pointHoverRadius:5,tension:0
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>i[0].label+'. gads',label:c=>' Indekss: '+c.parsed.y.toFixed(1)}}},
+    scales:{x:{grid:{display:false},ticks:{color:ink2,maxRotation:0}},y:{min:0,grid:{color:grid},border:{display:false},ticks:{color:ink2,callback:v=>v}}}
+  }
+});
 
 rebuild(SERF);
 </script>

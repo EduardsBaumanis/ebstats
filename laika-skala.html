@@ -7,6 +7,13 @@
 <link rel="stylesheet" href="shared.css">
 <style>
 main>section{border-top:0;padding-top:0}
+@media (min-width:920px) and (min-height:960px){
+  main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-block:2rem}
+  main>section{padding-bottom:0}
+  /* Mainot gadu, slīdnis paliek tajā pašā vietā. */
+  .yr-card .txt{min-height:4lh}
+  #artifactStatus{min-height:1lh}
+}
 .yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1.5rem}
 @media (max-width:680px){.yr-cols{grid-template-columns:1fr}}
 .yr-col-head{

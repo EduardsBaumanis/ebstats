@@ -211,8 +211,54 @@ const barLabels={
     ctx.restore();
   }
 };
-const shade={id:'shade',afterDatasetsDraw(c){const x=c.scales.x,a=c.chartArea,g=c.ctx,x0=x.getPixelForValue(yrs.indexOf(1940)),x1=x.getPixelForValue(yrs.indexOf(1991));g.save();g.strokeStyle=systemTheme.matches?'rgba(255,255,255,0.55)':'rgba(0,0,0,0.45)';g.lineWidth=1.5;g.setLineDash([4,3]);[x0,x1].forEach(x=>{g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();});g.setLineDash([]);g.fillStyle=ink();g.font='600 11px system-ui,sans-serif';g.textAlign='center';g.fillText('Okupācija',(x0+x1)/2,a.top+14);g.restore();}};
-const ends={id:'ends',afterDatasetsDraw(c){const m=c.getDatasetMeta(0).data,g=c.ctx;[[1897,'68% (1897)'],[1935,'76% (1935)'],[1989,'52% (1989)'],[2026,'64%']].forEach(([y,t])=>{const p=m[yrs.indexOf(y)];g.save();g.beginPath();g.arc(p.x,p.y,4,0,7);g.fillStyle=C.dl();g.fill();g.lineWidth=2;g.strokeStyle=surf();g.stroke();g.fillStyle=ink2();g.font='11px system-ui,sans-serif';g.textAlign=y===2026?'right':'center';g.fillText(t,y===2026?p.x-6:p.x,p.y+(y===1989?18:-10));g.restore();});}};
+function chartLabel(chart,text,x,y){
+  const {ctx,chartArea}=chart;
+  const width=Math.ceil(ctx.measureText(text).width)+8;
+  const left=Math.round(Math.max(chartArea.left,Math.min(x-width/2,chartArea.right-width)));
+  ctx.fillStyle=surf();
+  ctx.fillRect(left,y-8,width,16);
+  ctx.fillStyle=ink();
+  ctx.textBaseline='middle';
+  ctx.textAlign='center';
+  ctx.fillText(text,left+width/2,y);
+}
+const shade={id:'shade',afterDatasetsDraw(chart){
+  const {ctx,scales,chartArea}=chart;
+  const bounds=[1940,1991].map(y=>scales.x.getPixelForValue(yrs.indexOf(y)));
+  ctx.save();
+  ctx.strokeStyle=surf();
+  ctx.globalAlpha=0.8;
+  ctx.lineWidth=1.5;
+  ctx.setLineDash([4,3]);
+  for(const x of bounds){
+    ctx.beginPath();
+    ctx.moveTo(x,chartArea.top);
+    ctx.lineTo(x,chartArea.bottom);
+    ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  ctx.font='600 11px system-ui,sans-serif';
+  chartLabel(chart,'Okupācija',(bounds[0]+bounds[1])/2,chartArea.top+10);
+  ctx.restore();
+}};
+const ends={id:'ends',afterDatasetsDraw(chart){
+  const points=chart.getDatasetMeta(0).data,ctx=chart.ctx;
+  ctx.save();
+  ctx.font='11px system-ui,sans-serif';
+  for(const [year,text] of [[1897,'68% (1897)'],[1935,'76% (1935)'],[1989,'52% (1989)'],[2026,'64%']]){
+    const p=points[yrs.indexOf(year)];
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,4,0,2*Math.PI);
+    ctx.fillStyle=C.dl();
+    ctx.fill();
+    ctx.lineWidth=2;
+    ctx.strokeStyle=surf();
+    ctx.stroke();
+    const below=year===1989 || (year===2026 && minYear===ANCIENT);
+    chartLabel(chart,text,p.x,Math.round(p.y+(below?18:-18)));
+  }
+  ctx.restore();
+}};
 
 function updateAria(){
   document.getElementById('c1').setAttribute('aria-label','Kaudzveida laukumu diagramma, kas rāda latviešus pēc politiskā statusa un atrašanās vietas no '+minYear+'. līdz 2026. gadam, ar cittautiešiem Latvijā augšpusē.');
@@ -234,13 +280,16 @@ function draw3(){
 function rebuild(){
   compute();
   updateAria();
-  const tickStep=(MAXY-minYear)>400?100:25;
-  const xTicks={color:ink2,autoSkip:false,maxRotation:0,callback:function(v){const y=this.getLabelForValue(v);return y%tickStep===0?y:'';}};
+  const xTicks={color:ink2,autoSkip:false,maxRotation:0,callback:function(v){
+    const y=Number(this.getLabelForValue(v));
+    const step=(minYear===ANCIENT?100:25)*(this.chart.width<550?2:1);
+    return y%step===0 && y<MAXY-1 ? y : '';
+  }};
 
   if(c1)c1.destroy();
   c1=new Chart(document.getElementById('c1'),{type:'line',
   data:{labels:yrs,datasets:[area('Latvieši: demokrātija, Latvijā',DL,C.dl),area('Latvieši: okupācija, Latvijā',X,C.x),area('Latvieši: cita nebrīve',O,C.o),area('Latvieši: demokrātija, ārzemēs',DW,C.dw),area('Cittautieši Latvijā',N,C.n)]},
-  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  options:{responsive:true,maintainAspectRatio:false,layout:{padding:{right:12}},interaction:{mode:'index',intersect:false},
   plugins:{legend:{display:false},tooltip:{itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,filter:i=>i.parsed.y>0,callbacks:{title:i=>i[0].label+' · '+per(+i[0].label),label:c=>' '+c.dataset.label+': '+f(c.parsed.y),
   footer:i=>{const k=i[0].dataIndex;return['Visi etniskie latvieši: '+f(DL[k]+X[k]+O[k]+DW[k]),'Latvijas kopējais iedzīvotāju skaits: '+f(LL[k]+N[k])];}}}},
   scales:{x:{stacked:true,grid:{display:false},ticks:xTicks},y:{stacked:true,min:0,max:3000,grid:{color:grid},border:{display:false},ticks:{color:ink2,stepSize:500,callback:v=>v===0?'0':(v/1000).toFixed(1)+'M'}}}}});
@@ -274,7 +323,7 @@ function rebuild(){
   data:{labels:yrs,datasets:[area('Latvieši',PCT,C.dl),
   ...ETH_KEYS.map(k=>area(ETH_LABELS[k],ETHP[k],chartColor('--eth-'+k))),
   area('Citi',OTHER,chartColor('--eth-other'))]},
-  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  options:{responsive:true,maintainAspectRatio:false,layout:{padding:{right:12}},interaction:{mode:'index',intersect:false},
   plugins:{legend:{display:false},tooltip:{itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,filter:i=>i.parsed.y>0,callbacks:{title:i=>i[0].label+' · '+per(+i[0].label),label:c=>' '+c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}},
   scales:{x:{stacked:true,grid:{display:false},ticks:xTicks},y:{stacked:true,min:0,max:100,grid:{color:grid},border:{display:false},ticks:{color:ink2,stepSize:20,callback:v=>v+'%'}}}}});
 

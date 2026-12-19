@@ -6,13 +6,19 @@
 <title>Laika skala — Latvieši demokrātijā un okupācijā</title>
 <link rel="stylesheet" href="shared.css">
 <style>
+main>section{border-top:0;padding-top:0}
+.timeline-header{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:16px}
+.timeline-options{display:grid;gap:4px}
+.period-toggle{justify-self:end}
+@media (max-width:680px){
+  .timeline-header{display:grid;grid-template-columns:1fr}
+  .period-toggle{justify-self:stretch}
+  .seg button{flex:auto}
+}
 #strip div{cursor:pointer}
-.spotlight{background:linear-gradient(180deg,var(--neutral),var(--bg));border:1px solid var(--border);border-radius:18px;padding:1.5rem 1.5rem 1.75rem;margin-top:1.5rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.spotlight h3{font-size:21px;font-weight:600;margin:0 0 .25rem}
-.spotlight .desc{margin-bottom:1.1rem}
-.yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1.5rem}
 @media (max-width:680px){.yr-cols{grid-template-columns:1fr}}
-.yr-col-head{font-size:13px;font-weight:600;color:var(--ink);text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+.yr-col-head{display:grid;place-items:center;color:var(--ink);margin-bottom:8px;padding:4px 0 8px;border-bottom:2px solid var(--border)}
 .yr-card{display:block;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.07);text-decoration:none;color:var(--ink);margin-bottom:12px;transition:transform .15s ease,box-shadow .15s ease}
 a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14);border-color:var(--c-dl)}
 .yr-card.placeholder{opacity:.5;cursor:default}
@@ -29,15 +35,13 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 </head>
 <body>
 <main>
-<a class="back" href="index.html">← Atpakaļ uz galveno lapu</a>
-<h1>Laika skala</h1>
-<label class="tg"><input type="checkbox" id="showAncient"> Rādīt aptuvenus datus kopš 9. gadsimta</label>
-
 <section>
-<p class="desc">Pavelc slīdni vai klikšķini uz laika skalas. Stabiņi rāda vai nu konkrētajā gadā dzīvojošos latviešus, vai cilvēkgadus, kas no skalas sākuma līdz izvēlētajam gadam nodzīvoti zem katra varas veida.</p>
-<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:.5rem 0 12px">
+<div class="timeline-header">
 <div><div id="yr" style="font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums">1959</div><div id="pd" style="font-size:13px;color:var(--ink2)">Padomju okupācija</div></div>
+<div class="timeline-options">
+<label class="period-toggle">Rādīt aptuvenus datus kopš 9. gadsimta<input type="checkbox" role="switch" id="showAncient"></label>
 <div class="seg" role="group" aria-label="Joslu diagrammas režīms"><button id="mSnap" aria-pressed="true">Konkrētais gads</button><button id="mCum" aria-pressed="false">Summā kopš skalas sākuma</button></div>
+</div>
 </div>
 <div style="position:relative">
 <div id="strip" style="display:flex;width:100%;height:28px;gap:2px"></div>
@@ -48,12 +52,8 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <div class="chart" style="height:250px"><canvas id="c3" role="img" aria-label="Horizontāla joslu diagramma, kas rāda latviešus pēc varas veida izvēlētajā gadā uz slīdņa."></canvas></div>
 <p class="note" id="note3"></p>
 
-<div class="spotlight">
-<h3>Artefakti un liecības</h3>
-<p class="desc">Trīs sabiedrības slāņi izvēlētajā gadā — parastais strādnieks/zemnieks, vidusslānis un sabiedrības 1%. Kartītes ielādē reālu saturu no izpētītiem gadiem; pārējie gadi vēl gaida izpēti.</p>
 <div id="artifacts" class="yr-cols"></div>
 <p class="note" id="artifactStatus" role="status" aria-live="polite"></p>
-</div>
 </section>
 </main>
 
@@ -96,7 +96,20 @@ function renderStrip(){
 }
 const artifacts=document.getElementById('artifacts');
 const artifactStatus=document.getElementById('artifactStatus');
-const CLASSES=['Latvietis parastais','Latvietis vidusslānis','Latvietis 1%'];
+const CLASSES=[
+  {
+    label:'Latvietis parastais',
+    portrait:'M9 8a7 6 0 0 1 14 0h2.5a1 1 0 0 1 0 2H9ZM10 11.5h12a6 5.5 0 0 1-12 0 M10 19q6 6 12 0 6 2 6 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-6 6-8'
+  },
+  {
+    label:'Latvietis vidusslānis',
+    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M11 18l5 4 5-4 3 2-4 5-4-3-4 3-4-5Z M6.5 21.5 12 28l4-3 4 3 5.5-6.5Q28 24 28 27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-3 2.5-5.5'
+  },
+  {
+    label:'Latvietis 1%',
+    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M10 18.5 14 29H6a2 2 0 0 1-2-2q0-6 6-8.5 M22 18.5 18 29H26a2 2 0 0 0 2-2q0-6-6-8.5 M13.5 19.5h5L17 23l1 3-2 3-2-3 1-3Z'
+  }
+];
 function buildCard(kickerLabel,item,href){
   const hasLink=!!(href&&item&&item.conf!=='none');
   const el=document.createElement(hasLink?'a':'div');
@@ -129,7 +142,11 @@ function renderArtifacts(data,currentYear){
   for(let i=0;i<3;i++){
     const col=document.createElement('div');
     const head=document.createElement('div');
-    head.className='yr-col-head';head.textContent=CLASSES[i];
+    const {label,portrait}=CLASSES[i];
+    col.setAttribute('role','group');
+    col.setAttribute('aria-label',label);
+    head.className='yr-col-head';
+    head.innerHTML=`<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="${portrait}"/></svg>`;
     col.appendChild(head);
     col.appendChild(buildCard('Artefakts Nr.'+(i+1),data?data.artifacts[i]:null,href));
     col.appendChild(buildCard('Liecība Nr.'+(i+1),data?data.testimonies[i]:null,href));

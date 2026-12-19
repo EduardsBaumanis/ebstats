@@ -26,6 +26,22 @@ section{border-top:1px solid var(--border);padding:2rem 0 1rem}
 .note{font-size:12px;color:var(--muted);margin-top:8px}
 .chart{position:relative;width:100%}
 label.tg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-bottom:8px;cursor:pointer}
+.period-toggle{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;max-width:100%;min-height:36px;font-size:13px;line-height:1.4;color:var(--ink2);cursor:pointer}
+.period-toggle:hover,.period-toggle:focus-within{color:var(--ink)}
+.period-toggle input{appearance:none;flex:none;width:34px;height:20px;margin:0;padding:3px;border:0;border-radius:20px;background:var(--muted);cursor:inherit}
+.period-toggle input::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003}
+.period-toggle input:checked{background:var(--c-dl)}
+.period-toggle input:checked::before{transform:translateX(14px)}
+.period-toggle input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .period-toggle input{transition:background-color .16s}
+  .period-toggle input::before{transition:transform .16s}
+}
+@media (forced-colors:active){
+  .period-toggle input{appearance:auto}
+  .period-toggle input::before{display:none}
+}
+main>.period-toggle{margin-bottom:12px}
 .seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .seg button{border:none;background:transparent;color:var(--ink2);font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--neutral);color:var(--ink);font-weight:500}
@@ -34,12 +50,9 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .sources{font-size:13px;color:var(--ink2)}
 .sources li{margin-bottom:4px}
 .sources a{color:var(--c-dl)}
-.spotlight{background:linear-gradient(180deg,var(--neutral),var(--bg));border:1px solid var(--border);border-radius:18px;padding:1.5rem 1.5rem 1.75rem;margin-top:1.5rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.spotlight h3{font-size:21px;font-weight:600;margin:0 0 .25rem}
-.spotlight .desc{margin-bottom:1.1rem}
-.yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1.5rem}
 @media (max-width:680px){.yr-cols{grid-template-columns:1fr}}
-.yr-col-head{font-size:13px;font-weight:600;color:var(--ink);text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+.yr-col-head{display:grid;place-items:center;color:var(--ink);margin-bottom:8px;padding:4px 0 8px;border-bottom:2px solid var(--border)}
 .yr-card{display:block;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.07);text-decoration:none;color:var(--ink);margin-bottom:12px;transition:transform .15s ease,box-shadow .15s ease}
 a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14);border-color:var(--c-dl)}
 .yr-card.placeholder{opacity:.5;cursor:default}
@@ -66,7 +79,7 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <main>
 <h1>Latvieši demokrātijā un okupācijā: 1800–2026</h1>
 <p class="lead">Cik latviešu dzīvojuši brīvā demokrātijā, okupācijā vai citādā nebrīvē — kopš dzimtbūšanas atcelšanas (1817.–1819. gadā) līdz šai dienai. Aptuvenus datus var paskatīties arī tālāk atpakaļ, kopš 9. gadsimta. Latvieši skaitīti neatkarīgi no tā, kur viņi dzīvojuši; citu tautību iedzīvotāji Latvijā rādīti atsevišķi.</p>
-<label class="tg"><input type="checkbox" id="showAncient"> Rādīt aptuvenus datus kopš 9. gadsimta</label>
+<label class="period-toggle">Rādīt aptuvenus datus kopš 9. gadsimta<input type="checkbox" role="switch" id="showAncient"></label>
 
 <section>
 <h2>Latvieši pēc politiskā statusa</h2>
@@ -85,7 +98,6 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 
 <section>
 <h2>Laika skala</h2>
-<p class="desc">Pavelc slīdni vai klikšķini uz laika skalas. Stabiņi rāda vai nu konkrētajā gadā dzīvojošos latviešus, vai cilvēkgadus, kas no skalas sākuma līdz izvēlētajam gadam nodzīvoti zem katra varas veida.</p>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:.5rem 0 12px">
 <div><div id="yr" style="font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums">1959</div><div id="pd" style="font-size:13px;color:var(--ink2)">Padomju okupācija</div></div>
 <div class="seg" role="group" aria-label="Joslu diagrammas režīms"><button id="mSnap" aria-pressed="true">Konkrētais gads</button><button id="mCum" aria-pressed="false">Summā kopš skalas sākuma</button></div>
@@ -99,12 +111,8 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <div class="chart" style="height:250px"><canvas id="c3" role="img" aria-label="Horizontāla joslu diagramma, kas rāda latviešus pēc varas veida izvēlētajā gadā uz slīdņa."></canvas></div>
 <p class="note" id="note3"></p>
 
-<div class="spotlight">
-<h3>Artefakti un liecības</h3>
-<p class="desc">Trīs sabiedrības slāņi izvēlētajā gadā — parastais strādnieks/zemnieks, vidusslānis un sabiedrības 1%. Kartītes ielādē reālu saturu no izpētītiem gadiem; pārējie gadi vēl gaida izpēti.</p>
 <div id="artifacts" class="yr-cols"></div>
 <p class="note" id="artifactStatus" role="status" aria-live="polite"></p>
-</div>
 </section>
 
 <section>
@@ -288,7 +296,20 @@ function renderStrip(){
 }
 const artifacts=document.getElementById('artifacts');
 const artifactStatus=document.getElementById('artifactStatus');
-const CLASSES=['Latvietis parastais','Latvietis vidusslānis','Latvietis 1%'];
+const CLASSES=[
+  {
+    label:'Latvietis parastais',
+    portrait:'M9 8a7 6 0 0 1 14 0h2.5a1 1 0 0 1 0 2H9ZM10 11.5h12a6 5.5 0 0 1-12 0 M10 19q6 6 12 0 6 2 6 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-6 6-8'
+  },
+  {
+    label:'Latvietis vidusslānis',
+    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M11 18l5 4 5-4 3 2-4 5-4-3-4 3-4-5Z M6.5 21.5 12 28l4-3 4 3 5.5-6.5Q28 24 28 27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-3 2.5-5.5'
+  },
+  {
+    label:'Latvietis 1%',
+    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M10 18.5 14 29H6a2 2 0 0 1-2-2q0-6 6-8.5 M22 18.5 18 29H26a2 2 0 0 0 2-2q0-6-6-8.5 M13.5 19.5h5L17 23l1 3-2 3-2-3 1-3Z'
+  }
+];
 /* 1817. gada dati ir file:// priekšskatījuma rezerves kopija. Tīmekļa serverī kartītes ielādē
    no attiecīgā gada lapas cardData bloka, tāpēc jaunam gadam jāpievieno tikai tā gada HTML fails. */
 const YEAR_DATA={
@@ -319,7 +340,11 @@ function renderArtifacts(data,currentYear){
   for(let i=0;i<3;i++){
     const col=document.createElement('div');
     const head=document.createElement('div');
-    head.className='yr-col-head';head.textContent=CLASSES[i];
+    const {label,portrait}=CLASSES[i];
+    col.setAttribute('role','group');
+    col.setAttribute('aria-label',label);
+    head.className='yr-col-head';
+    head.innerHTML=`<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="${portrait}"/></svg>`;
     col.appendChild(head);
     col.appendChild(buildCard('Artefakts Nr.'+(i+1),data&&data.artifacts&&data.artifacts[i],href));
     col.appendChild(buildCard('Liecība Nr.'+(i+1),data&&data.testimonies&&data.testimonies[i],href));

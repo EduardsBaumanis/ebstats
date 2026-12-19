@@ -7,18 +7,12 @@
 <link rel="stylesheet" href="shared.css">
 <style>
 main>section{border-top:0;padding-top:0}
-.timeline-header{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:16px}
-.timeline-options{display:grid;gap:4px}
-.period-toggle{justify-self:end}
-@media (max-width:680px){
-  .timeline-header{display:grid;grid-template-columns:1fr}
-  .period-toggle{justify-self:stretch}
-  .seg button{flex:auto}
-}
-#strip div{cursor:pointer}
 .yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1.5rem}
 @media (max-width:680px){.yr-cols{grid-template-columns:1fr}}
-.yr-col-head{display:grid;place-items:center;color:var(--ink);margin-bottom:8px;padding:4px 0 8px;border-bottom:2px solid var(--border)}
+.yr-col-head{
+  margin-bottom:12px;text-align:center;
+  font:400 22px/1.25 Georgia,"Times New Roman",serif;
+}
 .yr-card{display:block;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.07);text-decoration:none;color:var(--ink);margin-bottom:12px;transition:transform .15s ease,box-shadow .15s ease}
 a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14);border-color:var(--c-dl)}
 .yr-card.placeholder{opacity:.5;cursor:default}
@@ -37,78 +31,29 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <main>
 <section>
 <div class="timeline-header">
-<div><div id="yr" style="font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums">1959</div><div id="pd" style="font-size:13px;color:var(--ink2)">Padomju okupācija</div></div>
-<div class="timeline-options">
+<div><div id="yr">1959</div><div id="pd">Padomju okupācija</div></div>
 <label class="period-toggle">Rādīt aptuvenus datus kopš 9. gadsimta<input type="checkbox" role="switch" id="showAncient"></label>
-<div class="seg" role="group" aria-label="Joslu diagrammas režīms"><button id="mSnap" aria-pressed="true">Konkrētais gads</button><button id="mCum" aria-pressed="false">Summā kopš skalas sākuma</button></div>
 </div>
+<div class="era-track">
+<div id="strip"></div>
+<div id="mk"></div>
 </div>
-<div style="position:relative">
-<div id="strip" style="display:flex;width:100%;height:28px;gap:2px"></div>
-<div id="mk" style="position:absolute;top:-4px;height:36px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);pointer-events:none"></div>
-</div>
-<input type="range" id="sl" min="1817" max="2026" step="1" value="1959" aria-label="Gads" style="margin:10px 0 0">
-<div id="axisLabels" style="position:relative;height:16px;font-size:11px;color:var(--ink2);margin-bottom:1.25rem"></div>
-<div class="chart" style="height:250px"><canvas id="c3" role="img" aria-label="Horizontāla joslu diagramma, kas rāda latviešus pēc varas veida izvēlētajā gadā uz slīdņa."></canvas></div>
-<p class="note" id="note3"></p>
-
+<input type="range" id="sl" min="1817" max="2026" step="1" value="1959" aria-label="Gads">
+<div id="axisLabels"></div>
 <div id="artifacts" class="yr-cols"></div>
 <p class="note" id="artifactStatus" role="status" aria-live="polite"></p>
+<a id="viewLink" href="demokratija.html">Skatīt grafikus →</a>
 </section>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="shared.js"></script>
 <script>
-const yrs=[],SN={},CU={},run=[0,0,0,0];
-let minYear=SERF,cumMax=160;
-function compute(){
-  yrs.length=0;run[0]=run[1]=run[2]=run[3]=0;
-  for(let y=minYear;y<=MAXY;y++){
-    yrs.push(y);const L=at(A.L,y),o=at(A.O,y),w=at(A.W,y),s=st(y);
-    const v=[s==='d'?L:0,w,s==='x'?L:0,o+(s==='o'?L:0)];
-    v.forEach((x,i)=>{run[i]+=x;});
-    SN[y]=v.map(Math.round);CU[y]=run.map(x=>+(x/1000).toFixed(1));
-  }
-  cumMax=Math.ceil((run[0]+run[1]+run[2]+run[3])/1000/10)*10;
-}
-
-const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim();
-const ink=V('--ink'),ink2=V('--ink2'),grid=V('--grid'),surf=V('--bg');
-const C={dl:V('--c-dl'),dw:V('--c-dw'),x:V('--c-x'),o:V('--c-o')};
-
-let mode='snap',year=1959,c3;
-const fmt3=v=>mode==='snap'?(v/1000).toFixed(2)+'M':v.toFixed(1)+'M';
-const lbl={id:'lbl',afterDatasetsDraw(c){const x=c.ctx,d=c.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0)||1;x.save();x.fillStyle=ink;x.font='12px system-ui,sans-serif';x.textBaseline='middle';c.getDatasetMeta(0).data.forEach((b,i)=>{x.fillText(fmt3(d[i])+'  ('+Math.round(100*d[i]/t)+'%)',b.x+6,b.y);});x.restore();}};
-
-const sl=document.getElementById('sl'),mk=document.getElementById('mk'),strip=document.getElementById('strip'),axisLabels=document.getElementById('axisLabels'),bS=document.getElementById('mSnap'),bC=document.getElementById('mCum');
-
-function renderStrip(){
-  strip.innerHTML='';
-  const visible=ERAS.filter(e=>e.e>minYear);
-  visible.forEach((e,i)=>{
-    const s=Math.max(e.s,minYear),div=document.createElement('div');
-    div.style.flex=(e.e-s);div.style.background=colorOf[e.c];div.title=s+'–'+e.e+' '+e.t;
-    if(i===0)div.style.borderRadius='4px 0 0 4px';
-    if(i===visible.length-1)div.style.borderRadius='0 4px 4px 0';
-    strip.appendChild(div);
-  });
-}
 const artifacts=document.getElementById('artifacts');
 const artifactStatus=document.getElementById('artifactStatus');
 const CLASSES=[
-  {
-    label:'Latvietis parastais',
-    portrait:'M9 8a7 6 0 0 1 14 0h2.5a1 1 0 0 1 0 2H9ZM10 11.5h12a6 5.5 0 0 1-12 0 M10 19q6 6 12 0 6 2 6 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-6 6-8'
-  },
-  {
-    label:'Latvietis vidusslānis',
-    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M11 18l5 4 5-4 3 2-4 5-4-3-4 3-4-5Z M6.5 21.5 12 28l4-3 4 3 5.5-6.5Q28 24 28 27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-3 2.5-5.5'
-  },
-  {
-    label:'Latvietis 1%',
-    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M10 18.5 14 29H6a2 2 0 0 1-2-2q0-6 6-8.5 M22 18.5 18 29H26a2 2 0 0 0 2-2q0-6-6-8.5 M13.5 19.5h5L17 23l1 3-2 3-2-3 1-3Z'
-  }
+  {numeral:'I',label:'Latvietis parastais'},
+  {numeral:'II',label:'Latvietis vidusslānis'},
+  {numeral:'III',label:'Latvietis 1%'}
 ];
 function buildCard(kickerLabel,item,href){
   const hasLink=!!(href&&item&&item.conf!=='none');
@@ -142,11 +87,11 @@ function renderArtifacts(data,currentYear){
   for(let i=0;i<3;i++){
     const col=document.createElement('div');
     const head=document.createElement('div');
-    const {label,portrait}=CLASSES[i];
+    const {label,numeral}=CLASSES[i];
     col.setAttribute('role','group');
     col.setAttribute('aria-label',label);
     head.className='yr-col-head';
-    head.innerHTML=`<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="${portrait}"/></svg>`;
+    head.textContent=numeral;
     col.appendChild(head);
     col.appendChild(buildCard('Artefakts Nr.'+(i+1),data?data.artifacts[i]:null,href));
     col.appendChild(buildCard('Liecība Nr.'+(i+1),data?data.testimonies[i]:null,href));
@@ -168,8 +113,8 @@ function parseYearData(html,currentYear){
   }
   return data;
 }
-async function drawArtifacts(){
-  const currentYear=year,requestId=++artifactRequestId;
+async function drawArtifacts(currentYear){
+  const requestId=++artifactRequestId;
   if(artifactController)artifactController.abort();
   artifactController=null;
   renderArtifacts(null,currentYear);
@@ -199,61 +144,8 @@ async function drawArtifacts(){
     setArtifactStatus('Neizdevās ielādēt '+currentYear+'. gada datus: '+error.message);
   }
 }
-function renderAxis(){
-  axisLabels.innerHTML='';
-  const minGap=6,pctOf=y=>100*(y-minYear)/(MAXY-minYear);
-  const candidates=[];
-  ERAS.forEach(e=>{if(e.lbl&&e.s>minYear&&e.s<MAXY)candidates.push(e.s);});
-  const shown=[{y:minYear,pct:0,edge:'l'}];
-  candidates.forEach(y=>{
-    const last=shown[shown.length-1],pct=Math.max(pctOf(y),last.pct+minGap);
-    if(pct<=100-minGap)shown.push({y,pct});
-  });
-  shown.push({y:MAXY,pct:100,edge:'r'});
-  shown.forEach(p=>{
-    const sp=document.createElement('span');sp.style.position='absolute';sp.textContent=p.y;
-    if(p.edge==='l')sp.style.left='0';
-    else if(p.edge==='r')sp.style.right='0';
-    else{sp.style.left=p.pct+'%';sp.style.transform='translateX(-50%)';}
-    axisLabels.appendChild(sp);
-  });
-}
 
-function draw3(){
-  document.getElementById('yr').textContent=year;
-  document.getElementById('pd').textContent=per(year);
-  mk.style.left=(100*(year-minYear)/(MAXY-minYear))+'%';
-  c3.data.datasets[0].data=mode==='snap'?SN[year]:CU[year];
-  c3.options.scales.x.max=mode==='snap'?1600:cumMax;
-  c3.update();
-  document.getElementById('note3').textContent=mode==='snap'?'Miljoni latviešu, kas dzīvoja '+year+'. gadā, sadalīti pēc varas veida.':'Miljoni cilvēkgadu no '+minYear+'. līdz '+year+'. gadam (katru gadu dzīvojošo latviešu skaits, summēts).';
-}
-
-function rebuild(my){
-  minYear=my;compute();
-  if(year<minYear)year=minYear;
-  sl.min=minYear;sl.value=year;
-  renderStrip();renderAxis();
-  const tickStep=(MAXY-minYear)>400?100:25;
-
-  if(c3)c3.destroy();
-  c3=new Chart(document.getElementById('c3'),{type:'bar',plugins:[lbl],
-  data:{labels:['Demokrātija, Latvijā','Demokrātija, ārzemēs','Okupācijā','Cita nebrīve'],datasets:[{data:SN[year],backgroundColor:[C.dl,C.dw,C.x,C.o],borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',barThickness:24,minBarLength:2}]},
-  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:{duration:150},layout:{padding:{right:110}},
-  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmt3(c.parsed.x)+(mode==='snap'?' latvieši':' cilvēkgadi')}}},
-  scales:{x:{min:0,max:1600,grid:{color:grid},border:{display:false},ticks:{color:ink2,callback:v=>mode==='snap'?(v/1000).toFixed(2)+'M':v+'M'}},y:{grid:{display:false},ticks:{color:ink2}}}}});
-
-  draw3();
-  drawArtifacts();
-}
-
-document.getElementById('showAncient').addEventListener('change',e=>{rebuild(e.target.checked?ANCIENT:SERF);});
-sl.addEventListener('input',e=>{year=+e.target.value;draw3();drawArtifacts();});
-strip.addEventListener('click',e=>{const r=strip.getBoundingClientRect();year=Math.max(minYear,Math.min(MAXY,Math.round(minYear+(MAXY-minYear)*(e.clientX-r.left)/r.width)));sl.value=year;draw3();drawArtifacts();});
-bS.addEventListener('click',()=>{mode='snap';bS.setAttribute('aria-pressed','true');bC.setAttribute('aria-pressed','false');draw3();});
-bC.addEventListener('click',()=>{mode='cum';bC.setAttribute('aria-pressed','true');bS.setAttribute('aria-pressed','false');draw3();});
-
-rebuild(SERF);
+initYearSelector(drawArtifacts);
 reportHeightToParent();
 </script>
 </body>

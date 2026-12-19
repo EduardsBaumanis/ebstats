@@ -1,7 +1,4 @@
-/* Koplietotie dati un palīgfunkcijas — izmanto index.html, laika-skala.html un
-   etniskais-sastavs.html. Ielādēts ar <script src="shared.js">, nevis fetch(), jo file://
-   lapās fetch()/XHR uz citiem lokāliem failiem ir bloķēts (CORS); <script src> un
-   <iframe src> tiek ielādēti normāli arī bez servera. */
+/* Kopīgie dati, periodi un gada izvēle abām lapām. */
 const SERF=1817,ANCIENT=800,MAXY=2026;
 const A={
 L:[[800,140],[1200,190],[1550,230],[1625,140],[1700,280],[1711,120],[1750,300],[1800,460],[1850,800],[1897,1318],[1914,1550],[1917,1150],[1920,1160],[1925,1354],[1930,1395],[1935,1473],[1940,1480],[1944,1400],[1946,1260],[1950,1275],[1959,1298],[1970,1342],[1979,1344],[1989,1388],[2000,1371],[2011,1285],[2021,1187],[2022,1182],[2023,1176],[2026,1177]],
@@ -41,6 +38,81 @@ const ERAS=[
 {s:1991,e:2026,c:'d',t:'Atjaunotā republika',lbl:true}];
 const colorOf={o:'var(--c-o)',d:'var(--c-dl)',x:'var(--c-x)',war:'var(--c-war)',nz:'var(--c-nazi)'};
 
+// Priekšskatījumi lapā krasas.html. Noklusējuma palete “Atlants” ir definēta shared.css.
+const palettes=[
+  {
+    name:'Baltijas jūra',
+    light:{dl:'#086B70',dw:'#57B7AA',x:'#C95D41',o:'#C3BCAD',war:'#926928',nazi:'#473D56'},
+    dark: {dl:'#53C7C0',dw:'#8CACEC',x:'#F1876C',o:'#797770',war:'#D7AE62',nazi:'#AE8CC3'}
+  },
+  {
+    name:'Karmīns un lins',
+    light:{dl:'#932B44',dw:'#CC8393',x:'#455C75',o:'#D7C6AD',war:'#766148',nazi:'#C3842D'},
+    dark: {dl:'#EA8697',dw:'#C9A6E5',x:'#86A8CC',o:'#867A6B',war:'#C5B698',nazi:'#E5AC50'}
+  },
+  {
+    name:'Indigo un dzintars',
+    light:{dl:'#4945AF',dw:'#298B9B',x:'#E29923',o:'#ADB9CF',war:'#197B70',nazi:'#853660'},
+    dark: {dl:'#A29BFF',dw:'#6DC5DF',x:'#FFBD42',o:'#626D87',war:'#57C3A6',nazi:'#D676A9'}
+  },
+  {
+    name:'Meža taka',
+    light:{dl:'#185739',dw:'#46947B',x:'#90546C',o:'#B2C7A0',war:'#CB9036',nazi:'#482F44'},
+    dark: {dl:'#89DEA1',dw:'#52B6C7',x:'#D78DA8',o:'#647D5B',war:'#E7BC69',nazi:'#895B88'}
+  },
+  {
+    name:'Grafīts',
+    light:{dl:'#262626',dw:'#A2A2A2',x:'#717171',o:'#D2D2D2',war:'#909090',nazi:'#393939'},
+    dark: {dl:'#E2E2E2',dw:'#7B7B7B',x:'#979797',o:'#525252',war:'#AFAFAF',nazi:'#646464'}
+  },
+  {
+    name:'Saulriets',
+    light:{dl:'#552453',dw:'#9864A6',x:'#DC4635',o:'#F5BC82',war:'#B56131',nazi:'#882649'},
+    dark: {dl:'#D8A7FA',dw:'#A177BE',x:'#FF7861',o:'#A5714B',war:'#FFCF76',nazi:'#B53C62'}
+  },
+  {
+    name:'Atlants',
+    light:{dl:'#174F80',dw:'#448A94',x:'#AD5042',o:'#B9C4CE',war:'#BC8935',nazi:'#393541'},
+    dark: {dl:'#76B6EC',dw:'#5FB7B1',x:'#D67F71',o:'#596979',war:'#E2B965',nazi:'#8A8298'}
+  },
+  {
+    name:'Slāneklis',
+    light:{dl:'#00685F',dw:'#5FA598',x:'#4D6077',o:'#C6CBC9',war:'#B68243',nazi:'#262C37'},
+    dark: {dl:'#69CABC',dw:'#A4BCA4',x:'#91A7C2',o:'#59615F',war:'#DDB47C',nazi:'#746D86'}
+  },
+  {
+    name:'Karmīna akcents',
+    light:{dl:'#303D4A',dw:'#568997',x:'#942F43',o:'#CCC7C0',war:'#8B7454',nazi:'#532235'},
+    dark: {dl:'#CBD4DD',dw:'#80ADBA',x:'#DA778B',o:'#716F6E',war:'#C5AE88',nazi:'#985569'}
+  }
+];
+function applyPalette(element,colors){
+  for(const [key,value] of Object.entries(colors)){
+    element.style.setProperty('--c-'+key,value);
+  }
+}
+const paletteNumber=Number(new URLSearchParams(location.search).get('palette'));
+const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+const previewPalette=palettes[paletteNumber-1];
+if(previewPalette){
+  const syncPreview=()=>applyPalette(document.documentElement,previewPalette[systemTheme.matches?'dark':'light']);
+  syncPreview();
+  systemTheme.addEventListener('change',syncPreview);
+}
+
+function renderEraStrip(strip,start){
+  strip.replaceChildren();
+  for(const era of ERAS){
+    if(era.e<=start)continue;
+    const from=Math.max(start,era.s);
+    const segment=document.createElement('div');
+    segment.style.flex=era.e-from;
+    segment.style.background=colorOf[era.c];
+    segment.title=from+'–'+era.e+' '+era.t;
+    strip.appendChild(segment);
+  }
+}
+
 /* Ziņo šī iframe augstumu vecākam logam (index.html), lai tas var pielāgot iframe augstumu.
    Nekaitīgi, ja lapa netiek rādīta iframe iekš (parent===window — ziņa vienkārši netiek sūtīta). */
 function reportHeightToParent(){
@@ -49,4 +121,73 @@ function reportHeightToParent(){
   new ResizeObserver(send).observe(document.body);
   window.addEventListener('load',send);
   send();
+}
+
+// Gada izvēle darbojas arī tad, ja nav ielādēta diagrammu bibliotēka.
+function initYearSelector(onSelect){
+  const slider=document.getElementById('sl');
+  const toggle=document.getElementById('showAncient');
+  const strip=document.getElementById('strip');
+  const axis=document.getElementById('axisLabels');
+  const link=document.getElementById('viewLink');
+  const destination=link.getAttribute('href');
+  const params=new URLSearchParams(location.search);
+  const requested=Number(params.get('year'));
+  const initial=Number.isInteger(requested)&&requested>=ANCIENT&&requested<=MAXY
+    ? requested : Number(slider.value);
+  toggle.checked=initial<SERF||params.get('ancient')==='1';
+  let start;
+  const position=y=>100*(y-start)/(MAXY-start);
+
+  function renderAxis(){
+    const width=axis.clientWidth;
+    axis.replaceChildren();
+    let last=12;
+    function tick(y){
+      const label=document.createElement('span');
+      label.style.left=position(y)+'%';
+      label.textContent=y;
+      axis.appendChild(label);
+    }
+    tick(start);
+    for(const era of ERAS){
+      const x=position(era.s)*width/100;
+      if(era.lbl && x-last>=38 && width-x>=50){
+        tick(era.s);
+        last=x;
+      }
+    }
+    tick(MAXY);
+  }
+
+  function select(year){
+    slider.value=year;
+    const period=per(year);
+    document.getElementById('yr').textContent=year;
+    document.getElementById('pd').textContent=period;
+    document.getElementById('mk').style.left=position(year)+'%';
+    slider.setAttribute('aria-valuetext',year+'. gads, '+period);
+    link.href=destination+'?year='+year+(toggle.checked?'&ancient=1':'');
+    if(previewPalette)link.href+='&palette='+paletteNumber;
+    onSelect(year,start);
+  }
+
+  function setRange(year){
+    start=toggle.checked?ANCIENT:SERF;
+    slider.min=start;
+    slider.max=MAXY;
+    renderEraStrip(strip,start);
+    renderAxis();
+    select(Math.max(start,year));
+  }
+
+  toggle.addEventListener('change',()=>setRange(Number(slider.value)));
+  slider.addEventListener('input',()=>select(Number(slider.value)));
+  strip.addEventListener('click',event=>{
+    const rect=strip.getBoundingClientRect();
+    const fraction=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    select(Math.round(start+(MAXY-start)*fraction));
+  });
+  setRange(initial);
+  new ResizeObserver(renderAxis).observe(axis);
 }

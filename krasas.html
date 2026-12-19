@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laika skalas krāsu varianti</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+main{max-width:1180px;padding-block:2rem}
+header,.heading,.date{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{margin:0;line-height:1.3}
+h1{font-size:24px;font-weight:600;letter-spacing:-.025em}
+h2{font-size:17px;font-weight:600;letter-spacing:-.015em}
+h2 span{display:inline-block;width:42px;font:normal 16px Georgia,serif;color:var(--ink2)}
+.date{justify-content:start;font-size:14px;color:var(--ink2)}
+output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);font-size:21px}
+#year{display:block;margin:18px 0 24px;cursor:pointer}
+section{padding:18px 0 22px}
+summary{cursor:pointer;color:var(--ink2);font-size:14px;padding-block:10px}
+summary:hover{color:var(--ink)}
+nav{display:flex;gap:20px}
+a{font-size:13px;font-weight:500;color:var(--ink2);text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover{color:var(--ink);text-decoration-color:currentColor}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.sample{padding:16px;border:1px solid #dedede;border-radius:5px;--bg:#fff;background:var(--bg);color:#1a1a1a}
+.dark{--bg:#191919;color:#efefef;border-color:#393939}
+.bar{position:relative;margin:4px 0 16px}
+.bands{height:28px;display:flex;border-radius:4px;overflow:hidden;cursor:pointer}
+.bar::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--position);width:3px;transform:translateX(-50%);border-radius:2px;background:currentColor;outline:1px solid var(--bg);pointer-events:none}
+.legend{display:grid;grid-template-columns:repeat(3,max-content);color:inherit;gap:5px 26px;margin:0;font-size:12px}
+.legend span{white-space:nowrap;gap:7px}
+.sw{width:9px;height:9px}
+@media(max-width:950px){.pair{grid-template-columns:1fr;gap:8px}}
+@media(max-width:550px){main{padding:20px 14px}.sample{padding:12px}.heading{gap:8px}nav{gap:12px}h2 span{width:36px}.legend{grid-template-columns:repeat(2,max-content);gap:4px 15px}}
+@media(max-width:350px){.legend{font-size:11px;gap:4px 10px}.legend span{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Laika skalas krāsu varianti</h1>
+<div class="date"><output for="year" id="selected"></output><span id="period"></span></div>
+</header>
+<input type="range" id="year" aria-label="Gads" min="1817" max="2026" value="1959">
+<div id="variants"></div>
+<details>
+<summary>Iepriekšējie varianti (I–VI)</summary>
+<div id="previous"></div>
+</details>
+</main>
+<script src="shared.js"></script>
+<script>
+const slider=document.getElementById('year');
+const variants=document.getElementById('variants');
+const previous=document.getElementById('previous');
+const numerals=['I','II','III','IV','V','VI','VII','VIII','IX'];
+const labels={o:'Cita nebrīve',war:'Neatkarības karš',d:'Demokrātija',x:'PSRS okupācija',nz:'Nacistiskā okupācija'};
+slider.min=SERF;
+slider.max=MAXY;
+palettes.forEach((palette,i)=>{
+  const section=document.createElement('section');
+  section.innerHTML=`
+    <div class="heading">
+      <h2><span>${numerals[i]}</span>${palette.name}</h2>
+      <nav aria-label="${palette.name}">
+        <a href="laika-skala.html?palette=${i+1}">Laika skala ↗</a>
+        <a href="demokratija.html?palette=${i+1}">Grafiki ↗</a>
+      </nav>
+    </div>
+    <div class="pair"></div>`;
+  for(const theme of ['light','dark']){
+    const sample=document.createElement('div');
+    sample.className='sample '+theme;
+    sample.innerHTML='<div class="bar"><div class="bands"></div></div><div class="legend"></div>';
+    applyPalette(sample,palette[theme]);
+    const bands=sample.querySelector('.bands');
+    renderEraStrip(bands,SERF);
+    bands.addEventListener('click',event=>{
+      const rect=bands.getBoundingClientRect();
+      slider.value=Math.round(SERF+(MAXY-SERF)*(event.clientX-rect.left)/rect.width);
+      update();
+    });
+    for(const [key,label] of Object.entries(labels)){
+      const item=document.createElement('span');
+      item.innerHTML=`<i class="sw" style="background:${colorOf[key]}"></i>${label}`;
+      sample.querySelector('.legend').appendChild(item);
+    }
+    section.querySelector('.pair').appendChild(sample);
+  }
+  (i<palettes.length-3?previous:variants).appendChild(section);
+});
+function update(){
+  const year=Number(slider.value);
+  document.getElementById('selected').value=year;
+  document.getElementById('period').textContent=per(year);
+  document.documentElement.style.setProperty('--position',100*(year-SERF)/(MAXY-SERF)+'%');
+  for(const link of document.querySelectorAll('nav a')){
+    const url=new URL(link.href);
+    url.searchParams.set('year',year);
+    link.href=url;
+  }
+}
+slider.addEventListener('input',update);
+update();
+</script>
+</body>
+</html>

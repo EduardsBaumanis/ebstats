@@ -3,68 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latvieši demokrātijā un okupācijā: 1800–2026</title>
+<title>Latvieši demokrātijā un okupācijā</title>
+<link rel="stylesheet" href="shared.css">
 <style>
-:root{--bg:#ffffff;--ink:#1a1a1a;--ink2:#666666;--muted:#878787;--grid:#e7e7e7;--border:rgba(11,11,11,0.12);--neutral:#f2f2f2;
---c-dl:#257de0;--c-dw:#00b894;--c-x:#ec4647;--c-o:#a8a8a8;--c-n:#6a4ce2;--c-war:#c4c4c4;--c-nazi:#8a6a3c;
---eth-ru:#e15759;--eth-be:#59a14f;--eth-ua:#d4b106;--eth-pl:#b07aa1;--eth-lt:#ff9da7;--eth-je:#9c755f;--eth-de:#9aa0a6;--eth-ro:#76b7b2;--eth-ee:#f28e2b;--eth-other:#c9c9c9}
-@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--muted:#878787;--grid:#303030;--border:rgba(255,255,255,0.12);--neutral:#262626;
---c-dl:#338ced;--c-dw:#00a888;--c-x:#eb6263;--c-o:#6a6a6a;--c-n:#9887ef;--c-war:#4a4a4a;--c-nazi:#a9875a;
---eth-ru:#ff7b7d;--eth-be:#7bc96f;--eth-ua:#f5dd6e;--eth-pl:#cf9ac0;--eth-lt:#ffbac1;--eth-je:#c2967d;--eth-de:#c4c9cd;--eth-ro:#95d1cc;--eth-ee:#f5a855;--eth-other:#525252}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
-main{max-width:920px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-h1{font-size:26px;font-weight:500;margin:0 0 .5rem}
-h2{font-size:19px;font-weight:500;margin:0 0 .25rem}
-p{margin:.25rem 0 1rem}
-.lead{color:var(--ink2);max-width:720px}
-section{border-top:1px solid var(--border);padding:2rem 0 1rem}
-.desc{color:var(--ink2);font-size:14px;margin-bottom:.75rem}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin:.25rem 0 8px;font-size:12px;color:var(--ink2)}
-.legend span{display:flex;align-items:center;gap:5px}
-.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
-.note{font-size:12px;color:var(--muted);margin-top:8px}
-.chart{position:relative;width:100%}
-label.tg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-bottom:8px;cursor:pointer}
-.period-toggle{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;max-width:100%;min-height:36px;font-size:13px;line-height:1.4;color:var(--ink2);cursor:pointer}
-.period-toggle:hover,.period-toggle:focus-within{color:var(--ink)}
-.period-toggle input{appearance:none;flex:none;width:34px;height:20px;margin:0;padding:3px;border:0;border-radius:20px;background:var(--muted);cursor:inherit}
-.period-toggle input::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003}
-.period-toggle input:checked{background:var(--c-dl)}
-.period-toggle input:checked::before{transform:translateX(14px)}
-.period-toggle input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (prefers-reduced-motion:no-preference){
-  .period-toggle input{transition:background-color .16s}
-  .period-toggle input::before{transition:transform .16s}
+.overview{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:20px}
+.overview h1{margin:0;line-height:1.25;text-wrap:balance}
+#regimes{padding-top:1.25rem}
+.chart-footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin:8px 0 16px}
+#note3{margin:0;color:var(--ink2)}
+@media(max-width:680px){
+  .overview .period-toggle{width:100%}
+  .seg button{flex:auto}
 }
-@media (forced-colors:active){
-  .period-toggle input{appearance:auto}
-  .period-toggle input::before{display:none}
-}
-main>.period-toggle{margin-bottom:12px}
-.seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.seg button{border:none;background:transparent;color:var(--ink2);font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--neutral);color:var(--ink);font-weight:500}
-#strip div{cursor:pointer}
-input[type=range]{width:100%;accent-color:var(--ink)}
-.sources{font-size:13px;color:var(--ink2)}
-.sources li{margin-bottom:4px}
-.sources a{color:var(--c-dl)}
-.yr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1.5rem}
-@media (max-width:680px){.yr-cols{grid-template-columns:1fr}}
-.yr-col-head{display:grid;place-items:center;color:var(--ink);margin-bottom:8px;padding:4px 0 8px;border-bottom:2px solid var(--border)}
-.yr-card{display:block;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.07);text-decoration:none;color:var(--ink);margin-bottom:12px;transition:transform .15s ease,box-shadow .15s ease}
-a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14);border-color:var(--c-dl)}
-.yr-card.placeholder{opacity:.5;cursor:default}
-.yr-card .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--neutral)}
-.yr-card .thumb-ph{width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--neutral);color:var(--muted);font-size:26px}
-.yr-card .body{padding:9px 11px}
-.yr-card .kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--c-dl);font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between;gap:6px}
-.yr-card .kicker .conf-dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:2px}
-.yr-card .conf-dot.verified{background:#1b9e4b}
-.yr-card .conf-dot.unverified{background:#c7960f}
-.yr-card .conf-dot.none{background:var(--muted)}
-.yr-card .txt{font-size:12.5px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .region-wrap{position:relative;max-width:620px;margin:0 auto}
 #regionMap{width:100%;height:auto;display:block}
 #regionMap path{stroke:var(--bg);stroke-width:3;cursor:pointer;transition:opacity .15s ease}
@@ -77,13 +27,32 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 </head>
 <body>
 <main>
-<h1>Latvieši demokrātijā un okupācijā: 1800–2026</h1>
-<p class="lead">Cik latviešu dzīvojuši brīvā demokrātijā, okupācijā vai citādā nebrīvē — kopš dzimtbūšanas atcelšanas (1817.–1819. gadā) līdz šai dienai. Aptuvenus datus var paskatīties arī tālāk atpakaļ, kopš 9. gadsimta. Latvieši skaitīti neatkarīgi no tā, kur viņi dzīvojuši; citu tautību iedzīvotāji Latvijā rādīti atsevišķi.</p>
+<header class="overview">
+<h1>Latvieši demokrātijā un okupācijā</h1>
 <label class="period-toggle">Rādīt aptuvenus datus kopš 9. gadsimta<input type="checkbox" role="switch" id="showAncient"></label>
+</header>
+
+<section id="regimes" aria-label="Latvieši pēc varas veida">
+<div class="timeline-header">
+<div><div id="yr">1959</div><div id="pd">Padomju okupācija</div></div>
+<div class="seg" role="group" aria-label="Joslu diagrammas režīms"><button id="mSnap" aria-pressed="true">Konkrētais gads</button><button id="mCum" aria-pressed="false">Summā kopš skalas sākuma</button></div>
+</div>
+<div class="era-track">
+<div id="strip"></div>
+<div id="mk"></div>
+</div>
+<input type="range" id="sl" min="1817" max="2026" step="1" value="1959" aria-label="Gads">
+<div id="axisLabels"></div>
+<div class="chart" style="height:250px"><canvas id="c3" role="img" aria-describedby="note3"></canvas></div>
+<div class="chart-footer">
+<p class="note" id="note3"></p>
+<a id="viewLink" href="laika-skala.html">Skatīt gada liecības →</a>
+</div>
+</section>
 
 <section>
 <h2>Latvieši pēc politiskā statusa</h2>
-<p class="desc">Miljoni cilvēku. Novieto kursoru uz grafika, lai redzētu konkrētu gadu.</p>
+<p class="desc">Latviešu skaits Latvijā un ārvalstīs miljonos. Grafikā var iekļaut arī citu tautību iedzīvotājus Latvijā.</p>
 <div class="legend">
 <span><i class="sw" style="background:var(--c-dl)"></i>Latvieši: demokrātija, Latvijā</span>
 <span><i class="sw" style="background:var(--c-x)"></i>Latvieši: okupācija, Latvijā</span>
@@ -94,25 +63,6 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <label class="tg"><input type="checkbox" id="showNon"> Rādīt cittautiešus Latvijā</label>
 <div class="chart" style="height:420px"><canvas id="c1" role="img" aria-label="Kaudzveida laukumu diagramma, kas rāda latviešus pēc politiskā statusa un atrašanās vietas no 1817. līdz 2026. gadam, ar cittautiešiem Latvijā augšpusē."></canvas></div>
 <p class="note">Cittautieši = Latvijas teritorijas kopējais iedzīvotāju skaits mīnus etniskie latvieši. Tautas skaitīšanas: 1897, 1920–35, 1959–89, 2000, 2011, 2021, plus oficiāli gada dati 2022–26; starplaikos dati interpolēti. Dati līdz 1897. gadam, par 1914–20, kara gadiem un diasporu ir rupjas aplēses; dati pirms 1800. gada (ja redzami) ir vēl aptuvenāki, ilustratīvi pieņēmumi.</p>
-</section>
-
-<section>
-<h2>Laika skala</h2>
-<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:.5rem 0 12px">
-<div><div id="yr" style="font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums">1959</div><div id="pd" style="font-size:13px;color:var(--ink2)">Padomju okupācija</div></div>
-<div class="seg" role="group" aria-label="Joslu diagrammas režīms"><button id="mSnap" aria-pressed="true">Konkrētais gads</button><button id="mCum" aria-pressed="false">Summā kopš skalas sākuma</button></div>
-</div>
-<div style="position:relative">
-<div id="strip" style="display:flex;width:100%;height:28px;gap:2px"></div>
-<div id="mk" style="position:absolute;top:-4px;height:36px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);pointer-events:none"></div>
-</div>
-<input type="range" id="sl" min="1817" max="2026" step="1" value="1959" aria-label="Gads" style="margin:10px 0 0">
-<div id="axisLabels" style="position:relative;height:16px;font-size:11px;color:var(--ink2);margin-bottom:1.25rem"></div>
-<div class="chart" style="height:250px"><canvas id="c3" role="img" aria-label="Horizontāla joslu diagramma, kas rāda latviešus pēc varas veida izvēlētajā gadā uz slīdņa."></canvas></div>
-<p class="note" id="note3"></p>
-
-<div id="artifacts" class="yr-cols"></div>
-<p class="note" id="artifactStatus" role="status" aria-live="polite"></p>
 </section>
 
 <section>
@@ -155,17 +105,6 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 </section>
 
 <section>
-<h2>Kā definētas grupas</h2>
-<ul class="desc" style="padding-left:1.2rem">
-<li><b style="font-weight:500">Demokrātija, Latvijā:</b> parlamentārā republika 1920–1934. gadā un atjaunotā republika kopš 1991. gada.</li>
-<li><b style="font-weight:500">Okupācijā:</b> Latvija 1940–1991. gadā (padomju 1940–41, nacistu Vācijas 1941–44/45, padomju 1944/45–91).</li>
-<li><b style="font-weight:500">Cita nebrīve:</b> viss pirms dzimtbūšanas atcelšanas (Kurzemē 1817., Vidzemē 1819. gadā), Krievijas impērija līdz 1918. gadam, Neatkarības karš 1918–20, Ulmaņa autoritārais režīms 1934–40, kā arī visi latvieši, kas dzīvoja Krievijā, PSRS un (pēc 1991. gada) Krievijā un Baltkrievijā.</li>
-<li><b style="font-weight:500">Demokrātija, ārzemēs:</b> latvieši Rietumu valstīs — agrīnie emigranti, bēgļi pēc 1944. gada (skaitīti kopš 1945. gada, ieskaitot gadus pārvietoto personu nometnēs) un emigranti pēc 2000. gada. Tas ir aptuvens aprēķins, nevis oficiāls skaitlis.</li>
-<li><b style="font-weight:500">Cittautieši Latvijā:</b> Latvijas teritorijas kopējais iedzīvotāju skaits mīnus etniskie latvieši.</li>
-</ul>
-</section>
-
-<section>
 <h2>Latviešu pirktspēja: vēsturiskie tuvinājumi</h2>
 <p class="desc">Vienots algu un patēriņa groza rādītājs visam periodam nav pieejams, tāpēc redzami divi atsevišķi mēri ar atšķirīgām bāzēm.</p>
 <h3 style="font-size:15px;font-weight:500;margin:.8rem 0 .2rem">Reālais IKP uz iedzīvotāju — ilgtermiņa aizstājējrādītājs</h3>
@@ -176,6 +115,17 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <p class="desc">Indekss, 1929 = 100. Latvijas lauku dienstrādnieku vidējā vīriešu un sieviešu dienas alga dalīta ar vienāda groza — 1 kg rupjmaizes, 1 l piena un 1 kg kartupeļu — cenu.</p>
 <div class="chart" style="height:240px"><canvas id="c6" role="img" aria-label="Līniju grafiks par lauku dienstrādnieku dienas algas pirktspēju trīs produktu pamatpārtikas grozā 1924.–1939. gadā, indekss 1929. gads vienāds ar 100."></canvas></div>
 <p class="note">1922.–1923. gads nav iekļauts, jo cenu sērijā šajos gados cenas vēl norādītas Latvijas rubļos, bet algu sērijā — latos. Šis ir lauku dienstrādnieku, nevis visu Latvijas iedzīvotāju rādītājs. Grozs ir ilustratīvs un neietver mājokli, nodokļus vai citus patēriņa izdevumus.</p>
+</section>
+
+<section>
+<h2>Kā definētas grupas</h2>
+<ul class="desc" style="padding-left:1.2rem">
+<li><b style="font-weight:500">Demokrātija, Latvijā:</b> parlamentārā republika 1920–1934. gadā un atjaunotā republika kopš 1991. gada.</li>
+<li><b style="font-weight:500">Okupācijā:</b> Latvija 1940–1991. gadā (padomju 1940–41, nacistu Vācijas 1941–44/45, padomju 1944/45–91).</li>
+<li><b style="font-weight:500">Cita nebrīve:</b> viss pirms dzimtbūšanas atcelšanas (Kurzemē 1817., Vidzemē 1819. gadā), Krievijas impērija līdz 1918. gadam, Neatkarības karš 1918–20, Ulmaņa autoritārais režīms 1934–40, kā arī visi latvieši, kas dzīvoja Krievijā, PSRS un (pēc 1991. gada) Krievijā un Baltkrievijā.</li>
+<li><b style="font-weight:500">Demokrātija, ārzemēs:</b> latvieši Rietumu valstīs — agrīnie emigranti, bēgļi pēc 1944. gada (skaitīti kopš 1945. gada, ieskaitot gadus pārvietoto personu nometnēs) un emigranti pēc 2000. gada. Tas ir aptuvens aprēķins, nevis oficiāls skaitlis.</li>
+<li><b style="font-weight:500">Cittautieši Latvijā:</b> Latvijas teritorijas kopējais iedzīvotāju skaits mīnus etniskie latvieši.</li>
+</ul>
 </section>
 
 <section class="sources">
@@ -204,46 +154,8 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="shared.js"></script>
 <script>
-const SERF=1817,ANCIENT=800,MAXY=2026;
-const A={
-L:[[800,140],[1200,190],[1550,230],[1625,140],[1700,280],[1711,120],[1750,300],[1800,460],[1850,800],[1897,1318],[1914,1550],[1917,1150],[1920,1160],[1925,1354],[1930,1395],[1935,1473],[1940,1480],[1944,1400],[1946,1260],[1950,1275],[1959,1298],[1970,1342],[1979,1344],[1989,1388],[2000,1371],[2011,1285],[2021,1187],[2022,1182],[2023,1176],[2026,1177]],
-O:[[800,5],[1800,5],[1897,120],[1914,160],[1917,500],[1920,260],[1926,151],[1939,127],[1959,102],[1970,88],[1979,95],[1989,71],[1992,50],[2002,30],[2010,19],[2021,9],[2026,8]],
-W:[[800,0],[1800,0],[1880,2],[1897,5],[1914,30],[1935,40],[1944,40],[1946,170],[1950,165],[1959,163],[1970,155],[1989,140],[2000,160],[2011,300],[2021,330],[2026,330]],
-N:[[800,20],[1200,30],[1550,60],[1625,50],[1700,90],[1711,40],[1750,100],[1800,131],[1863,298],[1897,611],[1914,1002],[1917,700],[1920,436],[1925,491],[1930,505],[1935,478],[1939,430],[1943,300],[1946,350],[1950,668],[1959,782],[1970,1010],[1979,1159],[1989,1279],[2000,1006],[2011,785],[2021,706],[2022,694],[2023,707],[2025,682],[2026,668]]};
-/* Latvijas iedzīvotāju etniskais sastāvs, % no kopējā iedzīvotāju skaita, pēc tautas skaitīšanām
-   (avots: Wikipedia — "Demographics of Latvia", sk. Avoti sadaļu). 2021. gada vērtība turēta
-   nemainīga līdz 2026. gadam, jo jaunāki pilna etniskā sastāva dati nav publiski apkopoti. */
-const ETH={
-ru:[[1897,7.9],[1925,10.5],[1935,10.6],[1959,26.6],[1970,29.8],[1979,32.8],[1989,34.0],[2000,29.6],[2011,26.9],[2021,24.5],[2026,24.5]],
-be:[[1897,4.1],[1925,2.1],[1935,1.4],[1959,2.9],[1970,4.0],[1979,4.5],[1989,4.5],[2000,4.1],[2011,3.3],[2021,3.1],[2026,3.1]],
-ua:[[1925,0.03],[1935,0.09],[1959,1.4],[1970,2.3],[1979,2.7],[1989,3.5],[2000,2.7],[2011,2.2],[2021,2.2],[2026,2.2]],
-pl:[[1897,3.4],[1925,2.8],[1935,2.5],[1959,2.9],[1970,2.7],[1979,2.5],[1989,2.3],[2000,2.5],[2011,2.2],[2021,2.0],[2026,2.0]],
-lt:[[1897,1.3],[1925,1.3],[1935,1.2],[1959,1.6],[1970,1.7],[1979,1.5],[1989,1.3],[2000,1.4],[2011,1.2],[2021,1.1],[2026,1.1]],
-je:[[1897,7.4],[1925,5.2],[1935,4.8],[1959,1.8],[1970,1.6],[1979,1.1],[1989,0.9],[2000,0.4],[2011,0.3],[2021,0.2],[2026,0.2]],
-de:[[1897,6.2],[1925,3.8],[1935,3.2],[1959,0.08],[1970,0.2],[1979,0.1],[1989,0.1],[2000,0.1],[2011,0.1],[2021,0.1],[2026,0.1]],
-ro:[[1925,0.2],[1935,0.2],[1959,0.2],[1970,0.2],[1979,0.3],[1989,0.3],[2000,0.3],[2011,0.3],[2021,0.3],[2026,0.3]],
-ee:[[1897,0.93],[1925,0.4],[1935,0.4],[1959,0.2],[1970,0.2],[1979,0.2],[1989,0.1],[2000,0.1],[2011,0.1],[2021,0.1],[2026,0.1]]
-};
-function at(s,y){if(y<=s[0][0])return s[0][1];for(let i=0;i<s.length-1;i++){const[a,va]=s[i],[b,vb]=s[i+1];if(y>=a&&y<=b)return va+(vb-va)*(y-a)/(b-a);}return s[s.length-1][1];}
-function st(y){if(y<=1919)return'o';if(y<=1933)return'd';if(y<=1939)return'o';if(y<=1990)return'x';return'd';}
-function per(y){if(y<=1200)return'Baltu cilšu laikmets';if(y<=1561)return'Livonijas konfederācija';if(y<=1721)return'Zviedru un Polijas–Lietuvas kundzība';if(y<SERF)return'Krievijas impērija (dzimtbūšana)';if(y<=1917)return'Krievijas impērija';if(y<=1919)return'Neatkarības karš';if(y<=1933)return'Parlamentārā republika';if(y<=1939)return'Ulmaņa autoritārais režīms';if(y===1940)return'Padomju okupācija';if(y<=1944)return'Nacistu Vācijas okupācija';if(y<=1990)return'Padomju okupācija';return'Atjaunotā neatkarīgā republika';}
-
-const ERAS=[
-{s:800,e:1200,c:'o',t:'Baltu cilšu laikmets',lbl:false},
-{s:1200,e:1561,c:'o',t:'Livonijas konfederācija',lbl:true},
-{s:1561,e:1721,c:'o',t:'Zviedru un Polijas–Lietuvas kundzība',lbl:true},
-{s:1721,e:1817,c:'o',t:'Krievijas impērija (dzimtbūšana)',lbl:true},
-{s:1817,e:1918,c:'o',t:'Krievijas impērija',lbl:true},
-{s:1918,e:1920,c:'war',t:'Neatkarības karš',lbl:true},
-{s:1920,e:1934,c:'d',t:'Parlamentārā republika',lbl:false},
-{s:1934,e:1940,c:'o',t:'Ulmaņa autoritārais režīms',lbl:true},
-{s:1940,e:1941,c:'x',t:'Padomju okupācija',lbl:true},
-{s:1941,e:1945,c:'nz',t:'Nacistu Vācijas okupācija',lbl:true},
-{s:1945,e:1991,c:'x',t:'Padomju okupācija',lbl:true},
-{s:1991,e:2026,c:'d',t:'Atjaunotā republika',lbl:true}];
-const colorOf={o:'var(--c-o)',d:'var(--c-dl)',x:'var(--c-x)',war:'var(--c-war)',nz:'var(--c-nazi)'};
-
 const yrs=[],DL=[],DW=[],X=[],O=[],N=[],LL=[],PCT=[],OTHER=[],SN={},CU={},run=[0,0,0,0];
 const ETH_KEYS=['ru','be','ua','pl','lt','je','de','ro','ee'];
 const ETHP={};ETH_KEYS.forEach(k=>ETHP[k]=[]);
@@ -254,7 +166,7 @@ function compute(){
   run[0]=run[1]=run[2]=run[3]=0;
   for(let y=minYear;y<=MAXY;y++){
     yrs.push(y);const L=at(A.L,y),o=at(A.O,y),w=at(A.W,y),n=at(A.N,y),s=st(y);
-    const v=[s==='d'?L:0,w,s==='x'?L:0,o+(s==='o'?L:0)],t=v[0]+v[1]+v[2]+v[3];
+    const v=[s==='d'?L:0,w,s==='x'?L:0,o+(s==='o'?L:0)];
     LL.push(Math.round(L));DL.push(Math.round(v[0]));DW.push(Math.round(v[1]));X.push(Math.round(v[2]));O.push(Math.round(v[3]));N.push(Math.round(n));
     v.forEach((x,i)=>{run[i]+=x;});
     SN[y]=v.map(Math.round);CU[y]=run.map(x=>+(x/1000).toFixed(1));
@@ -266,178 +178,62 @@ function compute(){
   cumMax=Math.ceil((run[0]+run[1]+run[2]+run[3])/1000/10)*10;
 }
 
-const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim();
-const ink=V('--ink'),ink2=V('--ink2'),grid=V('--grid'),surf=V('--bg');
-const C={dl:V('--c-dl'),dw:V('--c-dw'),x:V('--c-x'),o:V('--c-o'),n:V('--c-n')};
+// Chart.js krāsu funkcijas izmanto vienu vērtību katram mainīgajam līdz režīma maiņai.
+const css=getComputedStyle(document.documentElement);
+let colorCache={};
+const chartColor=key=>()=>colorCache[key]??=css.getPropertyValue(key).trim();
+const ink=chartColor('--ink'),ink2=chartColor('--ink2'),grid=chartColor('--grid'),surf=chartColor('--bg');
+const C={dl:chartColor('--c-dl'),dw:chartColor('--c-dw'),x:chartColor('--c-x'),o:chartColor('--c-o'),n:chartColor('--c-n')};
 const ETH_LABELS={ru:'Krievi',be:'Baltkrievi',ua:'Ukraiņi',pl:'Poļi',lt:'Lietuvieši',je:'Ebreji',de:'Vācieši',ro:'Romi',ee:'Igauņi'};
-const ETH_COLOR={};ETH_KEYS.forEach(k=>ETH_COLOR[k]=V('--eth-'+k));
-const dark=matchMedia('(prefers-color-scheme: dark)').matches;
 const f=n=>(n/1000).toFixed(2)+'M';
 const area=(l,d,c)=>({label:l,data:d,backgroundColor:c,borderColor:surf,borderWidth:1,fill:true,pointRadius:0,pointHitRadius:6,tension:0});
 
 let mode='snap',year=1959,c1,c3,c4;
-const fmt3=v=>mode==='snap'?(v/1000).toFixed(2)+'M':v.toFixed(1)+'M';
-const lbl={id:'lbl',afterDatasetsDraw(c){const x=c.ctx,d=c.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0)||1;x.save();x.fillStyle=ink;x.font='12px system-ui,sans-serif';x.textBaseline='middle';c.getDatasetMeta(0).data.forEach((b,i)=>{x.fillText(fmt3(d[i])+'  ('+Math.round(100*d[i]/t)+'%)',b.x+6,b.y);});x.restore();}};
-const shade={id:'shade',afterDatasetsDraw(c){const x=c.scales.x,a=c.chartArea,g=c.ctx,x0=x.getPixelForValue(yrs.indexOf(1940)),x1=x.getPixelForValue(yrs.indexOf(1991));g.save();g.strokeStyle=dark?'rgba(255,255,255,0.55)':'rgba(0,0,0,0.45)';g.lineWidth=1.5;g.setLineDash([4,3]);[x0,x1].forEach(x=>{g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();});g.setLineDash([]);g.fillStyle=ink;g.font='600 11px system-ui,sans-serif';g.textAlign='center';g.fillText('Okupācija',(x0+x1)/2,a.top+14);g.restore();}};
-const ends={id:'ends',afterDatasetsDraw(c){const m=c.getDatasetMeta(0).data,g=c.ctx;[[1897,'68% (1897)'],[1935,'76% (1935)'],[1989,'52% (1989)'],[2026,'64%']].forEach(([y,t])=>{const p=m[yrs.indexOf(y)];g.save();g.beginPath();g.arc(p.x,p.y,4,0,7);g.fillStyle=C.dl;g.fill();g.lineWidth=2;g.strokeStyle=surf;g.stroke();g.fillStyle=ink2;g.font='11px system-ui,sans-serif';g.textAlign=y===2026?'right':'center';g.fillText(t,y===2026?p.x-6:p.x,p.y+(y===1989?18:-10));g.restore();});}};
-
-const sl=document.getElementById('sl'),mk=document.getElementById('mk'),strip=document.getElementById('strip'),axisLabels=document.getElementById('axisLabels'),bS=document.getElementById('mSnap'),bC=document.getElementById('mCum');
-
-function renderStrip(){
-  strip.innerHTML='';
-  const visible=ERAS.filter(e=>e.e>minYear);
-  visible.forEach((e,i)=>{
-    const s=Math.max(e.s,minYear),div=document.createElement('div');
-    div.style.flex=(e.e-s);div.style.background=colorOf[e.c];div.title=s+'–'+e.e+' '+e.t;
-    if(i===0)div.style.borderRadius='4px 0 0 4px';
-    if(i===visible.length-1)div.style.borderRadius='0 4px 4px 0';
-    strip.appendChild(div);
-  });
-}
-const artifacts=document.getElementById('artifacts');
-const artifactStatus=document.getElementById('artifactStatus');
-const CLASSES=[
-  {
-    label:'Latvietis parastais',
-    portrait:'M9 8a7 6 0 0 1 14 0h2.5a1 1 0 0 1 0 2H9ZM10 11.5h12a6 5.5 0 0 1-12 0 M10 19q6 6 12 0 6 2 6 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-6 6-8'
-  },
-  {
-    label:'Latvietis vidusslānis',
-    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M11 18l5 4 5-4 3 2-4 5-4-3-4 3-4-5Z M6.5 21.5 12 28l4-3 4 3 5.5-6.5Q28 24 28 27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2q0-3 2.5-5.5'
-  },
-  {
-    label:'Latvietis 1%',
-    portrait:'M10 10a6 6 0 1 1 12 0v1a6 6 0 0 1-12 0Z M10 18.5 14 29H6a2 2 0 0 1-2-2q0-6 6-8.5 M22 18.5 18 29H26a2 2 0 0 0 2-2q0-6-6-8.5 M13.5 19.5h5L17 23l1 3-2 3-2-3 1-3Z'
+const fmt3=v=>(mode==='snap'?(v/1000).toFixed(2):v.toFixed(1)).replace('.',',')+' milj.';
+const barLabels={
+  id:'barLabels',
+  afterDatasetsDraw(chart){
+    const {ctx,data,chartArea}=chart;
+    const values=data.datasets[0].data;
+    const total=values.reduce((sum,v)=>sum+v,0)||1;
+    ctx.save();
+    ctx.fillStyle=ink();
+    ctx.textBaseline='bottom';
+    chart.getDatasetMeta(0).data.forEach((bar,i)=>{
+      const y=bar.y-12;
+      ctx.textAlign='left';
+      ctx.font='13px system-ui,sans-serif';
+      ctx.fillText(data.labels[i],chartArea.left,y);
+      ctx.textAlign='right';
+      ctx.font='500 13px system-ui,sans-serif';
+      ctx.fillText(fmt3(values[i])+'  ·  '+Math.round(100*values[i]/total)+'%',chartArea.right,y);
+    });
+    ctx.restore();
   }
-];
-/* 1817. gada dati ir file:// priekšskatījuma rezerves kopija. Tīmekļa serverī kartītes ielādē
-   no attiecīgā gada lapas cardData bloka, tāpēc jaunam gadam jāpievieno tikai tā gada HTML fails. */
-const YEAR_DATA={
-1817:{artifacts:[
-  {img:"https://openvirtualworlds.org/omeka/files/original/15/792/IMG_0080.jpg",caption:"Tradicionāla Kurzemes zemnieku sēta ar salmu jumtu (Rucava, \"Vecķērves\"). Ēka celta ap 1840.–1850. g., bet pārstāv to pašu sadzīves veidu, kāds bija arī 1817. gadā.",conf:"verified"},
-  {img:"https://upload.wikimedia.org/wikipedia/commons/f/f7/Bm05120am.jpg",caption:"Johans Frīdrihs fon Reke — Kurzemes Literatūras un mākslas biedrības (dib. 1817) dibinātājs. Vācbaltietis — 1817. g. atsevišķa etniski latviska vidusslāņa Jelgavā praktiski nebija.",conf:"verified"},
-  {img:"https://upload.wikimedia.org/wikipedia/commons/b/be/Alexander_I_by_Fran%C3%A7ois_G%C3%A9rard.jpg",caption:"Cars Aleksandrs I, portrets gleznots tieši 1817. gadā — tajā pašā gadā apstiprināja Kurzemes zemnieku likumu.",conf:"verified"}
-],testimonies:[
-  {excerpt:"\"...kalpone reti maksā vairāk par 10 rubļiem, bet bērns — aptuveni 4 rubļus.\" — A. Hupels apraksta zemnieku stāvokli tieši pirms 1817./1819. g. reformas.",conf:"verified"},
-  {excerpt:"1817. gada 7. aprīlī Jelgavā nodibināta Kurzemes Literatūras un mākslas biedrība (127 biedri) — vidusslāņa pozīcijas tolaik ieņēma gandrīz tikai vācbaltieši, nevis etniskie latvieši.",conf:"verified"},
-  {excerpt:"\"Taisnīgums zemniekiem netiks sasniegts, ja katrs kungs tiks atzīts par viņu vienīgo tiesnesi.\" — cars Aleksandrs I vēstulē landrātam Frīdriham fon Sīversam, par zemnieku tiesu reformu.",conf:"verified"}
-]}
 };
-function confDot(conf){return '<span class="conf-dot '+(conf==='verified'?'verified':conf==='unverified'?'unverified':'none')+'"></span>';}
-function buildCard(kickerLabel,item,href){
-  const hasLink=!!(href&&item&&item.conf!=='none');
-  const el=document.createElement(hasLink?'a':'div');
-  el.className='yr-card'+(item?'':' placeholder');
-  if(hasLink){el.href=href;el.target='_blank';el.rel='noopener';}
-  const thumb=item&&item.img?'<img class="thumb" src="'+item.img+'" alt="" loading="lazy">':'<div class="thumb-ph">'+(item?'“ ”':'?')+'</div>';
-  const txt=item?(item.caption||item.excerpt||''):'Šis gads vēl nav izpētīts — koncepta vietturis.';
-  el.innerHTML=thumb+'<div class="body"><div class="kicker">'+kickerLabel+(item?confDot(item.conf):'')+'</div><div class="txt">'+txt+'</div></div>';
-  return el;
-}
-function renderArtifacts(data,currentYear){
-  artifacts.innerHTML='';
-  const href=data?('laika linija/'+currentYear+'.html'):null;
-  for(let i=0;i<3;i++){
-    const col=document.createElement('div');
-    const head=document.createElement('div');
-    const {label,portrait}=CLASSES[i];
-    col.setAttribute('role','group');
-    col.setAttribute('aria-label',label);
-    head.className='yr-col-head';
-    head.innerHTML=`<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="${portrait}"/></svg>`;
-    col.appendChild(head);
-    col.appendChild(buildCard('Artefakts Nr.'+(i+1),data&&data.artifacts&&data.artifacts[i],href));
-    col.appendChild(buildCard('Liecība Nr.'+(i+1),data&&data.testimonies&&data.testimonies[i],href));
-    artifacts.appendChild(col);
-  }
-}
-function parseYearData(html,currentYear){
-  const page=new DOMParser().parseFromString(html,'text/html');
-  const block=page.querySelector('script#cardData[type="application/json"]');
-  if(!block)throw new Error('trūkst cardData bloka');
-  const data=JSON.parse(block.textContent);
-  if(data.year!==currentYear||!Array.isArray(data.artifacts)||data.artifacts.length!==3||
-     !Array.isArray(data.testimonies)||data.testimonies.length!==3){
-    throw new Error('cardData struktūra neatbilst prasītajam gadam');
-  }
-  return data;
-}
-let artifactRequestId=0,artifactController;
-function setArtifactStatus(message){
-  artifactStatus.textContent=message;
-}
-async function drawArtifacts(){
-  const currentYear=year,requestId=++artifactRequestId;
-  if(artifactController)artifactController.abort();
-  artifactController=null;
-  renderArtifacts(null,currentYear);
-  if(location.protocol==='file:'){
-    const data=YEAR_DATA[currentYear]||null;
-    renderArtifacts(data,currentYear);
-    setArtifactStatus(data?'':'Gada priekšskatījumus nevar ielādēt no file://. Atveriet projektu caur lokālu tīmekļa serveri.');
-    return;
-  }
-  artifactController=new AbortController();
-  setArtifactStatus('Ielādē '+currentYear+'. gada datus…');
-  try{
-    const response=await fetch('laika linija/'+currentYear+'.html',{signal:artifactController.signal});
-    if(requestId!==artifactRequestId)return;
-    if(response.status===404){
-      renderArtifacts(null,currentYear);
-      setArtifactStatus(currentYear+'. gada lapa vēl nav pievienota.');
-      return;
-    }
-    if(!response.ok)throw new Error('servera atbilde '+response.status);
-    const data=parseYearData(await response.text(),currentYear);
-    if(requestId!==artifactRequestId)return;
-    renderArtifacts(data,currentYear);
-    setArtifactStatus('');
-  }catch(error){
-    if(error.name==='AbortError'||requestId!==artifactRequestId)return;
-    console.error('Neizdevās ielādēt '+currentYear+'. gada kartītes.',error);
-    renderArtifacts(null,currentYear);
-    setArtifactStatus('Neizdevās ielādēt '+currentYear+'. gada datus: '+error.message);
-  }
-}
-function renderAxis(){
-  axisLabels.innerHTML='';
-  const minGap=6,pctOf=y=>100*(y-minYear)/(MAXY-minYear);
-  const candidates=[];
-  ERAS.forEach(e=>{if(e.lbl&&e.s>minYear&&e.s<MAXY)candidates.push(e.s);});
-  const shown=[{y:minYear,pct:0,edge:'l'}];
-  candidates.forEach(y=>{
-    const last=shown[shown.length-1],pct=Math.max(pctOf(y),last.pct+minGap);
-    if(pct<=100-minGap)shown.push({y,pct});
-  });
-  shown.push({y:MAXY,pct:100,edge:'r'});
-  shown.forEach(p=>{
-    const sp=document.createElement('span');sp.style.position='absolute';sp.textContent=p.y;
-    if(p.edge==='l')sp.style.left='0';
-    else if(p.edge==='r')sp.style.right='0';
-    else{sp.style.left=p.pct+'%';sp.style.transform='translateX(-50%)';}
-    axisLabels.appendChild(sp);
-  });
-}
+const shade={id:'shade',afterDatasetsDraw(c){const x=c.scales.x,a=c.chartArea,g=c.ctx,x0=x.getPixelForValue(yrs.indexOf(1940)),x1=x.getPixelForValue(yrs.indexOf(1991));g.save();g.strokeStyle=systemTheme.matches?'rgba(255,255,255,0.55)':'rgba(0,0,0,0.45)';g.lineWidth=1.5;g.setLineDash([4,3]);[x0,x1].forEach(x=>{g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();});g.setLineDash([]);g.fillStyle=ink();g.font='600 11px system-ui,sans-serif';g.textAlign='center';g.fillText('Okupācija',(x0+x1)/2,a.top+14);g.restore();}};
+const ends={id:'ends',afterDatasetsDraw(c){const m=c.getDatasetMeta(0).data,g=c.ctx;[[1897,'68% (1897)'],[1935,'76% (1935)'],[1989,'52% (1989)'],[2026,'64%']].forEach(([y,t])=>{const p=m[yrs.indexOf(y)];g.save();g.beginPath();g.arc(p.x,p.y,4,0,7);g.fillStyle=C.dl();g.fill();g.lineWidth=2;g.strokeStyle=surf();g.stroke();g.fillStyle=ink2();g.font='11px system-ui,sans-serif';g.textAlign=y===2026?'right':'center';g.fillText(t,y===2026?p.x-6:p.x,p.y+(y===1989?18:-10));g.restore();});}};
+
 function updateAria(){
   document.getElementById('c1').setAttribute('aria-label','Kaudzveida laukumu diagramma, kas rāda latviešus pēc politiskā statusa un atrašanās vietas no '+minYear+'. līdz 2026. gadam, ar cittautiešiem Latvijā augšpusē.');
   document.getElementById('c4').setAttribute('aria-label','Līniju grafiks, kas rāda Latvijas iedzīvotāju etnisko sastāvu procentos no '+minYear+'. līdz 2026. gadam, ar iekrāsotu okupācijas periodu.');
 }
 
 function draw3(){
-  document.getElementById('yr').textContent=year;
-  document.getElementById('pd').textContent=per(year);
-  mk.style.left=(100*(year-minYear)/(MAXY-minYear))+'%';
-  c3.data.datasets[0].data=mode==='snap'?SN[year]:CU[year];
+  const data=mode==='snap'?SN[year]:CU[year];
+  c3.data.datasets[0].data=data;
   c3.options.scales.x.max=mode==='snap'?1600:cumMax;
   c3.update();
-  document.getElementById('note3').textContent=mode==='snap'?'Miljoni latviešu, kas dzīvoja '+year+'. gadā, sadalīti pēc varas veida.':'Miljoni cilvēkgadu no '+minYear+'. līdz '+year+'. gadam (katru gadu dzīvojošo latviešu skaits, summēts).';
+  const note=mode==='snap'
+    ? 'Latviešu skaits miljonos '+year+'. gadā.'
+    : 'Miljoni cilvēkgadu no '+minYear+'. līdz '+year+'. gadam, abus gadus ieskaitot.';
+  document.getElementById('note3').textContent=note;
+  c3.canvas.setAttribute('aria-label',c3.data.labels.map((label,i)=>label+' '+fmt3(data[i])).join('. '));
 }
 
-function rebuild(my){
-  minYear=my;compute();
-  if(year<minYear)year=minYear;
-  sl.min=minYear;sl.value=year;
-  renderStrip();renderAxis();updateAria();
+function rebuild(){
+  compute();
+  updateAria();
   const tickStep=(MAXY-minYear)>400?100:25;
   const xTicks={color:ink2,autoSkip:false,maxRotation:0,callback:function(v){const y=this.getLabelForValue(v);return y%tickStep===0?y:'';}};
 
@@ -451,30 +247,41 @@ function rebuild(my){
   const showNonEl=document.getElementById('showNon');
   c1.setDatasetVisibility(4,showNonEl.checked);c1.update();
 
-  if(c3)c3.destroy();
-  c3=new Chart(document.getElementById('c3'),{type:'bar',plugins:[lbl],
-  data:{labels:['Demokrātija, Latvijā','Demokrātija, ārzemēs','Okupācijā','Cita nebrīve'],datasets:[{data:SN[year],backgroundColor:[C.dl,C.dw,C.x,C.o],borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',barThickness:24,minBarLength:2}]},
-  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:{duration:150},layout:{padding:{right:110}},
-  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmt3(c.parsed.x)+(mode==='snap'?' latvieši':' cilvēkgadi')}}},
-  scales:{x:{min:0,max:1600,grid:{color:grid},border:{display:false},ticks:{color:ink2,callback:v=>mode==='snap'?(v/1000).toFixed(2)+'M':v+'M'}},y:{grid:{display:false},ticks:{color:ink2}}}}});
+  if(!c3){
+    const barColors=[C.dl,C.dw,C.x,C.o];
+    c3=new Chart(document.getElementById('c3'),{
+      type:'bar',plugins:[barLabels],
+      data:{
+        labels:['Demokrātija Latvijā','Demokrātija ārzemēs','Okupācijā','Cita nebrīve'],
+        datasets:[{data:SN[year],backgroundColor:ctx=>ctx.raw===0?'transparent':barColors[ctx.dataIndex](),borderRadius:4,borderSkipped:false,barThickness:16}]
+      },
+      options:{
+        indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,
+        layout:{padding:{top:8}},
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+          label:c=>fmt3(c.parsed.x)+(mode==='snap'?' latviešu':' cilvēkgadu')
+        }}},
+        scales:{
+          x:{display:false,min:0,max:1600},
+          y:{display:false}
+        }
+      }
+    });
+  }
 
   if(c4)c4.destroy();
   c4=new Chart(document.getElementById('c4'),{type:'line',plugins:[shade,ends],
   data:{labels:yrs,datasets:[area('Latvieši',PCT,C.dl),
-  ...ETH_KEYS.map(k=>area(ETH_LABELS[k],ETHP[k],ETH_COLOR[k])),
-  area('Citi',OTHER,V('--eth-other'))]},
+  ...ETH_KEYS.map(k=>area(ETH_LABELS[k],ETHP[k],chartColor('--eth-'+k))),
+  area('Citi',OTHER,chartColor('--eth-other'))]},
   options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
   plugins:{legend:{display:false},tooltip:{itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,filter:i=>i.parsed.y>0,callbacks:{title:i=>i[0].label+' · '+per(+i[0].label),label:c=>' '+c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}},
   scales:{x:{stacked:true,grid:{display:false},ticks:xTicks},y:{stacked:true,min:0,max:100,grid:{color:grid},border:{display:false},ticks:{color:ink2,stepSize:20,callback:v=>v+'%'}}}}});
 
-  draw3();
-  drawArtifacts();
 }
 
 document.getElementById('showNon').addEventListener('change',e=>{c1.setDatasetVisibility(4,e.target.checked);c1.update();});
-document.getElementById('showAncient').addEventListener('change',e=>{rebuild(e.target.checked?ANCIENT:SERF);});
-sl.addEventListener('input',e=>{year=+e.target.value;draw3();drawArtifacts();});
-strip.addEventListener('click',e=>{const r=strip.getBoundingClientRect();year=Math.max(minYear,Math.min(MAXY,Math.round(minYear+(MAXY-minYear)*(e.clientX-r.left)/r.width)));sl.value=year;draw3();drawArtifacts();});
+const bS=document.getElementById('mSnap'),bC=document.getElementById('mCum');
 bS.addEventListener('click',()=>{mode='snap';bS.setAttribute('aria-pressed','true');bC.setAttribute('aria-pressed','false');draw3();});
 bC.addEventListener('click',()=>{mode='cum';bC.setAttribute('aria-pressed','true');bS.setAttribute('aria-pressed','false');draw3();});
 
@@ -603,7 +410,21 @@ new Chart(document.getElementById('c6'),{type:'line',
   }
 });
 
-rebuild(SERF);
+initYearSelector((selected,start)=>{
+  year=selected;
+  if(!c3 || minYear!==start){
+    minYear=start;
+    rebuild();
+  }
+  draw3();
+});
+systemTheme.addEventListener('change',()=>{
+  colorCache={};
+  for(const canvas of document.querySelectorAll('canvas')){
+    Chart.getChart(canvas)?.update('none');
+  }
+});
+reportHeightToParent();
 </script>
 </body>
 </html>

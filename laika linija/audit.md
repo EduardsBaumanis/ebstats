@@ -151,7 +151,7 @@ Kolonnā “Paturēt” izvēlēts viens ieraksts. Pārējos gados var saglabāt
 
 ### Vizuāli maldinošas kartītes
 
-Daudzās pilnajās lapās jau ir godīga atruna. Priekšskatījumā tā pazūd, jo [laika skala](../laika-skala.html) rāda tikai attēlu, īso tekstu un ticamības punktu.
+Daudzās pilnajās lapās jau ir godīga atruna. Priekšskatījumā tā pazūd, jo [laika skala](../linija.html) rāda tikai attēlu, īso tekstu un ticamības punktu.
 
 | Kartītes | Problēma | Ko meklēt vietā |
 |---|---|---|

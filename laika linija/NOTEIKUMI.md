@@ -1,7 +1,7 @@
 # Laika skalas liecību un artefaktu izpētes noteikumi
 
 Šis fails apraksta procesu, kā izpētīt un dokumentēt reālas, pārbaudītas liecības un artefaktus
-katram gadam lapā `laika-skala.html`. Diagrammas un karte atrodas lapā `demokratija.html`.
+katram gadam lapā `linija.html`. Diagrammas un karte atrodas lapā `demokratija.html`.
 Pagaidu "Artefakts Nr.1/2/3" un "Liecība Nr.1/2/3" pogas ar fiktīvām (`#`) saitēm pakāpeniski
 jāaizstāj ar reāliem, izpētītiem gadiem — **vienu gadu vienlaicīgi**.
 
@@ -37,7 +37,7 @@ slāņiem:
 3. Pārbaudīt katru saiti/avotu pirms iekļaušanas (ielādējas, saturs sakrīt ar aprakstu).
 4. Ja avots nav atrodams vai nav pārbaudāms — godīgi atzīmēt, neaizstāt ar izdomājumu.
 5. Izveidot HTML failu `laika linija/<gads>.html` (piem. `laika linija/1875.html`).
-   Atpakaļsaitei jāatver šis pats gads laika skalā (piem. `../laika-skala.html?year=1875`).
+   Atpakaļsaitei jāatver šis pats gads laika skalā (piem. `../linija.html?year=1875`).
 6. Pēc gada lapas pievienošanas, labošanas, pārdēvēšanas vai dzēšanas no projekta saknes
    palaist `python3 "laika linija/gadi.py"`. Pārbaudīt [gadi.md](gadi.md) un saglabāt
    pārskata izmaiņas kopā ar gada lapu. Darba laikā pārskatu var atjaunot automātiski
@@ -88,8 +88,8 @@ Katram gada failam tieši pirms `</body>` jāsatur šāds bloks (skat. `1817.htm
 - `caption`/`excerpt` jābūt īsam (derīgs kartītes priekšskatījumam, ne pilns raksts) — pilns
   izklāsts paliek pašā HTML lapas saturā.
 
-`laika-skala.html` izvēlētā gada failu ielādē tieši, nolasa tā `cardData` bloku un attēlo kartītes.
-Jaunu gadu pievienojot, nav jāmaina `laika-skala.html` — pietiek izveidot gada HTML failu ar derīgu
+`linija.html` izvēlētā gada failu ielādē tieši, nolasa tā `cardData` bloku un attēlo kartītes.
+Jaunu gadu pievienojot, nav jāmaina `linija.html` — pietiek izveidot gada HTML failu ar derīgu
 `cardData` bloku.
 
 Laika skala jāatver caur HTTP/HTTPS (piemēram, vietējo tīmekļa serveri), jo pārlūkprogrammas

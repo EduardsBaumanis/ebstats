@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laika skala — Latvieši demokrātijā un okupācijā</title>
+<title>Latviešu laika līnija</title>
 <link rel="stylesheet" href="shared.css">
 <style>
 main>section{border-top:0;padding-top:0}
+#strip{--era-800:#d4d4d4;--era-1200:#aaa;--era-1561:#818181;--era-1721:#565656}
+@media (prefers-color-scheme:dark){
+  #strip{--era-800:#494949;--era-1200:#727272;--era-1561:#9b9b9b;--era-1721:#c4c4c4}
+}
 @media (min-width:920px) and (min-height:960px){
   main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-block:2rem}
   main>section{padding-bottom:0}
@@ -43,9 +47,9 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 </div>
 <div class="era-track">
 <div id="strip"></div>
-<div id="mk"></div>
-</div>
 <input type="range" id="sl" min="1817" max="2026" step="1" value="1959" aria-label="Gads">
+<div id="mk" aria-hidden="true"></div>
+</div>
 <div id="axisLabels"></div>
 <div id="artifacts" class="yr-cols"></div>
 <p class="note" id="artifactStatus" role="status" aria-live="polite"></p>

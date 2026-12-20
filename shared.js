@@ -24,10 +24,10 @@ function st(y){if(y<=1919)return'o';if(y<=1933)return'd';if(y<=1939)return'o';if
 function per(y){if(y<=1200)return'Baltu cilšu laikmets';if(y<=1561)return'Livonijas konfederācija';if(y<=1721)return'Zviedru un Polijas–Lietuvas kundzība';if(y<SERF)return'Krievijas impērija (dzimtbūšana)';if(y<=1917)return'Krievijas impērija';if(y<=1919)return'Neatkarības karš';if(y<=1933)return'Parlamentārā republika';if(y<=1939)return'Ulmaņa autoritārais režīms';if(y===1940)return'Padomju okupācija';if(y<=1944)return'Nacistu Vācijas okupācija';if(y<=1990)return'Padomju okupācija';return'Atjaunotā neatkarīgā republika';}
 
 const ERAS=[
-{s:800,e:1200,c:'o',t:'Baltu cilšu laikmets',lbl:false},
-{s:1200,e:1561,c:'o',t:'Livonijas konfederācija',lbl:true},
-{s:1561,e:1721,c:'o',t:'Zviedru un Polijas–Lietuvas kundzība',lbl:true},
-{s:1721,e:1817,c:'o',t:'Krievijas impērija (dzimtbūšana)',lbl:true},
+{s:800,e:1200,c:'o1',t:'Baltu cilšu laikmets',lbl:false},
+{s:1200,e:1561,c:'o2',t:'Livonijas konfederācija',lbl:true},
+{s:1561,e:1721,c:'o3',t:'Zviedru un Polijas–Lietuvas kundzība',lbl:true},
+{s:1721,e:1817,c:'o4',t:'Krievijas impērija (dzimtbūšana)',lbl:true},
 {s:1817,e:1918,c:'o',t:'Krievijas impērija',lbl:true},
 {s:1918,e:1920,c:'war',t:'Neatkarības karš',lbl:true},
 {s:1920,e:1934,c:'d',t:'Parlamentārā republika',lbl:false},
@@ -36,7 +36,14 @@ const ERAS=[
 {s:1941,e:1945,c:'nz',t:'Nacistu Vācijas okupācija',lbl:true},
 {s:1945,e:1991,c:'x',t:'Padomju okupācija',lbl:true},
 {s:1991,e:2026,c:'d',t:'Atjaunotā republika',lbl:true}];
-const colorOf={o:'var(--c-o)',d:'var(--c-dl)',x:'var(--c-x)',war:'var(--c-war)',nz:'var(--c-nazi)'};
+const colorOf={
+  o:'var(--c-o)',
+  o1:'color-mix(in srgb,var(--c-o) 52%,var(--bg))',
+  o2:'color-mix(in srgb,var(--c-o) 84%,var(--ink))',
+  o3:'color-mix(in srgb,var(--c-o) 74%,var(--bg))',
+  o4:'color-mix(in srgb,var(--c-o) 76%,var(--ink))',
+  d:'var(--c-dl)',x:'var(--c-x)',war:'var(--c-war)',nz:'var(--c-nazi)'
+};
 
 // Priekšskatījumi lapā krasas.html. Noklusējuma palete “Atlants” ir definēta shared.css.
 const palettes=[
@@ -107,7 +114,8 @@ function renderEraStrip(strip,start){
     const from=Math.max(start,era.s);
     const segment=document.createElement('div');
     segment.style.flex=era.e-from;
-    segment.style.background=colorOf[era.c];
+    segment.style.background=colorOf.o;
+    segment.style.background=`var(--era-${era.s}, ${colorOf[era.c]})`;
     segment.title=from+'–'+era.e+' '+era.t;
     strip.appendChild(segment);
   }
@@ -183,10 +191,10 @@ function initYearSelector(onSelect){
 
   toggle.addEventListener('change',()=>setRange(Number(slider.value)));
   slider.addEventListener('input',()=>select(Number(slider.value)));
-  strip.addEventListener('click',event=>{
-    const rect=strip.getBoundingClientRect();
-    const fraction=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
-    select(Math.round(start+(MAXY-start)*fraction));
+  slider.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse')return;
+    const segment=Array.from(strip.children).find(el=>event.clientX<el.getBoundingClientRect().right);
+    slider.title=(segment||strip.lastElementChild).title;
   });
   setRange(initial);
   new ResizeObserver(renderAxis).observe(axis);

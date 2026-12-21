@@ -73,7 +73,7 @@ function buildCard(kickerLabel,item,href){
   if(hasLink){el.href=href;el.target='_blank';el.rel='noopener';}
   if(item&&item.img){
     const img=document.createElement('img');
-    img.className='thumb';img.src=item.img;img.alt='';img.loading='lazy';
+    img.className='thumb';img.src=item.img;img.alt=item.alt||item.caption||'';img.loading='lazy';
     el.appendChild(img);
   }else{
     const thumb=document.createElement('div');

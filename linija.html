@@ -30,6 +30,7 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 .yr-card .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--neutral)}
 .yr-card .thumb-ph{width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--neutral);color:var(--muted);font-size:26px}
 .yr-card .body{padding:9px 11px}
+.yr-card.image-pending .body{visibility:hidden}
 .yr-card .kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--c-dl);font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between;gap:6px}
 .yr-card .kicker .conf-dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:2px}
 .yr-card .conf-dot.verified{background:#1b9e4b}
@@ -66,14 +67,21 @@ const CLASSES=[
   {numeral:'II',label:'Latvietis vidusslānis'},
   {numeral:'III',label:'Latvietis 1%'}
 ];
-function buildCard(kickerLabel,item,href){
+function buildCard(kickerLabel,item,href,waitForImage=false){
   const hasLink=!!(href&&item&&item.conf!=='none');
   const el=document.createElement(hasLink?'a':'div');
   el.className='yr-card'+(item?'':' placeholder');
   if(hasLink){el.href=href;el.target='_blank';el.rel='noopener';}
   if(item&&item.img){
+    if(waitForImage)el.classList.add('image-pending');
     const img=document.createElement('img');
-    img.className='thumb';img.src=item.img;img.alt=item.alt||item.caption||'';img.loading='lazy';
+    img.className='thumb';img.alt=item.alt||item.caption||'';img.loading=waitForImage?'eager':'lazy';
+    if(waitForImage){
+      const showText=()=>el.classList.remove('image-pending');
+      img.addEventListener('load',showText,{once:true});
+      img.addEventListener('error',showText,{once:true});
+    }
+    img.src=item.img;
     el.appendChild(img);
   }else{
     const thumb=document.createElement('div');
@@ -104,7 +112,7 @@ function renderArtifacts(data,currentYear){
     head.className='yr-col-head';
     head.textContent=numeral;
     col.appendChild(head);
-    col.appendChild(buildCard('Artefakts Nr.'+(i+1),data?data.artifacts[i]:null,href));
+    col.appendChild(buildCard('Artefakts Nr.'+(i+1),data?data.artifacts[i]:null,href,true));
     col.appendChild(buildCard('Liecība Nr.'+(i+1),data?data.testimonies[i]:null,href));
     artifacts.appendChild(col);
   }

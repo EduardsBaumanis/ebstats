@@ -51,13 +51,27 @@ Katrā sadaļā secība:
 1. **Avots** (vienmēr pirmais, pirms satura) — publikācija/kolekcija, autors (ja zināms), datums,
    saite uz pirmavotu.
 2. **Saturs**:
-   - Artefaktam — attēls (`<img>` vai saite uz attēlu, ja tiešs iegults attēls nav iespējams).
+   - Artefaktam — vietējais attēls (`<img>`) un apraksts.
    - Liecībai — teksts (īss, 1–4 teikumu izvilkums vai apraksts, latviešu valodā; ja oriģināls
      cittautu valodā, tulkots un tas atzīmēts).
 3. **Piezīme par ticamību** — "verificēts" / "atrasts, bet nepārbaudīts" / "avots nav atrasts".
 
 Artefakti un liecības failā jātur **vizuāli un strukturāli nodalīti** (nevis sajaukti vienā
 plūsmā) — piemēram, divas sadaļas "Artefakti" un "Liecības", katra ar saviem 3 apakšblokiem.
+
+## Attēlu glabāšana
+
+Visus lapās rādītos attēlus glabā mapē `laika linija/atteli/`. Avota sadaļā
+saglabā saiti uz oriģinālu vai tā kataloga ierakstu, autoru un pieejamo licences informāciju.
+
+- Pamatattēla faila nosaukumu veido no gada un artefakta numura, piemēram, `1817-3.jpg`.
+  Papildu attēlam pievieno atšķirīgu sufiksu, piemēram, `1817-3-extra.jpg`.
+  Paplašinājumam jāatbilst faktiskajam faila formātam.
+- Gada lapā lieto `<img src="atteli/1817-3.jpg" alt="…">`. Kartītes lauks `img`
+  norāda uz to pašu pamatattēlu no `linija.html` atrašanās vietas, piemēram,
+  `laika%20linija/atteli/1817-3.jpg`.
+- Attēlu ceļus un failu esamību var pārbaudīt no projekta saknes ar
+  `python3 "laika linija/parbaudit_attelus.py"`.
 
 ## Obligāts `cardData` JSON bloks
 
@@ -68,7 +82,7 @@ Katram gada failam tieši pirms `</body>` jāsatur šāds bloks (skat. `1817.htm
 {
   "year": <gads>,
   "artifacts": [
-    {"img":"<attēla URL>","caption":"<īss 1-2 teikumu apraksts>","conf":"verified|unverified|none"},
+    {"img":"laika%20linija/atteli/<gads>-1.jpg","caption":"<īss 1-2 teikumu apraksts>","conf":"verified|unverified|none"},
     {"img":"...","caption":"...","conf":"..."},
     {"img":"...","caption":"...","conf":"..."}
   ],

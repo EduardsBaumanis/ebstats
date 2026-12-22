@@ -2,9 +2,11 @@
 
 2026. gada 21. decembris · [Kritēriji](criteria.md) · [Izpētes noteikumi](NOTEIKUMI.md) · [Laika līnija](../linija.html)
 
+**[22. decembra labojumi](#labojumi) aptver visas 31 atkārtojumu grupas R01–R31.** Sākotnējie vērtējumi un gadu tabulas dokumentē 21. decembra stāvokli.
+
 **Aptvērums ir visi 210 gadi no 1817. līdz 2026. gadam, 630 artefakti un 630 liecības.** Katram gadam zemāk ir sešu pozīciju pārbaudes rezultāti un viens prioritārs redakcionālais ieteikums. Avotu satura pārbaude ir izlases veida. Audits neapliecina katra citāta, skaitļa vai ārējā attēla autentiskumu.
 
-**Vispirms jālabo 1866. gada priekšskatījumi un 2002. gada algas skaidrojums.** Pirmajā gadījumā vienā kartītē ir cits objekts, otrajā trūkst derīga attēla. Otrajā saīsinājums maina statistikas nozīmi. Pēc tam jāatjauno nederīgās atsauces un jāizvēlas, kurā gadā atstāt atkārtotos objektus.
+**Vispirms jālabo 1866. gada priekšskatījumi un 2002. gada algas skaidrojums.** Pirmajā gadījumā vienā kartītē ir cits objekts, otrajā trūkst derīga attēla. Otrajā saīsinājums maina statistikas nozīmi. Pēc tam jāatjauno nederīgās atsauces.
 
 [Steidzamie labojumi](#steidzami) · [Avotu pārbaude](#avoti) · [Atkārtojumi](#sakritibas) · [Attēli un saskarne](#ekrans) · [Vērtējums pēc kritērijiem](#vertejums) · [Visi gadi](#gadi) · [Metode un robežas](#metode)
 
@@ -109,9 +111,58 @@ Tabulā saite apzināti ved uz auditā pārbaudīto adresi. Kļūda attiecas uz 
 
 **Avota statuss jāvērtē atsevišķi no lapas tehniskās darbības.** Vietnē jau ir trīs `unverified` pozīcijas — [1821](1821.html) L1, [1824](1824.html) L3 un [1890](1890.html) A2. Vispirms pārbaudīt ārsta novērojumus, biogrāfisko pamatojumu un portreta datējumu. Pārējās vietnes zaļās atzīmes šis audits automātiski nepārapstiprina.
 
+<a id="labojumi"></a>
+
+## Atkārtojumu pārbaude pēc labojumiem · 2026. gada 22. decembris
+
+**Visās 31 grupās atkārtojumi novērsti.** No sākotnējiem 73 artefaktiem 42 aizstāti 40 gadu lapās. Gan 1852., gan 1936. gadā mainītas divas kartītes. R26 ir atsevišķs gadījums. Paralēli rediģētajā [1950. gada A2](1950.html) jau ievietots Dziesmu svētku kopskats Esplanādē, tāpēc agrāk piedāvātā augstceltne vairs nav galvenais objekts nevienā no abiem gadiem.
+
+Pārbaudē skaitīts kartītes galvenais objekts atbilstoši K08. Valdnieka vārds rīkojumā, darbavieta biogrāfijā un ēka fotogrāfijas fonā var atkārtoties. Piemēram, 1955. gadā redzama jaunuzceltā Mežaparka estrāde, bet 2008. gadā uzmanības centrā ir kopkoris. [1936. gada L1](1936.html) tagad apraksta slaucēju darba laiku Malnavā, [2001. gada L2](2001.html) — amatniekus Ķīpsalas mēbeļu gadatirgū.
+
+| Grupa | Sākotnējais objekts | Saglabāts | Aizstātās kartītes un jaunie temati |
+|---|---|---|---|
+| R01 | Rizgu rija | [1819 A1](1819.html) | [1818 A1](1818.html) Šillera “Laupītāju” tulkojuma rokraksts |
+| R02 | Jelgavas akadēmiskā ģimnāzija | [1818 A2](1818.html) | [1852 A2](1852.html) Rīgā izdota brošūra par ārstniecības augu viltojumu atpazīšanu |
+| R03 | Durbes pils | [1821 A3](1821.html) | [1820 A3](1820.html) Bišumuižas kungu nams |
+| R04 | Gatartas muižas pils | [1824 A3](1824.html) | [1823 A3](1823.html) Vidzemes guberņas valdes pavēle par nodevām |
+| R05 | Lestenes baznīca | [1826 A2](1826.html) | [1824 A2](1824.html) Jēzus draudzes mācītāja nekrologs |
+| R06 | Rīgas Sv. Jāņa baznīca | [1833 A2](1833.html) | [1832 A2](1832.html) Skolotājas darba sludinājums Rīgā<br>[1846 A2](1846.html) Grāmatu nomas vietas Rīgas adrešu grāmatā |
+| R07 | Tērbatas Universitātes galvenā ēka | [1854 A2](1854.html) | [1835 A3](1835.html) Atļauja iespiest “Rigasche Zeitung” |
+| R08 | Nikolajs I | [1855 A3](1855.html) | [1836 A3](1836.html) Baltijas guberņu centri statistiskajā kartē<br>[1853 A3](1853.html) Fotogrāfa Jūliusa Franka piedāvājums muižniekiem |
+| R09 | Rīgas pilsētas teātris Vāgnera ielā 4 | [1837 A2](1837.html) | [1838 A2](1838.html) Rindes baznīcas sprediķu izdevums |
+| R10 | Rīgas pils | [1988 A1](1988.html) | [1841 A3](1841.html) Muižnieki Rīgas viesnīcu viesu sarakstā<br>[1842 A3](1842.html) Landrātu kolēģijas paziņojums par klaušām<br>[1898 A3](1898.html) Gubernatora lēmumi par amatiem Kurzemē |
+| R11 | Lielā ģilde | [1899 A3](1899.html) | [1840 A2](1840.html) Preses ieteikumi teātra repertuāram |
+| R12 | Priedes krogs | [1853 A1](1853.html) | [1843 A1](1843.html) Raksts par kalpu brīvo laiku svētdienās |
+| R13 | Aleksandrs Suvorovs | [1848 A3](1848.html) | [1851 A3](1851.html) Viļķenes muižas izsoles paziņojums<br>[1852 A3](1852.html) Rīgas–Bolderājas telegrāfa tarifi |
+| R14 | Aleksandrs II | [1866 A3](1866.html) | [1857 A3](1857.html) Trīs rubļu kredītbiļete<br>[1868 A3](1868.html) Rīgas rātes sēžu laiki un birģermeistari |
+| R15 | Aleksandrs III | [1881 A3](1881.html) | [1883 A3](1883.html) Rīgas Komercbankas paraksta tiesības<br>[1890 A3](1890.html) Dinaburgas pilsētas valde |
+| R16 | Jānis Čakste | [1925 A3](1925.html) | [1889 A2](1889.html) Mūzikas komisijas sēdes darba kārtība<br>[1895 A2](1895.html) Jelgavas Dziesmu svētku kopkoris |
+| R17 | Rainis jeb Jānis Pliekšāns | [1897 A2](1897.html) | [1891 A2](1891.html) Rokasgrāmata lauku teātru vadītājiem |
+| R18 | Cesvaines pils | [1893 A3](1893.html) | [1896 A3](1896.html) Viesnīcas “Imperial” sludinājums |
+| R19 | Nikolajs II | [1894 A3](1894.html) | [1910 A3](1910.html) Pētera I pieminekļa atklāšana Rīgā |
+| R20 | Liepājas Jūras katedrāle | [1903 A3](1903.html) | [1902 A1](1902.html) Rīgas Aleksandra tirgus paviljoni |
+| R21 | Raiņa bulvāris 19 | [1919 A2](1919.html) | [1914 A2](1914.html) Jaunā Rīgas teātra izrāde “Tornī” |
+| R22 | Zigfrīds Anna Meierovics | [1921 A3](1921.html) | [1923 A3](1923.html) Rīkojums par tranzītkravu pārkraušanu Šķirotavā |
+| R23 | Kārlis Ulmanis | [1934 A3](1934.html) | [1935 A3](1935.html) Piecu biedrību slēgšanas lēmumi<br>[1936 A3](1936.html) Ministrijas rīkojumi par kaimiņvalstu svētkiem skolās |
+| R24 | Brīvības piemineklis | [1935 A1](1935.html) | [1987 A1](1987.html) “Straumes” strādnieku ekskursija<br>[2001 A1](2001.html) “Zemnieku kliņģera” etiķete |
+| R25 | Ķeguma HES | [1939 A1](1939.html) | [1936 A1](1936.html) Liepājas kara ostas darbnīcas strādnieki |
+| R26 | Zinātņu akadēmijas augstceltne | Nav saglabāts | [1946 A2](1946.html) Gostiņu septiņgadīgās skolas kopbilde |
+| R27 | Stūra māja | [1983 A3](1983.html) | [1948 A3](1948.html) Valsts drošības iestāde Konstitūcijas plakātā |
+| R28 | Arvīds Pelše | [1958 A3](1958.html) | [1954 A3](1954.html) Talsu rajona izpildu komitejas sekretāre izstādē Maskavā |
+| R29 | Ņikita Hruščovs | [1959 A3](1959.html) | [1955 A3](1955.html) Aicinājums uz 27. februāra vēlēšanām |
+| R30 | Mežaparka Lielā estrāde | [1955 A2](1955.html) | [1985 A2](1985.html) Indra Briķe Liepājas teātra izrādē “Bundziniece”<br>[2023 A2](2023.html) Festivāla “Kuldīgas vasaras vitrāžas” brošūra |
+| R31 | Anatolijs Gorbunovs | [1988 A3](1988.html) | [1989 A3](1989.html) “Atmodas” ziņa par Ministru Padomes sarunām ar Tautas fronti |
+
+### Pārbaudes rezultāti un atrunas
+
+- Kopā pārbaudīti 630 artefaktu priekšskatījumi. Visas attēlu adreses ir unikālas. Vietējiem attēliem nav vienādu SHA-256 kontrolsummu. Katrā no 42 aizstātajām pozīcijām kartīte un gada lapa rāda to pašu vietējo failu, kuram pievienots alternatīvais teksts un avota saite. Adrešu salīdzinājums vien nevar atklāt dažādus viena kadra apgriezumus.
+- Chromium pārbaudē visām 210 lapām darbojās atgriešanās pie attiecīgā gada un sešas kartīšu saites. Pārbaudīti 375 un 1280 pikseļu platumi, tumšais un gaišais režīms. Visi vietējie attēli ielādējās. Ārējo attēlu ielāde bija izslēgta. Šaurajā skatā 27 gadu lapās vēl ir horizontāla pārplūde. Nevienā no aizstātajiem blokiem tā netika konstatēta.
+- [1853 A1](1853.html) Priedes krogs ilustrē laikmeta sadzīvi. Muzeja apraksts neapstiprina darbību tieši 1853. gadā. [1902 A1](1902.html) tirgus paviljonus atklāja 1902. gadā, bet fotogrāfija datēta ar 1902.–1904. gadu. [1989 A3](1989.html) par vienošanos liecina laikraksta atstāsts. Paša lēmuma faksimils nav atrasts.
+- **D15 paliek atvērts.** LNB katalogā lietošanas tiesības nav skaidri noteiktas vairākiem attēliem, tostarp 1857 A3, 1902 A1, 1910 A3, 1914 A2, 1936 A1, 1946 A2, 1954 A3, 1985 A2, 1989 A3, 2001 A1 un 2023 A2. Ar avota norādi vien nepietiek, lai apstiprinātu pārpublicēšanas atļauju.
+
 <a id="sakritibas"></a>
 
-## Dublikāti un radniecīgas tēmas
+## Dublikāti un radniecīgas tēmas · sākotnējais vērtējums
 
 Grupējums veidots pēc attēla galvenās tēmas un lapā dotās identifikācijas. Atšķirīgs fotogrāfs, amats vai ēkas nosaukums var slēpt vienu objektu. Viena gada izvēle ir redakcionāls ieteikums. Zvaigznīte nozīmē, ka vispirms jāprecizē datējums vai jāiegūst tiešāks materiāls. Ēku pārbūves un viena cilvēka lomas izvērtētas arī pēc to nozīmes konkrētajā gadā.
 

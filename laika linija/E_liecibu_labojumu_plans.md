@@ -41,7 +41,7 @@ Liecība vairs nav E, ja tai ir tā gada avots ar konkrētu vietu (K1 ≥ 4, K2 
 
 ## 5. Atrastās kļūdas ārpus E saraksta
 
-- **1862 · liecība I:** liecībā rakstīts, ka *Mājas Viesis* “ziņo par ugunsgrēku Paisteles draudzē”. Raksta skenējumā (Nr. 15, 1862. gada 9. aprīlis, 116. lpp.) “uguns” ir pārnestā nozīmē. Raksts stāsta par reliģisku atmodu — “tas uggunes, ko Kristus no debbesim atnessis, Paisteles draudses sirdi degg”. Liecība jālabo.
+- **1862 · liecība I:** liecībā rakstīts, ka *Mājas Viesis* “ziņo par ugunsgrēku Paisteles draudzē”. Raksta skenējumā (Nr. 15, 1862. gada 9. aprīlis, 116. lpp.) “uguns” ir pārnestā nozīmē. Raksts stāsta par reliģisku atmodu — “tas uggunes, ko Kristus no debbesim atnessis, Paisteles draudses sirdi degg”. **Izlabots (2026. g. dec.):** liecība un 1. artefakts pārrakstīti pēc skenējuma (116.–119. lpp.). Saimnieka vārds ir “Jahnis Warres”, ne “Wartes”. Stāsta varoņi ir igauņu zemnieki, kurus laikraksts rāda latviešiem kā paraugu; to norāda piezīme.
 
 ## 6. Progress
 

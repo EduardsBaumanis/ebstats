@@ -59,6 +59,11 @@ Katrā sadaļā secība:
 Artefakti un liecības failā jātur **vizuāli un strukturāli nodalīti** (nevis sajaukti vienā
 plūsmā) — piemēram, divas sadaļas "Artefakti" un "Liecības", katra ar saviem 3 apakšblokiem.
 
+Noformējums: tūlīt pēc lapas `<style>` bloka jābūt `<link rel="stylesheet" href="gads.css">`.
+[gads.css](gads.css) attēlo artefaktus kā plakātus un liecības kā avīžu izgriezumus. Tas sadaļas
+atšķir pēc secības: `h2.section` „Artefakti”, 3 × `.item`, `h2.section` „Liecības”, 3 × `.item`,
+visi kā blakus elementi vienā vecākelementā. Šo secību nedrīkst mainīt.
+
 ## Attēlu glabāšana
 
 **Katrs jauns attēls jāsaglabā mapē `laika linija/atteli/`. Ikreiz, kad attēlu labo vai

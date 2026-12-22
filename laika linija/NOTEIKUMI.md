@@ -61,8 +61,13 @@ plūsmā) — piemēram, divas sadaļas "Artefakti" un "Liecības", katra ar sav
 
 ## Attēlu glabāšana
 
-Visus lapās rādītos attēlus glabā mapē `laika linija/atteli/`. Avota sadaļā
-saglabā saiti uz oriģinālu vai tā kataloga ierakstu, autoru un pieejamo licences informāciju.
+**Katrs jauns attēls jāsaglabā mapē `laika linija/atteli/`. Ikreiz, kad attēlu labo vai
+aizstāj, šajā mapē jāatjaunina arī pats attēla fails.** Tas attiecas gan uz pamatattēliem,
+gan uz papildu attēliem. Ja mainās faila nosaukums vai paplašinājums, atjaunini visus
+ceļus uz to gada lapā un `cardData` blokā.
+
+Avota sadaļā saglabā saiti uz oriģinālu vai tā kataloga ierakstu, autoru un pieejamo
+licences informāciju.
 
 - Pamatattēla faila nosaukumu veido no gada un artefakta numura, piemēram, `1817-3.jpg`.
   Papildu attēlam pievieno atšķirīgu sufiksu, piemēram, `1817-3-extra.jpg`.

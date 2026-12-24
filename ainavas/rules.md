@@ -183,7 +183,8 @@ Failu nosaukums atbilst `pilseta-1.jpg` līdz `pilseta-5.jpg` vai
 ## Daba
 ```
 
-Tiesības pārbaudi katram darbam. Latvijā autortiesības parasti ir spēkā 70 gadus pēc autora
+Kolekcija ir izglītības vajadzībām, tāpēc autortiesības vai trūkstoša atļauja **nav iemesls attēlu nesaglabāt**
+(lietotāja lēmums 2026-12-24). Tiesību statusu tomēr pieraksti katram darbam. Latvijā autortiesības parasti ir spēkā 70 gadus pēc autora
 nāves, tāpēc 20. un 21. gadsimta darbi bieži vēl ir aizsargāti. Ja attēlu nedrīkst brīvi
 izmantot vai statuss nav skaidrs, to skaidri atzīmē.
 

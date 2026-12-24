@@ -12,7 +12,13 @@ mākslas muzejs šim laikam min arī akadēmismu, romantismu un bīdermeijeru. P
 - [Nacionālā enciklopēdija: klasicisms, tēlotājā mākslā](https://enciklopedija.lv/skirklis/61146)
 - [LNMM: ekspozīcija „Latvijas māksla 1780–1915”](https://lnmm.gov.lv/latvijas-nacionalais-makslas-muzejs/par-muzeju/pastavigas-ekspozicijas/latvijas-maksla-1780-1915-1)
 
-**Kopsavilkums:** 0 no 10 vietām (pilsēta 0 no 5, daba 0 no 5). Neviens darbs, kas atbilst visām prasībām, nav atrasts, un attēli nav saglabāti.
+**Kopsavilkums:** 3 no 10 vietām (pilsēta 1 no 5, daba 2 no 5). **Visi trīs ir izņēmumi** (rules.md, „Izņēmums posmiem pirms 1850. gada”):
+viena autora, Hermaņa Frīdriha Vēbera, Latvijas skati, un viņa latviešu tautība nav pierādīta. Visi attēli ir **melnbaltas akvareļu fotogrāfijas**.
+Latviešu autora darbs, kas atbilst visām prasībām, nav atrasts.
+
+**Par autoru un attēliem:** Hermanis Frīdrihs Vēbers (Waeber / Wäber, 1761 Ēdole – 1833) pēc Leksikona studēja teoloģiju, bija mājskolotājs un labs zīmētājs;
+tautība tur nav norādīta. Europeana ierakstus sniedz Marburgas fotoarhīvs; faili lejupielādēti no saites pašā ierakstā un glabājas bildindex.de, kas whitelist.md
+nav minēta. Oriģinālu atrašanās vieta ierakstos ir Jelgava („Mitau”); kur tie ir tagad, nav pārbaudīts.
 
 **Saīsinājumi:** LNMM — Latvijas Nacionālais mākslas muzejs; NMKK — [Nacionālā muzeju krājuma kopkatalogs](https://www.nmkk.lv);
 RVKM — Rīgas vēstures un kuģniecības muzejs; Leksikons — Vilhelma Neimaņa
@@ -34,7 +40,7 @@ RVKM — Rīgas vēstures un kuģniecības muzejs; Leksikons — Vilhelma Neima�
   1810.–1814. gada nav atrasts, bet avots, kas tieši apstiprinātu, ka tāda nebija, arī nav atrasts.
 
 **Kur meklēts (2026. gada 24. decembrī):** Nacionālā enciklopēdija, Latvijas mākslas vēsture, NMKK, Wikimedia Commons, LNMM un RVKM vietnes,
-Digitālā bibliotēka (Latvijas Nacionālās bibliotēkas ieeja), Leksikons, tīmekļa meklēšana.
+Digitālā bibliotēka (Latvijas Nacionālās bibliotēkas ieeja), Leksikons, Europeana (Vēbera darbi), tīmekļa meklēšana.
 **Nepārbaudīts:** Commons kategoriju pārmeklēšana ar skriptu un daļa vaicājumu apstājās laika un pieprasījumu ierobežojumu dēļ. Vietnē
 „Latvijas mākslas vēsture” 1780.–1840. gada nodaļas satura rādītājā nav. Nav lasīta Eduarda Kļaviņa nodaļa „Fine Art 1780–1840”
 („Art History of Latvia”, III sēj., 2019) un Sarmītes Fogeles grāmata par Eginku (1994); tie ir labākie avoti, kur vēl meklēt mazāk zināmus
@@ -42,41 +48,72 @@ latviešu izcelsmes autorus. Periodika.lv un 1810.–1814. gada grāmatas un kal
 
 ## Pilsēta
 
-### pilseta-1 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Atrastie Rīgas skati ir vācu vai nepierādītas tautības autoru darbi.
+### pilseta-1.jpg — Aizpute ar ordeņa pili („Hasenpoth”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: Hermanis Frīdrihs Vēbers (Waeber / Wäber, 1761–1833)
+- Gads: 1814
+- Veids: akvarelis (melnbalta fotogrāfija)
+- Tehnika: papīrs, akvarelis; 39 × 55 cm
+- Vieta attēlā: Aizpute ar ordeņa pili, priekšā ūdenstilpe ar laivu
+- Izšķirtspēja: 1703 × 1200 px
+- Atbilstība stilam: precīza mazpilsētas vedute ar mierīgu ūdens spoguli un tumšāku priekšplānu.
+- Avots: inventāra nr. III.296.2380; [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_YBONRGIWA5D4DKH6OB26U2DXJ4A2TIYL)
+- Tiesības: darba autortiesības beigušās; fotogrāfijai avotā norādīts „In Copyright”, tāpēc pirms publicēšanas jāprasa Marburgas fotoarhīvam
+- Statuss: attēls, autors un gads pārbaudīti avota ierakstā; pašā attēlā paraksta vai gada nav; augšā redzami negatīva skrāpējumi
 
 ### pilseta-2 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”. Droši datēts Rīgas skats ar pietiekami lielu attēlu nav atrasts; labākie kandidāti ir zemāk.
 
 ### pilseta-3 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt pilseta-2.
 
 ### pilseta-4 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt pilseta-2.
 
 ### pilseta-5 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt pilseta-2.
 
 ## Daba
 
-### daba-1 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Atrastās ziņas par dabas skatiem attiecas uz vācu un vācbaltiešu autoriem.
+### daba-1.jpg — Ēdoles pils („Schloss Edwahlen”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: Hermanis Frīdrihs Vēbers (Waeber / Wäber, 1761–1833)
+- Gads: 1814 (šī akvareļa ierakstā „1814?”; gadu apstiprina tā paša skata [priekšzīmējums](https://www.europeana.eu/lv/item/199/item_UBBMNYMGR5CVA7423J43AFEQ4DFZFABH) ar uzrakstu „Edwahlen 1814”)
+- Veids: akvarelis (melnbalta fotogrāfija)
+- Tehnika: papīrs, akvarelis; 38,4 × 54,7 cm
+- Vieta attēlā: Ēdoles pils aiz ūdens, priekšā ganāmpulks
+- Izšķirtspēja: 1613 × 1124 px; nogriezta tikai apmale ap darbu, sākotnējais fails 1688 × 1200 px
+- Atbilstība stilam: pils vedute, kurā lielāko daļu aizņem lauku ainava ar ūdeni, kokiem un lopiem.
+- Avots: inventāra nr. III.287; [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_QEPUR4NI6HNMPCOOGXGRUDNIWWTLHSNI)
+- Tiesības: darba autortiesības beigušās; fotogrāfijai avotā norādīts „In Copyright”, tāpēc pirms publicēšanas jāprasa Marburgas fotoarhīvam
+- Statuss: attēls un autors pārbaudīti avota ierakstā, gads — pēc priekšzīmējuma; pašā attēlā paraksta vai gada nav
 
-### daba-2 — nav atrasts
-- Meklēts: skatīt daba-1.
+### daba-2.jpg — Dundaga („Bey Dondangen”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: Hermanis Frīdrihs Vēbers (Waeber / Wäber, 1761–1833)
+- Gads: 1814 (avotā uzraksts „Bey Dondangen, 1814 n. d. Natur gez. und gem. v. H. F. Weber”)
+- Veids: akvarelis (melnbalta fotogrāfija)
+- Tehnika: papīrs, akvarelis; 38,7 × 55 cm
+- Vieta attēlā: Dundagas pils un baznīca aiz ūdens, priekšā divas veļas mazgātājas
+- Izšķirtspēja: 1684 × 1200 px
+- Atbilstība stilam: līdzsvarota klasicisma ainava ar ūdens spoguli un koka kulisi labajā malā.
+- Avots: inventāra nr. III. 297; [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_TA4KL2DJKR3P32FO3M52K7Q6WBOWYGR7)
+- Tiesības: darba autortiesības beigušās; fotogrāfijai avotā norādīts „In Copyright”, tāpēc pirms publicēšanas jāprasa Marburgas fotoarhīvam
+- Statuss: attēls, autors un gads pārbaudīti avota ierakstā; uzraksts šajā fotogrāfijā nav redzams
 
 ### daba-3 — nav atrasts
-- Meklēts: skatīt daba-1.
+- Meklēts: skatīt „Kur meklēts”. Vēl divi Vēbera 1814. gada ieraksti Europeana ir Ēdoles un Aizputes priekšzīmējumi, kas atkārto saglabātos skatus.
 
 ### daba-4 — nav atrasts
-- Meklēts: skatīt daba-1.
+- Meklēts: skatīt daba-3.
 
 ### daba-5 — nav atrasts
-- Meklēts: skatīt daba-1.
+- Meklēts: skatīt daba-3.
 
 ## Labākie neatbilstošie Latvijas skati
 
-Attēli nav saglabāti. Saraksts domāts lēmumam, vai tik agriem posmiem pieļaut izņēmumus.
+Šo darbu attēli nav saglabāti. Saraksts sastādīts, pirms rules.md pieļāva cittautu autoru Latvijas skatus. **Autora tautība Latvijas skatam vairs nav šķērslis**;
+šķērslis paliek pārējie iemesli: nav attēla, tas ir par mazu, datējums ir nedrošs vai skatā nav Latvija.
 
 - **Karls Traugots Fehhelms (1748 Drēzdene – 1819 Rīga), Pēterburgas priekšpilsētas degšana Rīgā** (1812) —
   [Commons, 1100 × 719 px](https://commons.wikimedia.org/wiki/File:Burning_of_St_Petersburg_vorstadt_Riga_(Carl_Traugott_Fechhelm,_1812).jpg).

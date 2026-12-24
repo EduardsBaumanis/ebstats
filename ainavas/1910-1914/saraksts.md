@@ -15,9 +15,9 @@ ainava ap 1910. gadu kļūst nosvērtāka un tuvojas neoklasicismam.
 - [Nacionālā enciklopēdija: Glezniecība Latvijā](https://enciklopedija.lv/skirklis/21549-glezniec%C4%ABba-Latvij%C4%81)
 - [Latvijas Nacionālais mākslas muzejs: Latvian Art 1780–1915](https://lnmm.gov.lv/en/latvian-national-museum-of-art/about-us/permanent-exhibitions/latvian-art-1780-1915-1)
 
-**Kopsavilkums:** beigu pārbaudes laikā saglabāti 3 no 10 attēliem (0 pilsētas, 3 dabas); visi ir gleznojumi,
-preses attēlu nav. Saglabāti Kalves, Romaņa un Drēviņa darbi. Pārējās pilsētas vietas un četras dabas vietas
-nav aizpildītas, jo nav atrasts izmēriem un tiesībām atbilstošs avots. Meklēšana pārtraukta 2026. gada 24. decembrī.
+**Kopsavilkums:** beigu pārbaudes laikā saglabāti 6 no 10 attēliem (1 pilsēta, 5 dabas); visi ir gleznojumi,
+preses attēlu nav. Saglabāti Tillberga, Kalves, Romaņa, Purvīša, Rozentāla un Drēviņa darbi. Pārējās četras pilsētas vietas
+nav aizpildītas. Meklēšana pārtraukta 2026. gada 24. decembrī.
 
 **Saīsinājumi:** LNMM — Latvijas Nacionālais mākslas muzejs; NMKK — [Nacionālā muzeju krājuma
 kopkatalogs](https://www.nmkk.lv), kur darbu var atrast pēc autora un nosaukuma. Priekšmetu lapas
@@ -36,9 +36,17 @@ kā 1200 px; 2026. gada 24. decembrī tā prasīja CAPTCHA, tāpēc jaunajiem da
 
 ## Pilsēta
 
-### pilseta-1 — nav atrasts
-- Pārbaudīts kandidāts: Jānis Roberts Tillbergs, „Rīga” (1912), LNMM inv. nr. VMM-28262.
-- Bloķētājs: darbs aizsargāts ar autortiesībām līdz 2042. gada beigām, un muzeja atļaujas nav saņemta.
+### pilseta-1.jpg — Rīga
+- Autors: Jānis Roberts Tillbergs (1880–1972)
+- Gads: 1912 (paraksts un gads kreisajā apakšējā stūrī)
+- Veids: glezna
+- Tehnika: eļļa, audekls, 61 × 82 cm
+- Vieta attēlā: Rīga, Daugavas osta ar Vecrīgas torņiem
+- Izšķirtspēja: 1500 × 1104 px — zemākas kvalitātes dublējums; gar malām redzama šaura rāmja josla
+- Atbilstība stilam: brīvā dabā vērota osta ar mainīgu mākoņu gaismu un atspīdumiem ūdenī; stils tuvāks reālismam nekā pārējiem darbiem.
+- Avots: LNMM, inv. nr. VMM-28262 (NMKK); attēls: [Nacionālā enciklopēdija: Jānis Roberts Tillbergs](https://enciklopedija.lv/skirklis/161676-J%C4%81nis-Roberts-Tillbergs)
+- Tiesības: **darbs aizsargāts ar autortiesībām līdz 2042. gada beigām**; foto: N. Brasliņš
+- Statuss: verificēts
 
 ### pilseta-2 — nav atrasts
 ### pilseta-3 — nav atrasts
@@ -89,11 +97,29 @@ Autors, gads, motīvs un stils der; vietu varēs aizpildīt, ja atradīs failu a
 - Tiesības: darba autortiesības beigušās; attēls: LNMM
 - Statuss: verificēts
 
-### daba-3 — nav atrasts
-- Pārbaudītie kā Pavasara ūdeņi (Maestoso) (Purvītis, 1910) un Pavasara ainava. Sigulda (Rozentāls, 1913)
-  netika saglabāti, jo pieejamās verificētās kopijas neizpildīja 1200 px slieksni.
+### daba-3.jpg — Pavasara ūdeņi (Maestoso)
+- Autors: Vilhelms Purvītis (1872–1945)
+- Gads: 1910 (NMKK un Google Arts & Culture; Nacionālajā enciklopēdijā arī „ap 1910” un „ne vēlāk par 1911”)
+- Veids: glezna
+- Tehnika: eļļa, audekls, 102,5 × 144 cm
+- Vieta attēlā: nav zināma
+- Izšķirtspēja: 5645 × 4001 px; avota fotogrāfijā pa labi no centra ir mazs balts pusloka plankums, visticamāk, fotografēšanas defekts
+- Atbilstība stilam: sārta bērzu birze, kūstošs sniegs un tumšs palu ūdens veido svinīgu pavasara noskaņu.
+- Avots: LNMM, inv. nr. VMM-13470 (NMKK); [attēla lapa](https://commons.wikimedia.org/wiki/File:Vilhelms_Purv%C4%ABtis_-_Spring_Waters_(Maestoso)_-_Google_Art_Project.jpg)
+- Tiesības: darba autortiesības beigušās; Wikimedia Commons fails atzīmēts kā publiskais īpašums
+- Statuss: verificēts
 
-### daba-4 — nav atrasts
+### daba-4.jpg — Pavasara ainava. Sigulda
+- Autors: Janis Rozentāls (1866–1916)
+- Gads: 1913 (paraksts un gads labajā apakšējā stūrī)
+- Veids: glezna
+- Tehnika: eļļa, audekls, 55 × 74 cm
+- Vieta attēlā: Sigulda
+- Izšķirtspēja: 1500 × 1089 px — zemākas kvalitātes dublējums
+- Atbilstība stilam: agra pavasara krūmi, ūdens un meža nogāze gleznoti sīkiem, gaišiem plenēra triepieniem.
+- Avots: LNMM, inv. nr. VMM-4620 (NMKK); attēls: [Nacionālā enciklopēdija: Janis Rozentāls](https://enciklopedija.lv/skirklis/33967-Janis-Rozent%C4%81ls)
+- Tiesības: darba autortiesības beigušās; foto: N. Brasliņš
+- Statuss: verificēts
 
 ### daba-5.jpg — Parka ainava
 - Autors: Aleksandrs Drēviņš (1889–1938)

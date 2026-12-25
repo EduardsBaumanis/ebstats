@@ -2,9 +2,42 @@
 
 Goal: generate a visually unified set of **16:9 widescreen** background sceneries (`1800–2026`) for a Latvian history game video using **Nano Banana 3** (Antigravity's built-in `image-generator` subagent). Every image must sit quietly behind overlaid game typography without visual chaos, while showing subtle, historically grounded artistic evolution across the timeline.
 
+**Every timeline image must be inspired by its own testimony (*liecība*) in [`../laika linija/`](../laika%20linija/NOTEIKUMI.md).** The testimony decides *what* is shown; the style, layout, and era rules below decide *how* it is shown. See Section 0.
+
 > **Scope boundary:** AI-generated images belong **only** in `video/` (style anchors) and [`../linija bildes/`](../linija%20bildes/) (timeline testimony sceneries). Never place generated or AI-edited images into [`../ainavas/`](../ainavas/rules.md), [`../cilvēki/`](../cilvēki/rules.md), or [`../laika linija/atteli/`](../laika%20linija/criteria.md), which require verified archival artworks and photographs.
 
-If the user has not specified the target year/period, setting (`pilseta` vs. `daba`), or text polarity (dark text on daylight mist vs. white text on twilight slate), ask before generating a large batch.
+If the user has not specified the target year/period or text polarity (dark text on daylight mist vs. white text on twilight slate), ask before generating a large batch. Do not ask for the setting (`pilseta` vs. `daba`): take it from the testimony.
+
+---
+
+## 0. Testimony First (Mandatory)
+
+`linija bildes/<year>-<n>.jpg` illustrates `Liecība Nr.<n>` in `laika linija/<year>.html`, and [`../linija.html`](../linija.html) shows it directly above that testimony's excerpt. Before writing any prompt:
+
+1. **Read the full testimony**, including its source line and closing note, in the `Liecības` part of the year page. The `cardData` excerpt alone is too short. Do not use `Artefakts Nr.<n>`, which is a separate item with the same number.
+2. **Skip it if there is no testimony:** if the year page is missing or the testimony has `"conf":"none"`, do not generate an image.
+3. **Extract the scene facts:** place, season or date, the livelihood or event described, and physical things it names (field, hay, manor, church, workshop, harbor, road).
+4. **Choose one main motif** that comes from those facts and can be shown as a quiet landscape or townscape. Write down the phrase it comes from; it goes into the prompt (Section 4).
+5. **Check the motif against Section 3** for the exact year. The motif lists there are an era check and a source of supporting detail, never a replacement for the testimony.
+
+**Turning a testimony into a scene:**
+- **Place:** use the place where the testimony happens, not where the newspaper was printed. If it names a town, do not substitute Riga or a generic skyline. If no place is given, use a typical setting for that region and social group without implying a specific landmark.
+- **Season:** use the season of what is described. Use the document's date only when the content does not imply another season.
+- **People and events:** show the place or the traces they leave (sleigh tracks, a mown meadow, a decorated church seen from outside), not the people or the action. The no-people and no-text rules in Section 1 still apply.
+- **Laws, statistics, and abstract topics:** show the place or work they affected, not a symbol, document, or emblem.
+- **Violence, deportation, and war:** show the quiet place, without gore or spectacle.
+- **`Liecība Nr.3` (the 1%):** stay factual and neutral; do not glorify wealth or power.
+- **No invented facts:** do not add a named building, event, or disaster that the testimony does not support. Generic supporting scenery is fine.
+
+**Examples from existing images:**
+
+| Image | What the testimony says | Resulting scene |
+| :--- | :--- | :--- |
+| [`1820-1.jpg`](../linija%20bildes/1820-1.jpg) | Each farmer must mow the manor's meadow and deliver the hay | Summer river meadow with haystacks and drying racks (the document is dated March, but the work described is haymaking) |
+| [`1825-1.jpg`](../linija%20bildes/1825-1.jpg) | Freed peasants may not leave their parish for three years; notice dated 5 December | Snowy road passing weathered boundary posts |
+| [`1827-1.jpg`](../linija%20bildes/1827-1.jpg) | Farmhands dispute who owns the crop on their wage fields, which must be left sown with rye | Fenced strip of green rye beside bare farmland |
+
+**Relevance test:** if the image would fit almost any other testimony from the same period equally well, the motif is too generic. Choose a more specific one.
 
 ---
 
@@ -51,6 +84,8 @@ Choose one consistent luminance mode per video sequence (or use Mode L as baseli
 
 ## 3. Controlled Timeline Evolution (`1800–Today`) & Anti-Anachronism Rules
 
+The motif lists below show what is plausible for each era; the testimony (Section 0) decides which motif is used.
+
 Keep camera distance, horizon height, negative space, and palette saturation constant while dialing in **subtle era-specific shifts** in surface feel and historical environment:
 
 ### Stage I: `1800–1850` — Classical & Biedermeier Tinted Vedute
@@ -86,7 +121,7 @@ Keep camera distance, horizon height, negative space, and palette saturation con
 
 ## 4. Master Prompt Template (for `image-generator` / Nano Banana 3)
 
-When invoking Antigravity's `image-generator` subagent, always pass **one style-anchor image from `video/option-*.jpg`** plus **one historical reference from `../ainavas/<period>/`** alongside this structured brief:
+When invoking Antigravity's `image-generator` subagent, always pass **one style-anchor image from `video/option-*.jpg`** plus **one historical reference from `../ainavas/<period>/`** alongside this structured brief. Fill in the testimony fields first; do not generate if they are empty:
 
 ```markdown
 Generate a 16:9 widescreen background illustration for a Latvian history game video, designed specifically to sit quietly behind overlaid text.
@@ -101,7 +136,10 @@ Inspect `<PATH_TO_VIDEO_STYLE_ANCHOR>` (for composition, edge softness, and text
 - **Strict exclusions:** NO text, NO letters, NO shop signs, NO signatures, NO watermarks, NO picture frames or canvas bevel borders, NO crowds or prominent human figures, NO historical anachronisms past `<YEAR_OR_PERIOD>`.
 
 ### Scene Brief — `<YEAR_OR_PERIOD>` (`<pilseta | daba>`, `<Mode L Daylight | Mode D Twilight>`)
-- **Scene:** `<2–3 sentences describing the specific Latvian landscape or townscape, foreground plane, low horizon motifs, and atmospheric weather>`
+- **Testimony source:** `laika linija/<YEAR>.html`, `Liecība Nr.<N>`
+- **What it describes:** `<1–2 sentence factual English summary: who, where, when, what>`
+- **Main motif and the phrase it comes from:** `<motif>` — `<short phrase from the testimony>` (context only; never render these words in the image)
+- **Scene:** `<2–3 sentences placing the main motif in a specific Latvian landscape or townscape: testimony's place and season, foreground plane, low horizon, atmospheric weather>`
 - **Era stylistic nuance:** `<Stage I / II / III / IV / V surface & architectural nuance from Section 3>`
 - **Color palette:** `<4–5 exact HEX codes selected from Section 1 & Mode L/D, keeping overall saturation ~18–24%>`
 ```
@@ -112,7 +150,8 @@ Inspect `<PATH_TO_VIDEO_STYLE_ANCHOR>` (for composition, edge softness, and text
 
 Nano Banana 3 painterly generations occasionally include a faint `1–3 px` stretched-canvas shadow along the outer perimeter. After every generation:
 
-1. **Visually inspect the output** with `read_file` to verify:
+1. **Visually inspect the output** with `read_file`, next to the full testimony text, to verify:
+   - the main motif is recognizable, and the place and season match the testimony (Section 0);
    - zero pseudo-text, signatures, or watermarks;
    - zero anachronistic buildings, bridges, vehicles, or utility poles for the target year;
    - calm, uncluttered central/upper text region matching the `video/option-*.jpg` baseline.
@@ -177,6 +216,8 @@ ebstats/
 
 ## 7. Final Checklist
 
+- [ ] Full text of the matching `Liecība Nr.<n>` was read, and the main motif traces to a specific phrase in it.
+- [ ] Place and season fit the testimony, nothing unsupported was added, and the image passes the relevance test (Section 0).
 - [ ] Exact `16:9` aspect ratio (`1344 × 756` or `1920 × 1080`), outer perimeter cropped free of any canvas-edge border.
 - [ ] Low horizon (`28%–36%` from bottom) with `55%–65%` smooth, low-noise negative space (`sky std ≤ 0.065`, hard ceiling `0.075`).
 - [ ] Passes WCAG AAA contrast check (`≥ 8.5:1` for Mode L dark ink `#1a1a1a`, or `≥ 7.5:1` for Mode D white `#ffffff`).

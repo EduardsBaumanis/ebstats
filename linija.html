@@ -67,7 +67,7 @@ const CLASSES=[
   {numeral:'II',label:'Latvietis vidusslānis'},
   {numeral:'III',label:'Latvietis 1%'}
 ];
-function buildCard(kickerLabel,item,href,waitForImage=false){
+function buildCard(kickerLabel,item,href,waitForImage=false,fallbackImg=''){
   const hasLink=!!(href&&item&&item.conf!=='none');
   const el=document.createElement(hasLink?'a':'div');
   el.className='yr-card'+(item?'':' placeholder');
@@ -87,6 +87,12 @@ function buildCard(kickerLabel,item,href,waitForImage=false){
     const thumb=document.createElement('div');
     thumb.className='thumb-ph';thumb.textContent=item?'“ ”':'?';
     el.appendChild(thumb);
+    if(item&&fallbackImg&&item.conf!=='none'){
+      const img=document.createElement('img');
+      img.className='thumb';img.alt=item.alt||'';
+      img.addEventListener('load',()=>{if(thumb.isConnected)thumb.replaceWith(img);},{once:true});
+      img.src=fallbackImg;
+    }
   }
   const body=document.createElement('div');body.className='body';
   const kicker=document.createElement('div');kicker.className='kicker';kicker.textContent=kickerLabel;
@@ -113,7 +119,8 @@ function renderArtifacts(data,currentYear){
     head.textContent=numeral;
     col.appendChild(head);
     col.appendChild(buildCard('Artefakts Nr.'+(i+1),data?data.artifacts[i]:null,href,true));
-    col.appendChild(buildCard('Liecība Nr.'+(i+1),data?data.testimonies[i]:null,href));
+    const liecibaImg=data?'linija%20bildes/'+currentYear+'-'+(i+1)+'.jpg':'';
+    col.appendChild(buildCard('Liecība Nr.'+(i+1),data?data.testimonies[i]:null,href,false,liecibaImg));
     artifacts.appendChild(col);
   }
 }

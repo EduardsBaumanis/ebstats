@@ -12,8 +12,8 @@ dokumentējošai. Pašvērtīgas ainavas žanrs tolaik vēl bija šaurs.
 
 (Stila pamatojums pārņemts no 1850–1854 saraksta.)
 
-**Kopsavilkums:** 1 no 10 vietām (pilsēta 0 no 5, daba 1 no 5). Vienīgais darbs ir Kārļa Hūna akvarelis (sk. daba-1). Izņēmums cittautu
-autoriem uz šo posmu neattiecas.
+**Kopsavilkums:** 3 no 10 vietām (pilsēta 1 no 5, daba 2 no 5): Kārļa Hūna akvarelis (daba-1) un divas 1855. gada grāmatas ilustrācijas bez zināma autora.
+**pilseta-1 ir robežgadījums:** Vecpiebalga ir lauku draudze, nevis pilsēta. Izņēmums cittautu autoriem uz šo posmu neattiecas.
 
 **Saīsinājumi:** LNMM — Latvijas Nacionālais mākslas muzejs; NMKK — [Nacionālā muzeju krājuma kopkatalogs](https://www.nmkk.lv).
 
@@ -24,20 +24,30 @@ NMKK pēc vietām nav meklēts. Google Arts & Culture prasīja CAPTCHA.
 
 ## Pilsēta
 
-### pilseta-1 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Tuvākais kandidāts ir Rīgas skats „Mājas Viesī” (1858), bet tas ir par mazu (sk. „Prese”).
+### pilseta-1.jpg — Vecpiebalgas jaunā baznīca („Jauna basniza”)
+- Autors: nav zināms (attēls nav parakstīts, un titullapā zīmētājs nav minēts)
+- Gads: 1855 (grāmatas iespiešanas gads titullapā; cenzūras atļauja 1855. gada 21. martā)
+- Veids: grāmatas ilustrācija
+- Tehnika: grāmatā nav norādīta; pēc izskata litogrāfija
+- Vieta attēlā: Vecpiebalga, 1845. gadā iesvētītā luterāņu baznīca
+- Izšķirtspēja: 2858 × 1872 (lapa apgriezta līdz attēlam)
+- Atbilstība stilam: precīzs konkrētas vietas skats: baznīca ar torni, ceļš, sols, ēka aiz tās un nelielas gājēju figūras. Galvenais motīvs ir celtne; vieta ir lauku draudzes centrs, nevis pilsēta.
+- Avots: Latvijas Nacionālā bibliotēka, [Ferdinands Frīdrihs Šilings (Schilling), „Wezz-Peebalgas basnizas eeswehtischana 22trâ Juli 1845”](https://gramatas.lndb.lv/viewerOpener?id=681910&page=4),
+  Rīga, W. F. Häcker, 1855; attēls uz nenumurētas lapas pirms titullapas (skenējuma 4. lappuse, [lapas attēls](https://gramatas.lndb.lv/periodika2-viewer/img/page?pid=IMG00004&issue=681910))
+- Tiesības: izdots 1855. gadā; autors nav zināms, izmantošanas noteikumi bibliotēkas vietnē nav pārbaudīti
+- Statuss: verificēts (gads, vieta un attēls). Autora tautība nav zināma; vai zīmējums nav pēc agrāka oriģināla, nav noskaidrots
 
 ### pilseta-2 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### pilseta-3 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### pilseta-4 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### pilseta-5 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ## Daba
 
@@ -55,17 +65,27 @@ NMKK pēc vietām nav meklēts. Google Arts & Culture prasīja CAPTCHA.
 - Statuss: verificēts (autors, gads, attēls). Muzeja nosaukums uzsver svētkus, un pagalmā ir liels ļaužu pūlis, bet lielāko daļu attēla
   aizņem muiža un parks. Paturēts ar lietotāja lēmumu 2026-12-24
 
-### daba-2 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”.
+### daba-2.jpg — Vecpiebalgas vecā baznīca („1340. 1673. Wezza basniza”)
+- Autors: nav zināms (attēls nav parakstīts, un titullapā zīmētājs nav minēts)
+- Gads: 1855 (grāmatas iespiešanas gads titullapā; cenzūras atļauja 1855. gada 21. martā)
+- Veids: grāmatas ilustrācija
+- Tehnika: grāmatā nav norādīta; pēc izskata litogrāfija
+- Vieta attēlā: Vecpiebalga, vecā baznīca pirms jaunās uzcelšanas
+- Izšķirtspēja: 2878 × 1833 (lapa apgriezta līdz attēlam)
+- Atbilstība stilam: zema mūra baznīca un zvans pakalnā, priekšplānā krūmi, pļava un taka; celtne attēlota precīzi, un lielu daļu skata aizņem daba.
+- Avots: Latvijas Nacionālā bibliotēka, [Ferdinands Frīdrihs Šilings (Schilling), „Wezz-Peebalgas basnizas eeswehtischana 22trâ Juli 1845”](https://gramatas.lndb.lv/viewerOpener?id=681910&page=51),
+  Rīga, W. F. Häcker, 1855; attēls uz nenumurētas lapas grāmatas beigās (skenējuma 51. lappuse, [lapas attēls](https://gramatas.lndb.lv/periodika2-viewer/img/page?pid=IMG00051&issue=681910))
+- Tiesības: izdots 1855. gadā; autors nav zināms, izmantošanas noteikumi bibliotēkas vietnē nav pārbaudīti
+- Statuss: verificēts (gads, vieta un attēls). Autora tautība nav zināma; vai zīmējums nav pēc agrāka oriģināla, nav noskaidrots
 
 ### daba-3 — nav atrasts
-- Meklēts: skatīt daba-2.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### daba-4 — nav atrasts
-- Meklēts: skatīt daba-2.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### daba-5 — nav atrasts
-- Meklēts: skatīt daba-2.
+- Meklēts: skatīt „Kur meklēts”.
 
 ## Prese
 

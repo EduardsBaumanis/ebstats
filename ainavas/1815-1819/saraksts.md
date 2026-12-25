@@ -12,7 +12,7 @@ romantiski ietonētās Itālijas ainavas un Karla Traugota Fehelma topogrāfiski
 - [Nacionālā enciklopēdija: glezniecība Latvijā](https://enciklopedija.lv/skirklis/21549-glezniec%C4%ABba-Latvij%C4%81)
 - [LNMM: ekspozīcija „Latvijas māksla 1780–1915”](https://lnmm.gov.lv/latvijas-nacionalais-makslas-muzejs/par-muzeju/pastavigas-ekspozicijas/latvijas-maksla-1780-1915-1)
 
-**Kopsavilkums:** 6 no 10 vietām (pilsēta 3 no 5, daba 3 no 5), un **visi seši ir izņēmumi**: Latvijas skati, kuru autori nav latvieši vai kuru
+**Kopsavilkums:** 7 no 10 vietām (pilsēta 3 no 5, daba 4 no 5), un **visi septiņi ir izņēmumi**: Latvijas skati, kuru autori nav latvieši vai kuru
 latviešu tautība nav pierādīta (sk. rules.md, „Izņēmums posmiem pirms 1850. gada”). Latviešu autora ainava nav atrasta. Trīs Fehelma gleznu attēli ir
 pagaidu faili ar muzeja uzrakstu, un tos nedrīkst publicēt, kamēr muzejs nav devis tīru failu un atļauju.
 
@@ -134,7 +134,19 @@ Vietnē „Latvijas mākslas vēsture” 1780.–1840. gada nodaļas satura rād
 - Tiesības: autortiesības beigušās; iespiests 1815. gadā
 - Statuss: attēls, paraksti un izdevums verificēti
 
-### daba-4 — nav atrasts
+### daba-4.jpg — Embūte („Amboten”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: Hermanis Frīdrihs Vēbers (Waeber / Wäber, 1761 Ēdole – 1833)
+- Gads: 1818 (uz lapas uzraksts „Amboten 1818.”)
+- Veids: krāsots spalvas zīmējums (melnbalta fotogrāfija)
+- Tehnika: papīrs, tinte, akvarelis; 46 × 58 cm
+- Vieta attēlā: Embūte: muižas ēka kalnā, saimniecības ēkas, dīķis un baznīca
+- Izšķirtspēja: 1468 × 1140 px — **zemākas kvalitātes dublējums**; nogriezts fotogrāfijas fons ap lapu, sākotnējais fails 1658 × 1200 px
+- Atbilstība stilam: topogrāfiski precīzs lauku skats ar plašām debesīm un tumšu koku priekšplānā.
+- Avots: mape III, 85.2689, nr. 5; [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_WN5B7TF7FO6JOPUH3CQKUXKWWPB33VY6)
+- Tiesības: darba autortiesības beigušās; fotogrāfijai avotā norādīts „In Copyright”, tāpēc pirms publicēšanas jāprasa Marburgas fotoarhīvam
+- Statuss: attēls, autors un gads pārbaudīti; gads redzams uz lapas. Lapai ir locījuma līnija, un augšējā malā redzama daļa no lapas turētāja
+
 ### daba-5 — nav atrasts
 - Meklēts: skatīt „Kur meklēts”.
 

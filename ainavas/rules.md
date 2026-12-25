@@ -34,7 +34,7 @@ Katram darbam jāatbilst visām prasībām:
 
 - **Autors ir latviešu mākslinieks.** Der arī latvietis, kas strādājis ārzemēs vai trimdā.
   Vācbaltiešu, krievu un citu tautību autori neder, arī ja viņi gleznojuši Latviju.
-  Tautību pamato ar avotu, nevis tikai ar uzvārdu. Izņēmums ir posmi pirms 1850. gada (sk. zemāk).
+  Tautību pamato ar avotu, nevis tikai ar uzvārdu. Izņēmumi ir posmi pirms 1850. gada un E. M. Jakobsona skati (sk. zemāk).
 - **Darbs radīts attiecīgajā 5 gadu posmā.** Aptuvenu datējumu pieraksta kā aptuvenu. Ja tas sniedzas
   ārpus posma, darbu neņem.
 - **Ainava ir galvenais motīvs**, nevis fons portretam vai sadzīves ainai.
@@ -54,6 +54,12 @@ tukšās vietas drīkst aizpildīt ar cittautu autoru **Latvijas skatiem**.
 - Sarakstā skaidri atzīmē: „Izņēmums: Latvijas skats, autors nav latvietis” un norādi autora tautību, ja tā zināma.
 - Pārējās prasības gadam, motīvam, izmēram, avotam un tiesībām nemainās.
 
+## Izņēmums E. M. Jakobsona skatiem
+
+Posmā **1885–1889** drīkst izmantot igauņu kokgriezēja E. M. Jakobsona (Eduard Magnus Jakobson, 1847–1903) **Latvijas skatus**, kas iespiesti
+žurnālā „Rota” (lietotāja lēmums 2026-12-25). Citos posmos un citiem cittautu autoriem pēc 1850. gada šis izņēmums neder. Sarakstā tos atzīmē tāpat
+kā citus izņēmumus: „Izņēmums: Latvijas skats, autors nav latvietis”.
+
 ## Aizstājēji no preses
 
 Ja pēc meklēšanas gleznu nepietiek, trūkstošās vietas drīkst aizpildīt ar attēliem, kas
@@ -61,6 +67,8 @@ Ja pēc meklēšanas gleznu nepietiek, trūkstošās vietas drīkst aizpildīt a
 reprodukcijām.
 
 - Gleznai vienmēr ir priekšroka.
+- Der arī ilustrācijas no **grāmatām, kalendāriem un almanahiem, kas iespiesti tajā pašā posmā** (lietotāja lūgums 2026-12-24).
+  Veidu raksti „grāmatas ilustrācija” un norādi grāmatu, izdošanas vietu, gadu un lappusi.
 - Tēmu dalījums 5 + 5 paliek spēkā.
 - Arī šeit meklē latviešu autoru. Ja autors nav zināms, raksti „autors nav zināms”; neminēt.
 - Sarakstā atzīmē veidu „prese” un norādi izdevumu, datumu, numuru un lappusi.
@@ -194,7 +202,7 @@ izmantot vai statuss nav skaidrs, to skaidri atzīmē.
 - [ ] Katrā posmā ir 5 pilsētas un 5 dabas vietas; trūkstošās atzīmētas „nav atrasts”.
 - [ ] Katrs attēls ņemts no `whitelist.md` A vai B pakāpes vietnes.
 - [ ] Visi autori ir latvieši; nezināmi autori ir tikai preses attēliem. Posmos pirms 1850. gada cittautu autoru
-  Latvijas skati ir atzīmēti kā izņēmumi.
+  Latvijas skati ir atzīmēti kā izņēmumi; tāpat E. M. Jakobsona skati posmā 1885–1889.
 - [ ] Visi darbi radīti (preses attēli — iespiesti) attiecīgajā 5 gadu posmā.
 - [ ] Stils pamatots ar vismaz diviem avotiem.
 - [ ] Katrs attēls ir vismaz 1200 pikseļus garš garākajā malā; attēliem zem 1600 pikseļiem

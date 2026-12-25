@@ -11,9 +11,8 @@ jo avoti aptver abus posmus.
 - [Latvijas mākslas vēsture: 1840.–1890. g. Glezniecība](https://www.makslasvesture.lv/1840_%E2%80%93_1890._g._Glezniec%C4%ABba)
 - [Latvijas mākslas vēsture: 1840.–1890. g. Grafika](https://www.makslasvesture.lv/1840_%E2%80%93_1890._g._Grafika)
 
-**Kopsavilkums:** 0 no 10 vietām (pilsēta 0 no 5, daba 0 no 5); attēli nav saglabāti. Izņēmumam derīgi Latvijas skati **pastāv**: vismaz viens pilsētas
-(Deiča Rīgas panorāma, 1841) un viens dabas skats (Hāgena Cēsu pilsdrupas, 1841). Abiem brīvi pieejamais attēls ir par mazu. Rīgas panorāmai bibliotēku tīklā
-ir 4368 × 2912 px fails, tāpēc to ir vērts iegūt vispirms.
+**Kopsavilkums:** 4 no 10 vietām (pilsēta 1 no 5, daba 3 no 5), un **visi četri ir izņēmumi**: Piļinska Rīgas skats un trīs Krūzes grāmatas „Necrolivonica” (1842) ilustrācijas.
+Vēl der vismaz divi skati, kuriem brīvi pieejamais attēls ir par mazu: Deiča Rīgas panorāma (1841; bibliotēku tīklā ir 4368 × 2912 px fails) un Hāgena Cēsu pilsdrupas (1841).
 
 **Saīsinājumi:** LNB — Latvijas Nacionālā bibliotēka; RVKM — Rīgas vēstures un kuģniecības muzejs; MUIS — Igaunijas muzeju portāls;
 Leksikons — Vilhelma Neimaņa [„Lexikon baltischer Künstler”](https://www.gutenberg.org/ebooks/50628) (1908).
@@ -28,29 +27,80 @@ Leksikons — Vilhelma Neimaņa [„Lexikon baltischer Künstler”](https://www
 Latvijas mākslas vēsture; tīmekļa meklēšana.
 **Nepārbaudīts:** Wikimedia Commons meklēšana gandrīz visu laiku atteica pieprasījumu ierobežojuma vai noslodzes dēļ; vienīgā izdevusies plašā meklēšana šī posma Latvijas skatus nedeva.
 Nacionālajā enciklopēdijā pārskatīts tikai šķirkļu saraksts pēc dažiem autoriem, nevis attēli. Nav pārlūkota šī posma latviešu prese, kalendāri un grāmatas,
-arī Krūzes „Necrolivonica” (Tērbata, 1842; [LNB](https://dom.lndb.lv/data/obj/800382.html), skatāma tikai bibliotēkās) un J. G. Kola grāmata par Baltijas guberņām (1841).
+arī J. G. Kola grāmata par Baltijas guberņām (1841).
 
 ## Pilsēta
 
-### pilseta-1 — nav atrasts
-- Labākais kandidāts: Deiča Rīgas panorāma (1841), sk. zemāk. Vajadzīgs lielais fails.
+### pilseta-1.jpg — Rīgas skats („Vue de Riga”)
+- **Izņēmums: Latvijas skats, autors nav latvietis**
+- Autors: Ādams Juzefs Piļinskis (Adam Józef Piliński, 1810–1887), poļu grafiķis; zem attēla rakstīts „A. Piliński del. et sculp.” (zīmējis un gravējis)
+- Gads: 1840–1842 (sējuma titullapā „1839–1842”; attēls pieder pie 470. lappuses sējuma beigās, un tieši pirms tam tekstā jau aprakstīts notikums 1840. gada 21. februārī)
+- Veids: grāmatas ilustrācija (nav laikraksts vai žurnāls)
+- Tehnika: tērauda gravīra
+- Vieta attēlā: Rīga no Daugavas kreisā krasta ar pili, torņiem, kuģiem un plostu tiltu; kalni aiz pilsētas ir izdomāti
+- Izšķirtspēja: 2965 × 1950 px (tikai pats attēls)
+- Atbilstība stilam: plašs, panorāmisks ostas pilsētas skats ar romantiski mākoņainām debesīm, bet topogrāfiski neprecīzs.
+- Avots: „La Pologne historique, littéraire, monumentale et pittoresque”, 3. sējums, Parīze, 1839–1842, attēls pie 470. lpp. (attēlu sarakstā „Vue de Ryga”);
+  [Internet Archive, Prinstonas Teoloģijas semināra bibliotēkas eksemplārs](https://archive.org/details/lapolognehistori03chod/page/n555)
+- Tiesības: autortiesības beigušās (autors miris 1887. gadā)
+- Statuss: autors un attēls pārbaudīti; gads noteikts pēc grāmatas. Lappuse pagriezta par 90° un apgriezta līdz attēlam
 
 ### pilseta-2 — nav atrasts
 ### pilseta-3 — nav atrasts
 ### pilseta-4 — nav atrasts
 ### pilseta-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”.
+- Meklēts: skatīt „Kur meklēts”. Labākais kandidāts ir Deiča Rīgas panorāma (1841), sk. zemāk; vajadzīgs lielais fails.
 
 ## Daba
 
-### daba-1 — nav atrasts
-- Labākais kandidāts: Hāgena Cēsu pilsdrupas (1841), sk. zemāk. Vajadzīgs lielāks fails.
+### daba-1.jpg — Upurvieta pie Ērģemes („Opferplatz bei Ermes in Livland”)
+- **Izņēmums: Latvijas skats, autors nav latvietis**
+- Autors: zīmējis Vodeckis („Wodecki fecit”; vārds un dzīves gadi nav zināmi) pēc Frīdriha Krūzes (Friedrich Kruse, 1790–1866), vācu vēsturnieka, 1839. gada ceļojuma materiāliem;
+  litogrāfējis Makdonalds Rēvelē („Lith. v. Macdonald in Reval”)
+- Gads: 1842 (cenzūras atļauja 1842. gada 13. augustā)
+- Veids: grāmatas ilustrācija (nav laikraksts vai žurnāls)
+- Tehnika: litogrāfija
+- Vieta attēlā: upurakmens un koki pie Ērģemes; Krūze raksta, ka mācītājs Karlbloms šo upurvietu izpostījis un svēto koku nocirtis
+- Izšķirtspēja: 1494 × 2142 px (tikai pats attēls)
+- Atbilstība stilam: senatnes pieminekļa un meža skats, romantismam raksturīga tēma dokumentējošā zīmējumā.
+- Avots: F. Krūze, „Necrolivonica”, Tērbata, 1842, 67. tabula „Opferplätze in den Ostseeprovinzen”, augšā pa kreisi;
+  [Internet Archive, Getija Pētniecības institūta eksemplārs](https://archive.org/details/necrolivonicaode00krus/page/n246)
+- Tiesības: autortiesības, visticamāk, beigušās (iespiests 1842. gadā)
+- Statuss: attēls, vieta un gads pārbaudīti grāmatā. Lapā ir četri atsevišķi skati; šeit izgriezts viens
 
-### daba-2 — nav atrasts
-### daba-3 — nav atrasts
+### daba-2.jpg — Svētā liepa pie Ances („Heilige Linde bei Anzen in Curland”)
+- **Izņēmums: Latvijas skats, autors nav latvietis**
+- Autors: zīmējis Vodeckis („Wodecki fecit”; vārds un dzīves gadi nav zināmi) pēc Frīdriha Krūzes (Friedrich Kruse, 1790–1866), vācu vēsturnieka, 1839. gada ceļojuma materiāliem;
+  litogrāfējis Makdonalds Rēvelē („Lith. v. Macdonald in Reval”)
+- Gads: 1842 (cenzūras atļauja 1842. gada 13. augustā)
+- Veids: grāmatas ilustrācija (nav laikraksts vai žurnāls)
+- Tehnika: litogrāfija
+- Vieta attēlā: sena, dobumaina liepa meža malā pie Ances Kurzemē
+- Izšķirtspēja: 1478 × 2124 px (tikai pats attēls)
+- Atbilstība stilam: varens, sens koks ar mazu cilvēka figūru — romantisks motīvs dokumentējošā zīmējumā.
+- Avots: F. Krūze, „Necrolivonica”, Tērbata, 1842, 67. tabula „Opferplätze in den Ostseeprovinzen”, augšā pa labi;
+  [Internet Archive, Getija Pētniecības institūta eksemplārs](https://archive.org/details/necrolivonicaode00krus/page/n246)
+- Tiesības: autortiesības, visticamāk, beigušās (iespiests 1842. gadā)
+- Statuss: attēls, vieta un gads pārbaudīti grāmatā. Lapā ir četri atsevišķi skati; šeit izgriezts viens
+
+### daba-3.jpg — Senā upurala pie Salacas („Alte Opferhöhle bei Salis in Livland”)
+- **Izņēmums: Latvijas skats, autors nav latvietis**
+- Autors: zīmējis Vodeckis („Wodecki fecit”; vārds un dzīves gadi nav zināmi) pēc Frīdriha Krūzes (Friedrich Kruse, 1790–1866), vācu vēsturnieka, 1839. gada ceļojuma materiāliem;
+  litogrāfējis Makdonalds Rēvelē („Lith. v. Macdonald in Reval”)
+- Gads: 1842 (cenzūras atļauja 1842. gada 13. augustā)
+- Veids: grāmatas ilustrācija (nav laikraksts vai žurnāls)
+- Tehnika: litogrāfija
+- Vieta attēlā: lībiešu upurala egļu mežā; Krūze to sauc par „Livenhöhle von Kuiküll bei Salis” (Kuiķule)
+- Izšķirtspēja: 1530 × 2100 px (tikai pats attēls)
+- Atbilstība stilam: meža un alas skats ar vērotāju priekšplānā — romantisks motīvs dokumentējošā zīmējumā.
+- Avots: F. Krūze, „Necrolivonica”, Tērbata, 1842, 67. tabula „Opferplätze in den Ostseeprovinzen”, apakšā pa kreisi;
+  [Internet Archive, Getija Pētniecības institūta eksemplārs](https://archive.org/details/necrolivonicaode00krus/page/n246)
+- Tiesības: autortiesības, visticamāk, beigušās (iespiests 1842. gadā)
+- Statuss: attēls, vieta un gads pārbaudīti grāmatā. Lapā ir četri atsevišķi skati; šeit izgriezts viens
+
 ### daba-4 — nav atrasts
 ### daba-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”.
+- Meklēts: skatīt „Kur meklēts”. Labākais kandidāts ir Hāgena Cēsu pilsdrupas (1841), sk. zemāk; vajadzīgs lielāks fails.
 
 ## Neiekļautie kandidāti
 
@@ -89,6 +139,6 @@ arī Krūzes „Necrolivonica” (Tērbata, 1842; [LNB](https://dom.lndb.lv/data
 
 ## Beigu pārbaude
 
-- [x] Posmam ir sava mape; 5 pilsētas un 5 dabas vietas atzīmētas „nav atrasts”.
+- [x] Posmam ir sava mape; tukšās vietas atzīmētas „nav atrasts”.
 - [x] Stils pamatots ar diviem avotiem.
-- [x] Attēli nav saglabāti, tāpēc izmēra, tiesību un atkārtošanās pārbaude nav vajadzīga.
+- [x] Visi četri attēli atvērti un apskatīti; izmēri pārbaudīti.

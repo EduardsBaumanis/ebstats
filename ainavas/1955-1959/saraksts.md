@@ -8,27 +8,59 @@
 - [Stella Pelše, „Glezniecība Latvijā”, Latvijas Nacionālā enciklopēdija](https://enciklopedija.lv/skirklis/21549-glezniec%C4%ABba-Latvij%C4%81)
 - [Stella Pelše, „Māksla Latvijā”, Latvijas Nacionālā enciklopēdija](https://enciklopedija.lv/skirklis/21632-m%C4%81ksla-Latvij%C4%81)
 
-**Rezultāts:** 4 no 10 vietām (pilsēta 0 no 5, daba 4 no 5); visas ir gleznas, preses attēlu nav. Četri autori: Skulme, Gulbe, Āriņš un Pinnis (pa 1). Visi attēli ir 1200 px plati, tātad zemākas kvalitātes. Skarbajam stilam darbi atbilst tikai daļēji.
+**Rezultāts:** 9 no 10 vietām (pilsēta 4 no 5, daba 5 no 5): 4 gleznas (Skulme, Gulbe, Āriņš, Pinnis) un 5 žurnālu „Zvaigzne” un „Māksla” reprodukcijas (Vītoliņš, Petraškevičs, Junkers, Brekte, Viļumainis). Visas gleznas un daba-5 ir ap 1200 px, tātad zemākas kvalitātes. Skarbajam stilam darbi atbilst tikai daļēji.
 
 **Meklēšana un dublikāti:** Pārbaudītas 1955.–1959. gada darbos precīzi datētās Galerijas Daugava lapas. Pārējo posmu sarakstos šo darbu nav; dublikātu nav.
 
 ## Pilsēta
 
-### pilseta-1.jpg — nav atrasts
-- Statuss: nav atrasts kvalificējošs darbs un attēls.
-- Meklēts: Galerijas Daugava 20. gs. mākslas piedāvājums, Antonia mākslinieku katalogs, LNMM kolekciju apraksts, Wikimedia Commons meklēšana.
+### pilseta-1.jpg — Jaunā diena
+- Autors: Marģeris (Marģers) Vītoliņš (1912–1996); latvietis pēc [timenote.info](https://timenote.info/lv/Margers-Vitolins)
+- Gads: 1955 (iespiests; darba gads nav norādīts)
+- Veids: prese (reprodukcija)
+- Tehnika: krāsains linogriezums
+- Vieta attēlā: Rīgas osta un Daugava ar kuģīti; fonā dzelzceļa tilts
+- Izšķirtspēja: 1941 × 2308 px; no lapas izgriezts pats attēls
+- Atbilstība stilam: atpazīstama darba pilsētas ainava; vairāk oficiālais reālisms nekā skarbais stils.
+- Avots: „Zvaigzne”, 1955. gada 1. novembris, Nr. 21, skenējuma 2. lpp.; [periodika.lv](https://periodika.lv/viewerOpener?id=219788)
+- Tiesības: aizsargāts ar autortiesībām (autors miris 20. gs. 90. gados vai vēlāk); pirms publicēšanas vajadzīga atļauja
+- Statuss: verificēts pēc paraksta zem attēla; lapā iniciālis „M.”, pilnais vārds noteikts pēc biogrāfijas (strādājis „Zvaigznē”); cits avots miršanas gadu norāda 2004
 
-### pilseta-2.jpg — nav atrasts
-- Statuss: nav atrasts kvalificējošs darbs un attēls.
-- Meklēts: NMKK/Copernico meklēšanas sākumpunkts, Antonia, Galerija Daugava.
+### pilseta-2.jpg — Rīga rudenī
+- Autors: Nikolajs Petraškevičs (1909–1976); latvietis pēc [timenote.info](https://timenote.info/lv/Nikolajs-Petraskevics)
+- Gads: 1958 (iespiests; darba gads nav norādīts)
+- Veids: prese (reprodukcija)
+- Tehnika: akvarelis
+- Vieta attēlā: Rīga: tilts pār kanālu un tornis fonā
+- Izšķirtspēja: 2248 × 1879 px; no lapas izgriezts pats attēls
+- Atbilstība stilam: brīvs triepiens un vispārināta forma; pārejas laika reālisms.
+- Avots: „Zvaigzne”, 1958. gada 15. marts, Nr. 6, vāks (no I republikāniskās akvareļu izstādes), skenējuma 1. lpp.; [periodika.lv](https://periodika.lv/viewerOpener?id=32253)
+- Tiesības: aizsargāts ar autortiesībām (autors miris 1976. gadā); pirms publicēšanas vajadzīga atļauja
+- Statuss: verificēts pēc paraksta zem attēla; labā mala sakrīt ar vāka malu
 
-### pilseta-3.jpg — nav atrasts
-- Statuss: nav atrasts kvalificējošs darbs un attēls.
-- Meklēts: Antonia, Galerija Daugava, Latvijas mākslas vēsture.
+### pilseta-3.jpg — Pētera baznīca
+- Autors: Aleksandrs Junkers (1899–1976); latviešu grafiķis pēc [Vikipēdijas](https://lv.wikipedia.org/wiki/Aleksandrs_Junkers)
+- Gads: 1956 (iespiests; darba gads nav norādīts)
+- Veids: prese (reprodukcija)
+- Tehnika: kokgrebums
+- Vieta attēlā: Vecrīga ar Pētera baznīcu
+- Izšķirtspēja: 1275 × 2005 px; no lapas izgriezts pats attēls
+- Atbilstība stilam: atpazīstama pilsēta asā melnbaltā formā.
+- Avots: „Zvaigzne”, 1956. gada 1. jūlijs, Nr. 13, skenējuma 2. lpp.; [periodika.lv](https://periodika.lv/viewerOpener?id=254189)
+- Tiesības: aizsargāts ar autortiesībām (autors miris 1976. gadā); pirms publicēšanas vajadzīga atļauja
+- Statuss: verificēts pēc paraksta zem attēla; **attēlots tornis, kas nodega 1941. gadā**, tāpēc darbs var būt vecāks par posmu; droša ir tikai iespiešanas reize
 
-### pilseta-4.jpg — nav atrasts
-- Statuss: nav atrasts kvalificējošs darbs un attēls.
-- Meklēts: Antonia, Galerija Daugava, Nacionālā enciklopēdija.
+### pilseta-4.jpg — Daugava pie Rīgas
+- Autors: Jānis Brekte (1920–1985); latviešu gleznotājs pēc [Vikipēdijas](https://lv.wikipedia.org/wiki/J%C4%81nis_Brekte)
+- Gads: 1959 (paraksts attēlā „J. Brekte 1959. g.”); reproducēts 1960. gadā
+- Veids: glezna (reprodukcija žurnālā)
+- Tehnika: akvarelis
+- Vieta attēlā: Daugava pie Rīgas: osta, kuģi un dūmi
+- Izšķirtspēja: 2300 × 1610 px; no lapas izgriezts pats attēls
+- Atbilstība stilam: skarba ostas ainava pieklusinātos toņos.
+- Avots: „Māksla”, 1960. gada aprīlis, Nr. 2, skenējuma 15. lpp.; [periodika.lv](https://periodika.lv/viewerOpener?id=856155)
+- Tiesības: aizsargāts ar autortiesībām (autors miris 1985. gadā); pirms publicēšanas vajadzīga atļauja
+- Statuss: verificēts; paraksts un gads redzami attēlā. Lapā attēls iespiests sāniski, šeit pagriezts pareizi
 
 ### pilseta-5.jpg — nav atrasts
 - Statuss: nav atrasts kvalificējošs darbs un attēls.
@@ -84,6 +116,20 @@
 - Tiesības: darbs aizsargāts ar autortiesībām līdz 2062. gada beigām; saglabāts izglītības vajadzībām
 - Statuss: autors, gads, motīvs un izmērs verificēti
 
-### daba-5.jpg — nav atrasts
-- Statuss: nav atrasts kvalificējošs darbs un attēls.
-- Meklēts: Eduards Kalniņš „Latviešu zvejnieki” (1957); 2026-12-24 galerijas lapā šī darba vairs nav. Nav skaidri pārbaudīts, vai darbs ir mākslas ainava, ne žanra zīmējums.
+### daba-5.jpg — Agrs pavasaris
+- Autors: Jūlijs Viļumainis (1909–1981); latvietis pēc [timenote.info](https://timenote.info/lv/Julijs-Vilumainis)
+- Gads: 1959 (iespiests; darba gads nav norādīts)
+- Veids: prese (reprodukcija)
+- Tehnika: eļļa (reprodukcija melnbalta)
+- Vieta attēlā: mežs ar kūstošu sniegu
+- Izšķirtspēja: 1205 × 943 px — zemākas kvalitātes dublējums; no lapas izgriezts pats attēls
+- Atbilstība stilam: reālistiska meža ainava; skarbajam stilam atbilst daļēji.
+- Avots: „Māksla”, 1959. gads (raksts „Gleznotājs Jūlijs Viļumainis”), skenējuma 60. lpp.; [periodika.lv](https://periodika.lv/viewerOpener?id=951333)
+- Tiesības: aizsargāts ar autortiesībām (autors miris 1981. gadā); pirms publicēšanas vajadzīga atļauja
+- Statuss: verificēts pēc paraksta zem attēla; tikko sasniedz 1200 px; jāmeklē krāsains attēls
+
+## Neiekļautie kandidāti (periodika.lv, 2026. gada 25. decembrī)
+
+- Oļģerts Ābelīte, „Kauguru ainava” ([„Māksla” 1959, Nr. 2](https://periodika.lv/viewerOpener?id=951333), 59. lpp.) — attēls tikai 1168 px plats.
+- E. Andersons, „Sinajas kalni” (turpat, 75. lpp.) un O. Urbāns, „Pali” ([„Māksla” 1959](https://periodika.lv/viewerOpener?id=1054531), 17. lpp.) — dabas vietas ir pilnas; Urbāna tautībai avots nav atrasts.
+- Ziemas ainava ([„Zvaigzne” 1959, Nr. 6](https://periodika.lv/viewerOpener?id=56655), vāks) — pēc paraksta, šķiet, Vilhelms Purvītis (miris 1945), tātad pirms posma.

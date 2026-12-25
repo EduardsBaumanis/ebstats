@@ -11,9 +11,8 @@ romantismu un bīdermeijeru.
 - [Nacionālā enciklopēdija: glezniecība Latvijā](https://enciklopedija.lv/skirklis/21549-glezniec%C4%ABba-Latvij%C4%81)
 - [LNMM: ekspozīcija „Latvijas māksla 1780–1915”](https://lnmm.gov.lv/latvijas-nacionalais-makslas-muzejs/par-muzeju/pastavigas-ekspozicijas/latvijas-maksla-1780-1915-1)
 
-**Kopsavilkums:** 1 no 10 vietām (pilsēta 1 no 5, daba 0 no 5), un tā ir izņēmums pēc rules.md sadaļas „Izņēmums posmiem pirms 1850. gada”.
-Latviešu autora ainava nav atrasta. Piemēroti darbi šim posmam **ir**: Igaunijas Vēstures muzejā glabājas Karla fon Ungerna-Šternberga
-1826. un 1829. gada Latvijas skati. Publiski pieejami tikai ap 800 px attēli, tāpēc tie nav saglabāti (sk. „Neiekļautie kandidāti”).
+**Kopsavilkums:** 8 no 10 vietām (pilsēta 3 no 5, daba 5 no 5), un **visi astoņi ir izņēmumi** (rules.md, „Izņēmums posmiem pirms 1850. gada”). Latviešu autora ainava nav
+atrasta. Septiņi skati ir melnbaltas Marburgas fotoarhīva fotogrāfijas (Europeana): Ungerns-Šternbergs (3), Bergmans (1) un trīs skices bez norādīta autora.
 
 **Saīsinājumi:** LNMM — Latvijas Nacionālais mākslas muzejs; LNB — Latvijas Nacionālā bibliotēka; MUIS — [Igaunijas muzeju portāls](https://www.muis.ee/);
 Leksikons — Vilhelma Neimaņa [„Lexikon baltischer Künstler”](https://www.gutenberg.org/ebooks/50628) (1908).
@@ -24,7 +23,7 @@ gadu nav) un pirmie 50 no 226 priekšmetiem; divi latviešu kalendāri ([1826. g
 [1830. gadam](https://dom.lndb.lv/data/obj/545934.html), ainavu nav); seši Nacionālās enciklopēdijas šķirkļi; Rīgas vēstures un kuģniecības muzeja divas
 virtuālās izstādes; Wikimedia Commons kategorijas; MUIS pēc autoriem un vietām.
 **Nepārbaudīts:** Commons programmatiskā meklēšana atteica pieprasījumus (pārslodze). Digitālās bibliotēkas grāmatu sarakstu šim posmam neizdevās atlasīt.
-Europeana, vācu prese un pārējie kalendāri nav pārlūkoti. MUIS nav pārskatīti visi autori. Vai pastāv latviešu autora darbs, no jauna nav pētīts;
+Europeana pārskatīti tikai Marburgas fotoarhīva Latvijas skati. Vācu prese un pārējie kalendāri nav pārlūkoti. MUIS nav pārskatīti visi autori. Vai pastāv latviešu autora darbs, no jauna nav pētīts;
 sk. 1815.–1819. gada sarakstu.
 
 ## Pilsēta
@@ -44,20 +43,102 @@ sk. 1815.–1819. gada sarakstu.
   [„Der Markt und Börsenplatz in Riga”](https://commons.wikimedia.org/wiki/File:Der_Markt_und_B%C3%B6rsenplatz_in_Riga;_The_market_and_stock_exchange_square_in_Riga_(1830).jpg)
   (7387 × 4854 px) avotā datēts ar 1830. gadu, tāpēc tas šeit nav ņemts. Vai saglabātais attēls ir tieši 1829. gada paraugplate, pēc lapas nevar pārbaudīt. To pašu skatu nedrīkst atkārtot posmā 1830–1834
 
-### pilseta-2 — nav atrasts
-### pilseta-3 — nav atrasts
+### pilseta-2.jpg — Tukums no austrumiem
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: Jūlijs Bergmans (Julius Bergmann); dzīves gadi un tautība avotā nav norādīti
+- Gads: 1829 (28. oktobris)
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: nav precizēta
+- Vieta attēlā: Tukums tālumā, priekšā lauku mājas un divi atpūtnieki
+- Izšķirtspēja: 1681 × 1192 px; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: topogrāfiski precīzs pilsētas kopskats ar plašām debesīm.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_ZZC6HMEU7UCBKEXTFUBKZPNH4OO262DS)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti avota ierakstā; papīrs burzīts un traipains; pilsēta ir tālumā, tāpēc motīvs ir robežgadījums
+
+### pilseta-3.jpg — Valka („Walk”)
+- **Izņēmums: Latvijas skats, autors nav latvietis**
+- Autors: Karls fon Ungerns-Šternbergs (Johann Karl Emanuel, 1773–1830), dzimis Pašlepā Igaunijā
+- Gads: 1829
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: lavējums; 23,7 × 36 cm
+- Vieta attēlā: Valka ar divu baznīcu torņiem aiz pļavas
+- Izšķirtspēja: 1664 × 1090 px; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: mierīgs, precīzs mazpilsētas siluets aiz krūmu priekšplāna.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_CNMPNTA3TTDUV6MRGAJ5PDS5JJDXH5ZE)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti avota ierakstā; **nav droši, kura attēlā redzamā daļa ir tagadējā Valkā Latvijā** — pilsēta vēlāk sadalīta starp Latviju un Igauniju (Valga)
+
 ### pilseta-4 — nav atrasts
 ### pilseta-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Labākie kandidāti ir Ungerna-Šternberga Cēsu un Rīgas skati, bet to publiskie attēli ir par mazu.
+- Meklēts: skatīt „Kur meklēts”. Labākie kandidāti ir Ungerna-Šternberga Cēsu un Rīgas skati, bet to publiskie attēli ir par mazu (sk. zemāk).
 
 ## Daba
 
-### daba-1 — nav atrasts
-### daba-2 — nav atrasts
-### daba-3 — nav atrasts
-### daba-4 — nav atrasts
-### daba-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Labākie kandidāti ir Ungerna-Šternberga pilsdrupu ainavas, bet to publiskie attēli ir par mazu.
+### daba-1.jpg — Pie Turaidas pils Siguldas virzienā
+- **Izņēmums: Latvijas skats, autors nav latvietis**
+- Autors: Karls fon Ungerns-Šternbergs (Johann Karl Emanuel, 1773–1830), dzimis Pašlepā Igaunijā
+- Gads: 1829 (uzraksts „Bei Schloss Treiden nach Segewold zu … gez. von C. v. U. St. 1829”)
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: zīmējums; 14 × 21,5 cm
+- Vieta attēlā: Turaidas pils tornis un Gaujas senleja
+- Izšķirtspēja: 1387 × 927 px — zemākas kvalitātes dublējums; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: romantisks pilsdrupu skats ar lieliem kokiem kā kulisēm.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_2FQPAPHFYSTNMEWUTNPMEDK3XOKVMGN4)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: verificēts; paraksts sakrīt ar avota gadu
+
+### daba-2.jpg — Alūksne no dienvidrietumiem („Marienburg”)
+- **Izņēmums: Latvijas skats, autors nav latvietis**
+- Autors: Karls fon Ungerns-Šternbergs (Johann Karl Emanuel, 1773–1830), dzimis Pašlepā Igaunijā
+- Gads: 1826
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: litogrāfija
+- Vieta attēlā: Alūksnes pilsdrupas pie ezera, priekšā koki un krūmi
+- Izšķirtspēja: 1510 × 1003 px — zemākas kvalitātes dublējums; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: plaša ainava ar drupām tālumā un koku kulisēm.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_B3237WXNYW6DX3I4DYJYI5QGCNEDW5JV)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti avota ierakstā
+
+### daba-3.jpg — Kokneses pilsdrupas
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: autors nav zināms (avota ierakstā nav norādīts)
+- Gads: 1829 (7. augusts; uzraksts zīmējumā)
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: pildspalvas zīmējums
+- Vieta attēlā: Kokneses pilsdrupas kalnā
+- Izšķirtspēja: 1540 × 920 px — zemākas kvalitātes dublējums; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: romantisks drupu motīvs, dabā zīmēta skice.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_HXQ7QIRZ6SOMTUSBD4ZIQNBJSY6IIR6J)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti avota ierakstā; skice, nevis pabeigta ainava
+
+### daba-4.jpg — Lielvārdes pilsdrupas („Lennewarden”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: autors nav zināms (avota ierakstā nav norādīts)
+- Gads: 1829 (8. augusts; uzraksts zīmējumā)
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: pildspalvas zīmējums
+- Vieta attēlā: Lielvārdes pilsdrupas kalnā, tālumā Daugavas ieleja
+- Izšķirtspēja: 1548 × 936 px — zemākas kvalitātes dublējums; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: drupas starp augstiem kokiem ar skatu uz ieleju.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_C3HJTNPZQQ3CGGG5EBL6DSVRHXIZYVOD)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti avota ierakstā; skice, nevis pabeigta ainava
+
+### daba-5.jpg — Salaspils pilsdrupas („Kirchholm”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: autors nav zināms (avota ierakstā nav norādīts)
+- Gads: 1829 (augusts; avotā 29. augusts, bet zīmējumā lasāms „10 Aug”)
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: pildspalvas zīmējums; 21 × 33 cm
+- Vieta attēlā: Salaspils pilsdrupas un Daugavas krasts
+- Izšķirtspēja: 1526 × 920 px — zemākas kvalitātes dublējums; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: drupas un plaša upes ieleja vieglā līniju zīmējumā.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_2PNVEXTTPRGNXQNTQ7GZAREGKMDUKEBK)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti, diena nesakrīt; skice, nevis pabeigta ainava
 
 ## Neiekļautie kandidāti
 
@@ -65,7 +146,8 @@ sk. 1815.–1819. gada sarakstu.
 
 **Karls fon Ungerns-Šternbergs (1773–1830, dzimis Pašlepā Igaunijā, miris Tallinā), Igaunijas Vēstures muzejs.** Gads un vieta der, taču MUIS publiski rāda
 tikai ap 800 px attēlus. Lapās minēti arī lieli TIFF faili (75–200 MB), bet lejupielāde portālā pašlaik ir izslēgta (kļūda 403, mēģināts divreiz).
-**Ja muzejs failus izsniegtu, ar šiem darbiem varētu aizpildīt lielāko daļu tukšo vietu.**
+**Cēsu un Rīgas skats aizpildītu abas tukšās pilsētas vietas.** Daži no tālāk minētajiem darbiem jau saglabāti no Marburgas fotoarhīva
+melnbaltām fotogrāfijām (Valka, Turaida); muzeja krāsu fails būtu labāks.
 
 Pilsēta:
 - [„Skats uz Cēsīm Latvijā”](https://www.muis.ee/museaalview/3345338) (1829, sēpija, AM _ 6831 G 21) — 800 × 536 px; pilsēta ar pilsdrupām, priekšplānā ganības.
@@ -81,6 +163,11 @@ Daba:
 - [„Drupas Latvijā (Cēsis)”](https://www.muis.ee/museaalview/2820134) (1829, akvarelis un tuša, AM _ 6835 G 1037) — 800 × 615 px.
 - [„Kokneses pilsdrupas”](https://www.muis.ee/museaalview/2836180) (1829, zīmulis un tuša, AM _ 6842:2 G 1043:2) — 799 × 583 px.
 - Vēl MUIS sarakstā, attēli nav apskatīti: Cesvaine, Salaspils, Sēlpils, Aizkraukle, Lielvārde, Dole (visi 1829).
+
+Marburgas fotoarhīvā (Europeana) ir arī:
+- [Rauna](https://www.europeana.eu/lv/item/199/item_WURWXUVE7SWDT3YLGFFXRTWEKQSRB3BV) (1829) — pati ainava 1195 px, nedaudz zem sliekšņa; [Āraiši](https://www.europeana.eu/lv/item/199/item_BJXOSWFZKHZQTKKAHX757K4ADWSISUVK) (1828) — ap 1095 px.
+- [Alūksne no dienvidaustrumiem](https://www.europeana.eu/lv/item/199/item_NPIVMFLU6DGIIAJP4JIYADI4N224CHSK), [Sēlpils](https://www.europeana.eu/lv/item/199/item_AKA6WXCGHO72VZLXOUXHBEHPLZLVFLMP) un
+  [Dole](https://www.europeana.eu/lv/item/199/item_DTCTT43FIE7VUEGIM43EWL6HB7HVR3T5) (1829, skices) — dabas vietas ir pilnas.
 
 **Andreass fon Lēviss of Menārs (1777–1839)**, oforti „Denkmäler aus der Vorzeit Liv- und Esthlands” 2. burtnīcai (pēc Leksikona iespiesta 1827. gadā):
 - [„Marienburg” (Alūksne)](https://www.muis.ee/museaalview/1483780) — 600 × 418 px; [„Treiden, der innere Hof” (Turaida)](https://www.muis.ee/museaalview/1483788) — 800 × 596 px.

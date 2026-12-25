@@ -67,6 +67,7 @@ Citu muzeju adreses: [Kultūras dati](https://kulturasdati.lv/lv/muzeji).
 | A | [LNB digitālā bibliotēka (DOM)](https://dom.lndb.lv/) | Izstāžu katalogi, atklātnes, izdevumi | nav izmērīts | Noder datējumam un izstāžu vēsturei |
 | A | [Digitālā bibliotēka](https://digitalabiblioteka.lv/) | LNB kolekciju kopējā ieeja | nav izmērīts | |
 | A | [Europeana](https://www.europeana.eu/lv) | Eiropas muzeji un bibliotēkas, arī 10 LNMM darbi | atkarīgs no avota | Pie katra darba norādīta licence; atver arī oriģinālo avotu |
+| B | [Internet Archive](https://archive.org/details/texts) | Skenētas grāmatas, almanahi un ceļojumu apraksti, daudz no Google Books un Bavārijas Valsts bibliotēkas | pārbaudītā lapa 2074 × 2525 | Pievienots 2026-12-24 pēc lietotāja lūguma meklēt skenētās grāmatās. Ņem tikai skenētas tā laika grāmatas, nevis lietotāju augšupielādētus atsevišķus attēlus; gadu pārbaudi titullapā |
 | B | [LMA plakātu arhīvs](https://arhivs.lma.lv/) | Mākslas izstāžu plakāti | nav izmērīts | Noder izstāžu un gadu pārbaudei |
 | B | [Latvijas Nacionālais arhīvs](https://www.arhivi.gov.lv/lv) | Dokumenti, fotogrāfijas | nav izmērīts | Gleznām retāk |
 

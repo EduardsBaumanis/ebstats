@@ -11,8 +11,8 @@ romantismu un bīdermeijeru. Avoti pārņemti no [1815.–1819. gada saraksta](.
 - [Nacionālā enciklopēdija: glezniecība Latvijā](https://enciklopedija.lv/skirklis/21549-glezniec%C4%ABba-Latvij%C4%81)
 - [LNMM: ekspozīcija „Latvijas māksla 1780–1915”](https://lnmm.gov.lv/latvijas-nacionalais-makslas-muzejs/par-muzeju/pastavigas-ekspozicijas/latvijas-maksla-1780-1915-1)
 
-**Kopsavilkums:** 5 no 10 vietām (pilsēta 1 no 5, daba 4 no 5), un **visi pieci ir izņēmumi**: viena autora, Augusta Matiasa Hāgena, 1832.–1833. gada
-Latvijas skati. Citu autoru derīgi skati ir atrasti, bet to faili nav brīvi lejupielādējami. Latviešu autora ainava nav atrasta.
+**Kopsavilkums:** 8 no 10 vietām (pilsēta 3 no 5, daba 5 no 5), un **visi astoņi ir izņēmumi**: Augusta Matiasa Hāgena (5), J. H. Burkevica (2) un
+Jūlija Bergmana (1) Latvijas skati. Latviešu autora ainava nav atrasta.
 
 **Saīsinājumi:** TUB — Tartu Universitātes bibliotēka, repozitorijs [DSpace](https://dspace.ut.ee); LNB — Latvijas Nacionālā bibliotēka; MUIS — [Igaunijas muzeju portāls](https://www.muis.ee/en_GB/search);
 Leksikons — Vilhelma Neimaņa [„Lexikon baltischer Künstler”](https://www.gutenberg.org/ebooks/50628) (1908).
@@ -20,12 +20,12 @@ Leksikons — Vilhelma Neimaņa [„Lexikon baltischer Künstler”](https://www
 **Kur meklēts (2026. gada 24. decembrī):** Leksikons (pēc gadiem un vietām); Digitālā bibliotēka (visi 71 attēls ar datējumu 1830–1834 un meklējumi pēc
 vārdiem); četri „Vidzemes kalenderi” 1831., 1832., 1833. un 1835. gadam (ainavu tajos nav, pārskatīti sīktēli); Nacionālā enciklopēdija (85 šķirkļi
 par pilsētām, pilīm un ēkām, attēlu paraksti); MUIS; tīmekļa meklēšana.
-Wikimedia Commons pārskatīta Hāgena kategorija.
+Wikimedia Commons pārskatīta Hāgena kategorija; Europeana — Marburgas fotoarhīva Latvijas skati.
 **Nepārbaudīts:** Commons meklēšana pēc vietām un gadiem visos mēģinājumos beidzās ar kļūdu (pārslodze vai pieprasījumu ierobežojums). MUIS pārskatīts tikai Hāgens
 (131 ieraksts ar datējumu 1830–1834, sarakstā apskatīta tikai daļa). TUB krājums nav pārlūkots kopumā. Nav pārlūkotas vācu grāmatas un vācu prese.
 
 **Par autoru:** Augusts Matiass Hāgens (1794 Vijciems – 1878 Tartu), [vācbaltiešu mākslinieks](https://en.wikipedia.org/wiki/August_Matthias_Hagen), zīmēšanas skolotājs Tartu.
-Divu darbu ierobežojums vienam autoram pārsniegts, jo citu autoru saglabājamu attēlu nebija.
+
 
 ## Pilsēta
 
@@ -42,11 +42,35 @@ Divu darbu ierobežojums vienam autoram pārsniegts, jo citu autoru saglabājamu
 - Tiesības: Commons: publiskais īpašums; darba autortiesības beigušās
 - Statuss: verificēts; paraksts sakrīt ar avota gadu. Motīvs ir robežgadījums: pilsētas kopskats no lauku puses. Reprodukcijā redzami skrāpējumi un malu bojājumi
 
-### pilseta-2 — nav atrasts
-### pilseta-3 — nav atrasts
+### pilseta-2.jpg — Tukuma tirgus laukums
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: Jūlijs Bergmans (Julius Bergmann); dzīves gadi un tautība avotā nav norādīti
+- Gads: 1831 (25. decembris)
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: nav precizēta; 34,2 × 49 cm
+- Vieta attēlā: Tukuma tirgus laukums ar baznīcu, pajūgs un jātnieks
+- Izšķirtspēja: 1696 × 1192 px; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: topogrāfiski precīzs laukuma skats; cilvēki ir sīki un pakārtoti.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_AN2IXMIGGJCFDXOWD4IVLXEAKP7PFCV5)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti avota ierakstā (inventāra nr. III.646); papīrs traipains
+
+### pilseta-3.jpg — Liepāja
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: J. H. Burkevics (Burkewitz); dzīves gadi un tautība avotā nav norādīti
+- Gads: 1834 (paraksts „… Burkewitz 1834”)
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: pildspalvas zīmējums; 19 × 29,3 cm
+- Vieta attēlā: Liepājas osta ar tiltu, noliktavām un baznīcas torni
+- Izšķirtspēja: 1581 × 1010 px — zemākas kvalitātes dublējums; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: precīza ostas vedute ar sīkām figūrām priekšplānā.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_PFSSHKC4Y4FPC4S467DV2NGK5BXNHEW5)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: verificēts; paraksts sakrīt ar avota gadu
+
 ### pilseta-4 — nav atrasts
 ### pilseta-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Labākais kandidāts ir Tukuma tirgus laukums (1832), bet fails nav lejupielādējams (sk. zemāk).
+- Meklēts: skatīt „Kur meklēts”. Labākie kandidāti ir zemāk.
 
 ## Daba
 
@@ -102,8 +126,18 @@ Divu darbu ierobežojums vienam autoram pārsniegts, jo citu autoru saglabājamu
 - Tiesības: Commons: publiskais īpašums; darba autortiesības beigušās
 - Statuss: verificēts. **Commons nosaukums „Turaida Castle” ir kļūdains**: paraksts, TUB un MUIS rāda Mujānus. MUIS ir krāsu fails (TIF, 150 MB), ko vēlams iegūt šī vietā
 
-### daba-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Vietu varētu aizpildīt ar kādu no zemāk minētajiem Hāgena darbiem, ja failu lejupielādē pārlūkā.
+### daba-5.jpg — Alsunga („Alschwangen”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: J. H. Burkevics (Burkewitz); dzīves gadi un tautība avotā nav norādīti
+- Gads: 1834
+- Veids: zīmējums vai grafika (melnbalta fotogrāfija)
+- Tehnika: zīmējums; 19,2 × 28,5 cm
+- Vieta attēlā: Alsungas pils un baznīca aiz ūdens
+- Izšķirtspēja: 1685 × 974 px; nogriezta tikai apmale ap darbu
+- Atbilstība stilam: mierīga ūdens ainava ar pili un koku kulisi.
+- Avots: [Europeana / Marburgas fotoarhīvs](https://www.europeana.eu/lv/item/199/item_C52WFXKLIUZ36IQTKHAYWN355HHIHU7C)
+- Tiesības: darba autortiesības beigušās; fotogrāfijas tiesības jāprecizē Marburgas fotoarhīvam pirms publicēšanas
+- Statuss: attēls un gads pārbaudīti avota ierakstā; papīrs apakšā ieplēsts
 
 ## Papildu kandidāti: Hāgens, MUIS (CC0)
 
@@ -129,7 +163,7 @@ ap zīmējumu redzama pamatne un parasti arī krāsu skala, tāpēc būtu jāizg
 **Skati LNB digitālajā bibliotēkā.** Lapās rakstīts „Nav tiesības lejupielādēt datni”; brīvi pieejams tikai priekšskatījums līdz 600 px. Failu var lūgt
 bibliotēkai vai muzejam.
 - **F. V. O. Rozenbergs (Rosenberg), [„Tukuma tirgus laukums”](https://digitalabiblioteka.lv/?id=LNB-OAI.DOM.DOM:1105622)** (1832, akvarelis, 34 × 47 cm, Tukuma
-  muzejs, TMNM 7516; fails 2,62 MB) — **labākais pilsētas kandidāts**. Autora tautība nav noskaidrota. Digitālā kopija ir melnbalta.
+  muzejs, TMNM 7516; fails 2,62 MB) — pilsētas kandidāts, bet tas pats laukums jau ir pilseta-2. Autora tautība nav noskaidrota. Digitālā kopija ir melnbalta.
 - **Helēne fon der Brigene (von der Brüggen, 1804 – pēc 1835)**, Latvijas Nacionālais vēstures muzejs:
   [„Limbažu skats”](https://digitalabiblioteka.lv/?id=LNB-OAI.DOM.DOM:1471822) (1833, tuša, CVVM 215469:51; fails 1,11 MB) un
   [„Roceži”](https://digitalabiblioteka.lv/?id=LNB-OAI.DOM.DOM:1471952) (1834, tuša, CVVM 215470:27; lauku sēta, vieta nav noskaidrota). Vēl ir 1831. gada albuma lapas ar
@@ -138,6 +172,8 @@ bibliotēkai vai muzejam.
   [B. Vanaga, 2019](http://www.ikgn.de/_media/NOA2019_Abhandlung7_Vanaga,Baiba.pdf); tautība tur nav nosaukta.
 - **Autors nav zināms, [„Salaspils ainavas zīmējums”](https://digitalabiblioteka.lv/?id=LNB-OAI.DOM.DOM:1611754)** (1832; Latvijas Valsts kinofotofonodokumentu arhīva fotoreprodukcija).
 - **A. Štircers, [„Ēdole”](https://digitalabiblioteka.lv/?id=LNB-OAI.DOM.DOM:1567)** (1832; fails tikai 250 KB). Zudusī Latvija rāda kopiju ar ūdenszīmi.
+
+**Marburgas fotoarhīvs:** [Ēdoles pils](https://www.europeana.eu/lv/item/199/item_NYZGAXSVQV25ZUAXJCDHZ43O6QBWKEN2) (1832, litogrāfija, 19 × 28,6 cm) — der, bet dabas vietas ir pilnas.
 
 **MUIS darbi bez pietiekama brīva faila vai ar neskaidru datējumu:**
 - **Georgs Frīdrihs Šlāters pēc Hāgena, litogrāfijas:** [„Der Prahm von Segewold”](https://www.muis.ee/en_GB/museaalview/1477036) (1833; Leksikonā 1841),
@@ -170,7 +206,7 @@ bibliotēkai vai muzejam.
 
 - [x] Posmam ir sava mape; tukšās vietas atzīmētas „nav atrasts”.
 - [x] Stils pamatots ar vismaz diviem avotiem.
-- [x] Visi pieci attēli atvērti un apskatīti; garākā mala pārsniedz 1600 px, nekas nav palielināts vai apgriezts.
+- [x] Visi astoņi attēli atvērti un apskatīti; nekas nav palielināts. pilseta-3 ir 1581 px, pārējie virs 1600 px; Marburgas fotogrāfijām nogriezta apmale.
 - [x] Darbi neatkārtojas citos posmos (Hāgena 1832.–1833. gada skati citos sarakstos nav izmantoti).
-- [x] Visi attēli ņemti no Wikimedia Commons; izņēmumi atzīmēti.
-- [ ] MUIS failu lejupielāde pārlūkā (daba-5 un krāsainais daba-4) vēl jāveic.
+- [x] Visi attēli ņemti no Wikimedia Commons vai Europeana ierakstiem; izņēmumi atzīmēti.
+- [ ] MUIS failu lejupielāde pārlūkā (krāsainais daba-4) vēl jāveic.

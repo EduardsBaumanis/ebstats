@@ -11,13 +11,13 @@ glezniecība (daba-2). Jaunā paaudze šeit nav pārstāvēta: tās atrastie dar
 - [Nacionālā enciklopēdija: Glezniecība Latvijā](https://enciklopedija.lv/skirklis/21549-glezniec%C4%ABba-Latvij%C4%81)
 - [Nacionālā enciklopēdija: Māksla Latvijā](https://enciklopedija.lv/skirklis/21632-m%C4%81ksla-Latvij%C4%81) (šim posmam no jauna nav atvērta; ņemta no blakus posmu sarakstiem)
 
-**Kopsavilkums:** 9 no 10 vietām (4 pilsētas, 5 dabas); visi ir gleznojumi (7 eļļas vai jauktas tehnikas darbi, 2 akvareļi), preses attēlu nav.
-Deviņi dažādi autori, katram viens darbs. Pilseta-5 nav atrasta.
+**Kopsavilkums:** 10 no 10 vietām (5 pilsētas, 5 dabas): 9 gleznojumi (7 eļļas vai jauktas tehnikas darbi, 2 akvareļi) un 1 oforts; preses attēlu nav.
+Desmit dažādi autori, katram viens darbs.
 
 **Tiesības visiem darbiem:** visi darbi ir aizsargāti ar autortiesībām. **Attēlus nedrīkst publicēt bez atļaujas**; tā jāprasa
 autortiesību īpašniekiem un attēlu avotiem (visi ir whitelist B pakāpe).
 
-**Attēlu kvalitāte:** saglabāta lielākā avotā atrastā versija, nekas nav palielināts. Pieci attēli pārsniedz 1600 px; pilseta-1, -2, -4 un
+**Attēlu kvalitāte:** saglabāta lielākā avotā atrastā versija, nekas nav palielināts. Pieci attēli pārsniedz 1600 px; pilseta-1, -2, -4, -5 un
 daba-5 ir zemākas kvalitātes dublējumi.
 
 **Datējums:** gadi ņemti no avotu lapām un salīdzināti ar parakstu vai uzrakstu; tikai daba-2 gads balstās vienīgi uz galerijas ziņām.
@@ -72,9 +72,17 @@ daba-5 ir zemākas kvalitātes dublējumi.
 - Tiesības: darbs ir aizsargāts ar autortiesībām (autors miris 2018. gadā, aizsardzība līdz 2088. gada beigām); pirms publicēšanas vajadzīga autortiesību īpašnieka un attēla avota (galerija „Antonija”) atļauja
 - Statuss: verificēts. No avota fotogrāfijas nogriezts tikai rāmis un dažu pikseļu mala; pati glezna nav mainīta
 
-### pilseta-5 — nav atrasts
-- Meklēts: „Antonijas” izsoles, tēmu lapas un 27 autoru lapas, „Mākslas Vēstniecības” 99.–107. izsole, viss Galerijas Daugava veikals, Stella Art un `meklet.py`.
-- Tuvākie kandidāti ir tabulā zemāk: Ozoliņam un Baumai trūkst tautības avota, Maldupes darbam nesakrīt gads.
+### pilseta-5.jpg — Pie Rozena ielas
+- Autors: Valentīns Ozoliņš (1927–2024); grafiķis, latvietis pēc [timenote.info](https://timenote.info/lv/Valentins-Ozolins-01.09.1927); biogrāfija arī [LSM](https://www.lsm.lv/raksts/kultura/maksla/19.01.2024-muziba-devies-grafikis-valentins-ozolins.a539564/)
+- Gads: 1985 (galerijas datējums; parakstā zem oforta redzams „85”)
+- Veids: grafika (autora novilkums, 50/50), nevis glezna un ne prese
+- Tehnika: papīrs, oforts, 33 × 30 cm
+- Vieta attēlā: Vecrīga, skats pie Rozena ielas; fonā Rīgas Doma tornis
+- Izšķirtspēja: 1200 × 1095 px — zemākas kvalitātes dublējums
+- Atbilstība stilam: daļēja: nami, dakstiņu jumti un bruģis attēloti reālistiski, bet vispārināti faktūrā un pieklusinātos toņos; tradicionālais virziens.
+- Avots: galerija „Antonija”, [darba lapa](https://www.antonia.lv/lv/temas/pilseta/pie-rozena-ielas-10797/); saglabāts galerijas lielākais attēls, kurā ir tikai pats oforts bez lapas malām
+- Tiesības: darbs ir aizsargāts ar autortiesībām (autors miris 2024. gadā, aizsardzība līdz 2094. gada beigām); pirms publicēšanas vajadzīga autortiesību īpašnieka un attēla avota (galerija „Antonija”) atļauja
+- Statuss: verificēts
 
 ## Daba
 
@@ -143,7 +151,6 @@ daba-5 ir zemākas kvalitātes dublējumi.
 | Darbs | Kāpēc neiekļauts |
 |---|---|
 | Vija Maldupe, [„Pagalms ziemā”](https://www.antonia.lv/lv/temas/pilseta/pagalms-ziema-10273/), galerijā 1987, 1314 × 1200 px | Labs pilsētas motīvs, autore latviete, bet parakstā skaidri redzams „78”; gads nesakrīt |
-| Valentīns Ozoliņš, [„Pie Rozena ielas”](https://www.antonia.lv/lv/temas/pilseta/pie-rozena-ielas-10797/), 1985, oforts, 1200 × 1095 px | Tautībai atrastas tikai tirdzniecības vietņu ziņas; stiprākais kandidāts pilseta-5 vietai, ja atrod avotu |
 | Dzidra Bauma, [„Pagalms Tukumā”](https://www.antonia.lv/lv/izsole/133/lote-147-dzidra-bauma-1930), 1985, 1468 × 1200 px | Tautība avotos nav norādīta; gads attēlā nav redzams |
 | Andrejs Rozenbergs, [„Senatnīgā Vecrīga”](https://www.antonia.lv/lv/izsole/114/lote-1145-andrejs-rozenbergs-1937-2017), 1988, 1200 × 839 px | Par autoru nav atrasts neviens biogrāfisks avots |
 | Jānis Zemītis, [„Torņkalnā”](https://www.antonia.lv/lv/temas/pilseta/tornkalna-6390/), 1985, 1503 × 1200 px | Priekšplānā ir putni; tautībai nav avota |

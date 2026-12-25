@@ -11,7 +11,8 @@ tēlainība” pastāvēja līdzās dokumentējošai. Stils noteikts pēc šiem 
 - [Latvijas mākslas vēsture: 1840.–1890. g. Glezniecība](https://www.makslasvesture.lv/1840_%E2%80%93_1890._g._Glezniec%C4%ABba)
 - [Latvijas mākslas vēsture: 1840.–1890. g. Grafika](https://www.makslasvesture.lv/1840_%E2%80%93_1890._g._Grafika)
 
-**Kopsavilkums:** 0 no 10 vietām (pilsēta 0 no 5, daba 0 no 5). Neviens darbs, kas atbilst visām prasībām, nav atrasts, un attēli nav saglabāti.
+**Kopsavilkums:** 1 no 10 vietām (pilsēta 1 no 5, daba 0 no 5): Rīgas skats britu laikrakstā (1847), un tas ir **izņēmums** (rules.md, „Izņēmums posmiem pirms 1850. gada”).
+Latviešu autora darbs, kas atbilst visām prasībām, nav atrasts.
 
 **Saīsinājumi:** LNMM — Latvijas Nacionālais mākslas muzejs; NMKK — [Nacionālā muzeju krājuma kopkatalogs](https://www.nmkk.lv);
 RVKM — Rīgas vēstures un kuģniecības muzejs; Leksikons — Vilhelma Neimaņa
@@ -51,20 +52,30 @@ meklēt ziņas par viņa 1842.–1850. gada darbiem.
 
 ## Pilsēta
 
-### pilseta-1 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Atrastie Rīgas un Cēsu skati ir ārzemju vai vācbaltiešu autoru darbi, tapuši citā laikā, vai autora tautība nav pierādīta.
+### pilseta-1.jpg — Rīga („Riga, from an Original Painting”)
+- **Izņēmums: Latvijas skats, autora latviešu tautība nav pierādīta**
+- Autors: autors nav zināms
+- Gads: 1847 (iespiests; gleznas gads nav norādīts)
+- Veids: prese
+- Tehnika: kokgriezums pēc gleznas
+- Vieta attēlā: Rīga no Daugavas kreisā krasta ar kuģiem, plostu tiltu un baznīcu torņiem
+- Izšķirtspēja: 3230 × 1920 px; no lapas izgriezts pats attēls
+- Atbilstība stilam: panorāmisks pilsētas skats ar romantiskām debesīm.
+- Avots: „The Illustrated London News”, 1847. gada 15. maijs, 308. lpp., raksts „Foreign Corn Ports”; [Internet Archive](https://archive.org/details/sim_illustrated-london-news_1847-05-15_10_263)
+- Tiesības: izdevums publicēts 1847. gadā, autortiesības beigušās
+- Statuss: attēls un datums pārbaudīti; tas ir britu izdevuma attēls, cilvēki un kuģi aizņem lielu daļu priekšplāna
 
 ### pilseta-2 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### pilseta-3 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### pilseta-4 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ### pilseta-5 — nav atrasts
-- Meklēts: skatīt pilseta-1.
+- Meklēts: skatīt „Kur meklēts”.
 
 ## Daba
 
@@ -85,12 +96,10 @@ meklēt ziņas par viņa 1842.–1850. gada darbiem.
 
 ## Labākie neatbilstošie Latvijas skati
 
-Attēli nav saglabāti. Saraksts domāts lēmumam, vai tik agriem posmiem pieļaut izņēmumus. Droši šajā posmā datēts ir tikai pirmais skats.
+Šo darbu attēli nav saglabāti. Autora tautība Latvijas skatam vairs nav šķērslis (rules.md izņēmums); šķērslis paliek pārējie iemesli.
 
-- **Autors nav zināms, „Riga”** (kokgriezums laikrakstā „The Illustrated London News”, 1847. gada 15. maijs, raksts „Foreign Corn Ports”): Rīga no
-  Daugavas kreisā krasta ar kuģiem un plostu tiltu — [latvians.com, 848 × 515 px](https://latvians.com/en/CFBH/ForeignCornPorts/cornports-02-riga.ssi).
-  Neder: Londonas laikraksta attēls pēc nenosauktas gleznas („from an Original Painting”), nevis latviešu autora vai latviešu preses darbs;
-  attēls ir par mazu, un vietnes nav baltajā sarakstā. Tēmas un gada ziņā tas ir labākais izņēmuma kandidāts, ja atrastu lielāku skenējumu.
+- **Teodors Heinrihs Rikmans, „Trödelmarkt in Riga”** (Rīgas krāmu tirgus, 1847, litogrāfija; Europeana / Marburgas fotoarhīvs, 1707 × 1200 px) —
+  gads un vieta der, bet galvenais motīvs ir ļaužu pūlis, nevis pilsētas skats.
 - **Mihaels Aleksandrs Mihelsons (Michelson, 1815–1899, Rīga), akvarelis „Das Aatal” (Gaujas ieleja)**, izdots krāsu spiedumā —
   [Leksikons](https://www.gutenberg.org/ebooks/50628), šķirklis „Michelson”. Ainavists; 1847. gadā ieguva akadēmisku mākslinieka grādu un kļuva
   par zīmēšanas skolotāju Rīgas ģimnāzijā. Neder: gads un autora tautība nav norādīti; attēls nav atrasts. Labākais pavediens dabas skatiem.
@@ -108,6 +117,6 @@ Attēli nav saglabāti. Saraksts domāts lēmumam, vai tik agriem posmiem pieļa
 
 ## Beigu pārbaude
 
-- [x] Posmam ir sava mape; 5 pilsētas un 5 dabas vietas atzīmētas „nav atrasts”.
+- [x] Posmam ir sava mape; tukšās vietas atzīmētas „nav atrasts”.
 - [x] Stils pamatots ar diviem avotiem.
-- [x] Attēli nav saglabāti, tāpēc izmēra, tiesību, autorības, datējuma un atkārtošanās pārbaude nav vajadzīga.
+- [x] Vienīgais attēls atvērts un apskatīts; izmērs un izdevuma datums pārbaudīti.

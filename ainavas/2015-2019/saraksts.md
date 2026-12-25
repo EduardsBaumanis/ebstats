@@ -11,9 +11,8 @@ abstraktiem krāslaukumiem.
 - [Nacionālā enciklopēdija: glezniecība Latvijā](https://enciklopedija.lv/skirklis/21549-glezniec%C4%ABba-Latvij%C4%81)
 - [LSM: „Arsenāla” „Spriedze”](https://www.lsm.lv/raksts/kultura/maksla/arsenala-spriedze.a176016/) (2016)
 
-**Kopsavilkums:** 5 no 10 vietām (0 pilsētas, 5 dabas); visi ir gleznojumi, preses attēlu nav. Tikai divas autores:
-Purmale (3) un Lielā (2), tātad vēlamie 5 dažādie autori nav sasniegti. Trīs attēli ir virs 4000 px, divi ir zemākas kvalitātes
-dublējumi (1200 px).
+**Kopsavilkums:** 8 no 10 vietām (3 pilsētas, 5 dabas); preses attēlu nav. Pieci autori: Purmale (3), Lielā (2), Ģērmanis, Mediņa un Vecozols (pa 1).
+Ģērmaņa un Mediņas tautības pamatojums ir vājš, jo atrasti tikai galeriju profili; pirms publicēšanas vajag neatkarīgu avotu.
 
 **Tiesības visiem darbiem:** visi darbi ir aizsargāti ar autortiesībām, un atvērta licence nav norādīta nevienam. Pirms
 publicēšanas laika līnijā **obligāti vajadzīga atļauja** no autores un no galerijas, kuras attēls izmantots.
@@ -24,9 +23,42 @@ pilnā mērogā redzama audekla un triepiena faktūra, un palielināšanas pazī
 
 ## Pilsēta
 
-### pilseta-1 — nav atrasts
-### pilseta-2 — nav atrasts
-### pilseta-3 — nav atrasts
+### pilseta-1.jpg — Liepājas krastmala
+- Autors: Juris Ģērmanis (dzimis 1941 Rīgā); „Latvian, b. 1941” pēc [galerijas profila 1stDibs](https://www.1stdibs.com/creators/juris-germanis/art/); neatkarīgs avots ar vārdu „latvietis” nav atrasts
+- Gads: 2017 (galerijas datējums; attēlā ir paraksts, bet gads nav redzams)
+- Veids: glezna
+- Tehnika: audekls, eļļa, 65 × 81 cm
+- Vieta attēlā: Liepāja, ostas krastmala
+- Izšķirtspēja: 1493 × 1200 px — zemākas kvalitātes dublējums
+- Atbilstība stilam: ikdienišķs ostas skats ar velkoņiem un tukšu piestātni, fotogrāfiski kadrēts, bet gleznots ar brīvu, platu triepienu.
+- Avots: galerija „Antonija”, [darba lapa](https://www.antonia.lv/lv/temas/pilseta/liepajas-krastmala-11698/)
+- Tiesības: autortiesības aizsargātas; pirms publicēšanas vajadzīga autora un galerijas atļauja
+- Statuss: verificēts; gadam ir tikai viens avots, tautības avots ir vājāks
+
+### pilseta-2.jpg — Aleksandra tilts saulrietā
+- Autore: Alise Mediņa (dzimusi 1984); „ievērojamā latviešu komponista Jēkaba Mediņa mazmazmeita” pēc [Jauns.lv](https://jauns.lv/raksts/zinas/610610-kur-aiziet-un-ko-redzet-ar-berniem-uz-koknesi-un-valmieru-visi-muzeji-dauderu-nama-un-makslinieciska-gastronomija-liepaja-izstazu-celvedis), absolvējusi Latvijas Mākslas akadēmiju; tiešs avots ar vārdu „latviete” nav atrasts
+- Gads: 2016 (gads redzams arī parakstā „Alise 2016”)
+- Veids: glezna
+- Tehnika: avotā nav norādīta; izmērs 60 × 90 cm
+- Vieta attēlā: Aleksandra III tilts pār Sēnu Parīzē (ārzemju skats); fonā Lielās pils jumti
+- Izšķirtspēja: 1574 × 1041 px (avota fotogrāfija ar rāmi 1920 × 1378 px) — zemākas kvalitātes dublējums
+- Atbilstība stilam: daļēja: fotogrāfiski kadrēts pilsētas skats ar reducētu krāsu gammu, bet triepiens ir impresionistisks.
+- Avots: „Art Embassy” (Mākslas vēstniecība), [111. izsole, 265. lote, artikuls 108_A106121](https://www.artembassy.lv/lv/978-izsoles.php?act=auction&aid=106&item=106121)
+- Tiesības: autortiesības aizsargātas; pirms publicēšanas vajadzīga autores un izsoļu nama atļauja
+- Statuss: verificēts. No avota fotogrāfijas nogriezts tikai rāmis un dažu pikseļu mala
+
+### pilseta-3.jpg — Pilsēta
+- Autors: Imants Vecozols (dzimis 1933); latviešu gleznotājs pēc [Vikipēdijas](https://lv.wikipedia.org/wiki/Imants_Vecozols)
+- Gads: 2017 (galerijas datējums; attēlā gads nav redzams)
+- Veids: autordarbs jauktā tehnikā (kolāža ar krāsojumu), nevis tīra glezna un ne prese
+- Tehnika: kartons, kolāža, 62 × 78 cm
+- Vieta attēlā: nav zināma
+- Izšķirtspēja: 1264 × 1015 px (avota fotogrāfija ar rāmi 1449 × 1200 px) — zemākas kvalitātes dublējums
+- Atbilstība stilam: daudzstāvu namu rinda un laukums reducēti līdz taisnstūriem; ikdienišķs motīvs no ikdienišķiem iespieddarbu izgriezumiem.
+- Avots: galerija „Antonija”, [darba lapa](https://www.antonia.lv/lv/temas/pilseta/pilseta-12976/)
+- Tiesības: autortiesības aizsargātas; pirms publicēšanas vajadzīga autora un galerijas atļauja
+- Statuss: verificēts; gadam ir tikai viens avots. No avota fotogrāfijas nogriezts tikai rāmis un dažu pikseļu mala
+
 ### pilseta-4 — nav atrasts
 ### pilseta-5 — nav atrasts
 

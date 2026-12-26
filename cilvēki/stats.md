@@ -7,11 +7,11 @@ Pēdējais posms ir 2025–2029, bet kolekcija sniedzas līdz 2026. gadam.
 
 | | Ir | Vajag | Trūkst |
 |---|---|---|---|
-| Portreti | 158 | 230 | 72 |
-| Sadzīve | 131 | 230 | 99 |
-| **Kopā** | **289** | **460** | **171** |
+| Portreti | 173 | 230 | 57 |
+| Sadzīve | 147 | 230 | 83 |
+| **Kopā** | **320** | **460** | **140** |
 
-Kopā 46 posmi. Pilni 21, daļēji 15, pārmeklēti bez attēliem 1, nav sākti 9.
+Kopā 46 posmi. Pilni 23, daļēji 18, pārmeklēti bez attēliem 1, nav sākti 4.
 
 ## Kas trūkst katrā posmā
 
@@ -23,17 +23,17 @@ Slejās „Trūkst” ir tukšo vietu numuri, piemēram, 4, 5 pie portretiem noz
 | [1805–1809](1805-1809/saraksts.md) | 4/5 | 0/5 | 5 | visas 5 | 6 | daļējs |
 | [1810–1814](1810-1814/saraksts.md) | 2/5 | 1/5 | 3, 4, 5 | 2, 3, 4, 5 | 7 | daļējs |
 | [1815–1819](1815-1819/saraksts.md) | 4/5 | 1/5 | 5 | 2, 3, 4, 5 | 5 | daļējs |
-| 1820–1824 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
+| [1820–1824](1820-1824/saraksts.md) | 2/5 | 0/5 | 3, 4, 5 | visas 5 | 8 | daļējs |
 | [1825–1829](1825-1829/saraksts.md) | 3/5 | 0/5 | 4, 5 | visas 5 | 7 | daļējs |
 | [1830–1834](1830-1834/saraksts.md) | 1/5 | 0/5 | 2, 3, 4, 5 | visas 5 | 9 | daļējs |
 | [1835–1839](1835-1839/saraksts.md) | 3/5 | 0/5 | 4, 5 | visas 5 | 7 | daļējs |
 | [1840–1844](1840-1844/saraksts.md) | 4/5 | 5/5 | 5 | — | 1 | daļējs |
 | [1845–1849](1845-1849/saraksts.md) | 4/5 | 0/5 | 5 | visas 5 | 6 | daļējs |
 | [1850–1854](1850-1854/saraksts.md) | 2/5 | 0/5 | 3, 4, 5 | visas 5 | 8 | daļējs |
-| 1855–1859 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
+| [1855–1859](1855-1859/saraksts.md) | 0/5 | 3/5 | visas 5 | 4, 5 | 7 | daļējs |
 | [1860–1864](1860-1864/saraksts.md) | 4/5 | 5/5 | 5 | — | 1 | daļējs |
 | [1865–1869](1865-1869/saraksts.md) | 5/5 | 4/5 | — | 5 | 1 | daļējs |
-| 1870–1874 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
+| [1870–1874](1870-1874/saraksts.md) | 3/5 | 3/5 | 4, 5 | 4, 5 | 4 | daļējs |
 | [1875–1879](1875-1879/saraksts.md) | 3/5 | 1/5 | 4, 5 | 2, 3, 4, 5 | 6 | daļējs |
 | [1880–1884](1880-1884/saraksts.md) | 4/5 | 1/5 | 5 | 2, 3, 4, 5 | 5 | daļējs |
 | 1885–1889 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
@@ -41,10 +41,10 @@ Slejās „Trūkst” ir tukšo vietu numuri, piemēram, 4, 5 pie portretiem noz
 | [1895–1899](1895-1899/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
 | [1900–1904](1900-1904/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
 | [1905–1909](1905-1909/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
-| 1910–1914 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
+| [1910–1914](1910-1914/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
 | 1915–1919 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
 | [1920–1924](1920-1924/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
-| 1925–1929 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
+| [1925–1929](1925-1929/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
 | [1930–1934](1930-1934/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
 | [1935–1939](1935-1939/saraksts.md) | 5/5 | 5/5 | — | — | 0 | **pilns** |
 | 1940–1944 | 0/5 | 0/5 | visas 5 | visas 5 | 10 | nav sākts |
@@ -68,7 +68,7 @@ Slejās „Trūkst” ir tukšo vietu numuri, piemēram, 4, 5 pie portretiem noz
 
 ## Attēlu kvalitāte
 
-No 289 attēliem 49 atbilst pilnajai kvalitātei (vismaz 1600 px), 152 ir 1200–1599 px un 88 ir zemas kvalitātes. Zemas kvalitātes attēlus vajadzētu
+No 320 attēliem 54 atbilst pilnajai kvalitātei (vismaz 1600 px), 175 ir 1200–1599 px un 91 ir zemas kvalitātes. Zemas kvalitātes attēlus vajadzētu
 aizstāt, ja atrodas lielāks fails:
 
 | Gadi | Zema kvalitāte |
@@ -80,8 +80,10 @@ aizstāt, ja atrodas lielāks fails:
 | 1835–1839 | portrets-1, portrets-2, portrets-3 |
 | 1840–1844 | portrets-1, portrets-2, portrets-3, portrets-4, sadzive-3, sadzive-4, sadzive-5 |
 | 1845–1849 | portrets-3, portrets-4 |
+| 1855–1859 | sadzive-2, sadzive-3 |
 | 1860–1864 | portrets-3, portrets-4, sadzive-3, sadzive-4 |
 | 1865–1869 | portrets-4, portrets-5, sadzive-1 |
+| 1870–1874 | sadzive-3 |
 | 1880–1884 | portrets-1, portrets-2, portrets-3, portrets-4 |
 | 1890–1894 | portrets-1, portrets-2, portrets-3, portrets-4, portrets-5, sadzive-2 |
 | 1895–1899 | portrets-5, sadzive-2, sadzive-3 |
@@ -111,16 +113,21 @@ aizstāt, ja atrodas lielāks fails:
 | 1810–1814 | sadzive-1 | Paraksts ir „Paysans de Riga”, bet grāmata tos sauc par vācu vai zviedru ieceļotāju pēctečiem |
 | 1815–1819 | portrets-4 | 1818. gada gravīra pēc 1653. gada gleznas; attēloti 17. gs. cilvēki |
 | 1815–1819 | sadzive-1 | Paraksts ir tikai „Livoniani”; varētu būt arī igauņi |
+| 1820–1824 | portrets-1, portrets-2 | Muzejs datē „ap 1820”; sievas portretam leksikons dod 1824 |
 | 1835–1839 | portrets-1, portrets-2, portrets-3 | Attēlotie bija Tērbatas profesori; ar Latviju saista izcelsme vai agrāks darbs |
 | 1825–1829 | portrets-1, portrets-2 | Attēlotie bija Tērbatas profesori; portrets-3 ir pēc nāves izdots siluets |
 | 1840–1844 | portrets-3 | Piecu tautību galvas, latvietis ir tikai viens |
 | 1840–1844 | sadzive-4, sadzive-5 | Gads: 1840 (cits muzejs līdzīgām lapām dod 1832) un „ap 1842” |
 | 1845–1849 | portrets-2 | Gads: 1848 vai 1849; attēlotais miris 1848. gadā |
 | 1850–1854 | portrets-1 | Gads: avoti raksta 1851, bet muzeja aprakstā paraksts nolasīts kā 1865 |
+| 1855–1859 | sadzive-1 | Aina ir no Igaunijas; Daugulis cēlies no Vidzemes zemniekiem, bet, pēc avota, latviski nerunāja |
+| 1855–1859 | sadzive-2, sadzive-3 | Cirka attēli no „Mājas Viesa”; autors nav zināms, klišejas var būt no ārzemēm |
 | 1860–1864 | portrets-2 | Gads: 1861, 1854–1866 vai 1851, avoti nesakrīt |
 | 1860–1864 | sadzive-5 | Attēloti ižori no Pēterburgas guberņas, nevis Latvijas iedzīvotāji |
 | 1865–1869 | sadzive-2, sadzive-3, sadzive-4 | Autori nav zināmi; klišejas var būt no ārzemju izdevumiem |
 | 1865–1869 | portrets-2, portrets-5 | Muzejs: 1865–1866; citi avoti: 60.–80. gadi |
+| 1870–1874 | visi | Četri no sešiem ir Kārļa Hūna darbi; vai pieļaut vēl vienu |
+| 1870–1874 | sadzive-2 | Latviešu autors, bet aina ir no Itālijas |
 | 1875–1879 | portrets-2, portrets-3 | Gads ir aptuvens; grupas foto datējums ir secinājums |
 | 1880–1884 | portrets-4 | Attēloti igauņu delegāti; uzņemšanas vieta Rīgā nav pierādīta |
 | 1890–1894 | portrets-4, portrets-5 | Zināms tikai iespiešanas gads (1893), nevis fotografēšanas gads |
@@ -129,7 +136,11 @@ aizstāt, ja atrodas lielāks fails:
 | 1895–1899 | sadzive-3 | Fotogrāfs, iespējams, „Ed. Kalcenau”; tautība nav zināma |
 | 1900–1904 | sadzive-1 | Zīdīšanas aina ar kailiem pleciem; nav akts |
 | 1900–1904 | portrets-4, portrets-5, sadzive-4 | Zināms tikai iespiešanas gads |
+| 1910–1914 | portrets-4, portrets-5 | Fotogrāfijas; gleznotie aizstājēji atrasti tikai ap 600 px |
+| 1910–1914 | sadzive-5 | Reizē arī mākslinieka māsas portrets |
 | 1920–1924 | sadzive-5 | Drīzāk portrets nekā sadzīves aina |
+| 1925–1929 | sadzive-2 | Gads: muzejs dod 1927, bet pēdējais cipars uz gleznas nav droši salasāms |
+| 1925–1929 | sadzive-4 | Cilvēks aizņem nelielu daļu attēla |
 | 1935–1939 | portrets-5 | Varētu būt arī sadzīves aina |
 | 1950–1954 | sadzive-5 | Fotogrāfijā ir nenosaukti studenti, daži varbūt vēl dzīvi |
 | 1975–1979 | portrets-3 | Muzejs norāda 1977. gadu, bet autors izskatās vecāks |
@@ -144,11 +155,11 @@ aizstāt, ja atrodas lielāks fails:
 | 2015–2019 | sadzive-3, sadzive-4, sadzive-5 | Tikai 560–630 px |
 | 2020–2024 | sadzive-3, sadzive-5 | Pirmajā ir daudz ainavas, otrais ir tuvu portretam |
 | 2025–2029 | sadzive-4, sadzive-5 | Pirmais ir sirreāls, otrais ir tuvu portretam |
-| vairāki | Gustiņš, Melnārs, Zavickis, Zuters, Ābeltiņa, Bikše, Baklāns, Daugulis, Lībergs, Anmanis, Pujāte, Arbidāne, Baklāne, Plankāja, Stārosts, Vegere, Ieviņš, Mūrnieks, Ezergaile, Bubieris, Bauma, Kristaps Zariņš, Ozoliņš, Zikmane, Celmiņa, Lielā, Madjare, Eglīte, Jurjāne | Latviešu tautībai vajag stiprāku avotu |
+| vairāki | Kārlis Kronvalds, Skariņš, Gustiņš, Melnārs, Zavickis, Zuters, Ābeltiņa, Bikše, Baklāns, Daugulis, Lībergs, Anmanis, Pujāte, Arbidāne, Baklāne, Plankāja, Stārosts, Vegere, Ieviņš, Mūrnieks, Ezergaile, Bubieris, Bauma, Kristaps Zariņš, Ozoliņš, Zikmane, Celmiņa, Lielā, Madjare, Eglīte, Jurjāne | Latviešu tautībai vajag stiprāku avotu |
 
 ## Kandidāti un aizstājēji
 
-Šie 77 ieraksti atrasti, pārbaudot avotus un veidojot ainavu kolekciju. **Šie attēli vēl nav saglabāti**, un katrs darbs pirms
+Šie 76 ieraksti atrasti, pārbaudot avotus un veidojot ainavu kolekciju. **Šie attēli vēl nav saglabāti**, un katrs darbs pirms
 saglabāšanas jāpārbauda pēc [rules.md](rules.md). Izmērs ir platums × augstums pikseļos kopā ar iespējamu rāmi.
 „Zemāka kvalitāte” nozīmē, ka garākā mala ir 1200–1599 px. Kopš 2026-12-25 der arī fotogrāfijas un,
 ja labāka attēla nav, arī attēli zem 1200 px.
@@ -160,7 +171,8 @@ ja labāka attēla nav, arī attēli zem 1200 px.
 | 1805–1809 | portrets | J. S. B. Grūne, Neredzīgais Indriķis | nav izmērīts | Neimaņa leksikons; varbūt Commons | gads un izmērs |
 | 1810–1814 | portrets | K. A. Zenfs, Elizabete Sofija fon Lēvenšterna (1812) | 1858 × 1393 | Commons | vai viņa dzīvoja tagadējā Latvijā |
 | 1815–1819 | portrets | G. Švenke, „Heinrihs fon Ofenbergs” | 2254 × 2810 | Commons; Rīgas vēstures un kuģniecības muzejs | gads: tikai „pēc 1818” |
-| 1820–1824 | portrets | J. H. Linde, Rīgas birģermeistars A. V. Barklajs de Tolli (1824) | nav izmērīts | Bildindex, tikai pārlūkā | izmērs |
+| 1820–1824 | portrets | J. H. Linde, Rīgas birģermeistars A. V. Barklajs de Tolli (1824) | 847 × 1200 | [Bildindex](http://www.bildindex.de/document/obj20102037), tikai pārlūkā | der portrets-3; fails jāsaglabā ar roku |
+| 1820–1824 | portrets | J. S. B. Grune, prāvests E. D. Bursijs un viņa sieva Marija Magdalēna (divi portreti) | nav izmērīts | [Freiburgas muzeji](https://onlinesammlung.freiburg.de/de/object/C8C09541DFD84388A4C4FB29CC4E3C30), tikai pārlūkā | gads: tikai „ap 1820” |
 | 1825–1829 | portrets | Mārtiņš Kristofs Šmits, Mazās ģildes vecākais, eļļa | 677 × 800 | LNB; Rīgas vēstures un kuģniecības muzejs | gads: 1825/1830 |
 | 1830–1834 | portrets | J. K. Bērs, Jelgavas ārsts K. K. Šīmanis (1833) | 851 × 1200 | [Bildindex](http://www.bildindex.de/document/obj20102024), tikai pārlūkā | — |
 | 1830–1834 | sadzīve | „Der Markt- und Börsenplatz in Riga” (1830) | 1692 × 1200 | [Bildindex](http://www.bildindex.de/document/obj20101759), tikai pārlūkā | vai cilvēki ir pietiekami lieli |
@@ -170,15 +182,17 @@ ja labāka attēla nav, arī attēli zem 1200 px.
 | 1845–1849 | portrets | Jūlijs Dērings, „Anna Henriete Neandere” (1848) | tikai priekšskatījums | NMKK, JVMM 37545 | failu lūgt Jelgavas muzejam |
 | 1850–1854 | portrets | „Pētera Grosvalda portrets”, dagerotips (1851) | ap 240 px | [NMKK](https://www.nmkk.lv/prieksmeti/2218853), VRVM 110360 | failu lūgt Rīgas vēstures un kuģniecības muzejam |
 | 1850–1854 | portrets | „Bartelmeija ģimenes portrets”, dagerotips (1848–1858) | 2245 × 1868 | rigamuz.lv | gads sniedzas ārpus posma |
-| 1855–1859 | portrets | „Grosvaldu ģimenes portrets” (1858) | nav izmērīts | [NMKK](https://www.nmkk.lv/prieksmeti/2223578), VRVM 110361 | izmērs; autors nav zināms |
+| 1855–1859 | portrets | „Luīze Buša ar meitu”, ambrotips (1855–1857) | tikai priekšskatījums | NMKK, VRVM 83092 | mātes seja zudusi; failu lūgt muzejam |
+| 1855–1859 | portrets | „Bernharda Dīriķa ģimene”, ambrotips (1859–1861) | tikai priekšskatījums | NMKK, VRVM 36422 | gads sniedzas ārpus posma |
+| 1855–1859 | portrets | „Grosvaldu ģimenes portrets” (1858–1860) | nav izmērīts | [NMKK](https://www.nmkk.lv/prieksmeti/2223578), VRVM 110361 | gads sniedzas ārpus posma; failu un precīzu gadu lūgt muzejam |
 | 1860–1864 | portrets | Kārlis Hūns, „Latviete” (1863) | tikai priekšskatījums | NMKK, VMM-46584 | failu lūgt LNMM |
 | 1860–1864 | sadzīve | Kārlis Hūns, „Latviešu ģimene” (1862) | tikai priekšskatījums | NMKK, VMM-46590 | aizstājējs sadzive-5; failu lūgt LNMM |
 | 1865–1869 | sadzīve | Kārlis Hūns, „Ādu skalošana Šartrā” (1866) | nav izmērīts | Commons; Krievu muzejs | izmērs |
 | 1865–1869 | sadzīve | Kārlis Hūns, „Slimais bērns” (1869) | 1713 × 1307 | Commons (Huns_004.jpg) | lielāks fails tam pašam darbam (sadzive-1) |
-| 1870–1874 | portrets | Kārlis Hūns, „Jaunā čigāniete” (1870) | 4001 × 5856 | Commons (Google Art Project) | — |
-| 1870–1874 | portrets | Kārlis Hūns, „Veča galva” (1872) | 4001 × 4712 | Commons (Google Art Project) | — |
-| 1870–1874 | portrets | Kārlis Hūns, „Sievietes portrets” (1871) | 1186 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
-| 1870–1874 | sadzīve | Kārlis Hūns, „Zemnieki atpūtā” (1874) | 1500 × 999 | Nacionālā enciklopēdija | zemāka kvalitāte |
+| 1870–1874 | portrets | Kārlis Hūns, „Sievietes portrets” (1871) | 1186 × 1500 | Nacionālā enciklopēdija | der portrets-4, bet būtu piektais Hūna darbs posmā |
+| 1870–1874 | portrets | Kārlis Hūns, „Latvietes” (1872), četras studijas | 532 × 600 | makslasvesture.lv; LNMM | lielākus failus lūgt LNMM |
+| 1870–1874 | sadzīve | „Vietalvas Dziedātāju biedrības dibinātāji Odzienas pilī”, fotogrāfija (1870) | nav izmērīts | [LNB](https://dom.lndb.lv/data/obj/19057.html) | LNB neļauj lejupielādi; atļauju lūgt |
+| 1870–1874 | sadzīve | Kārlis Hūns, „Pārcelšanās pār Samarku” (1874) | 800 × 502 | makslasvesture.lv | zema kvalitāte; aina no Krievijas |
 | 1875–1879 | portrets | J. S. Roze, Krišjāņa Valdemāra portrets (ne agrāk par 1878) | 507 × 600 | Rīgas vēstures un kuģniecības muzejs | precīzs gads |
 | 1880–1884 | sadzīve | „Kalsnava. Zemes aršana”, atklātne | nav izmērīts | LNB | gads: 1880 nav ticams |
 | 1885–1889 | sadzīve | Ādams Alksnis, „Sagūstītie turki” (1886) | nav izmērīts | sk. `ainavas/1885-1889/saraksts.md` | izmērs |
@@ -189,12 +203,8 @@ ja labāka attēla nav, arī attēli zem 1200 px.
 | 1900–1904 | portrets | Johans Valters, „Zemnieku meitene” (1900) | sk. sarakstu | sk. `1900-1904/saraksts.md` | vai autoru uzskata par latvieti |
 | 1900–1904 | portrets | Janis Rozentāls, Pētera Federa portrets (1901) | 600 px | makslasvesture.lv | aizstājējs; lielāku failu lūgt |
 | 1905–1909 | portrets | Janis Rozentāls, „Ellijas Rozentāles portrets” (1906) | 1097 × 2000 | Nacionālā enciklopēdija | — |
-| 1910–1914 | portrets | Jānis Roberts Tillbergs, „Pētera Sniķera portrets” (1912) | 1117 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
-| 1910–1914 | portrets | Jānis Roberts Tillbergs, „Zēns ar pērtiķi” (1912) | 1200 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
-| 1910–1914 | portrets | Jāzeps Grosvalds, „Mērijas Grīnbergas, jaunākās, portrets” (1913) | 1176 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
-| 1910–1914 | sadzīve | Janis Rozentāls, „Pikniks (Brokastis zaļumos)” (1913) | 1101 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
-| 1910–1914 | sadzīve | Teodors Ūders, „Diendusā” (1910) | 1500 × 927 | Nacionālā enciklopēdija | zemāka kvalitāte; citur „ap 1910” |
-| 1910–1914 | sadzīve | Teodors Ūders, „Celmu lauzējs” (1910–1912) | 1500 × 952 | Nacionālā enciklopēdija | zemāka kvalitāte |
+| 1910–1914 | sadzīve | Teodors Ūders, „Diendusā” (1910) | 1500 × 927 | Nacionālā enciklopēdija | aizstājējs; citur „ap 1910” vai „ne vēlāk par 1914”; autoram jau ir 2 darbi |
+| 1910–1914 | portrets | Pēteris Krastiņš, „Tijas Bangas portrets” (1911) | 471 × 600 | makslasvesture.lv | aizstājējs portrets-5; lielāku failu lūgt |
 | 1915–1919 | portrets | Jāzeps Grosvalds, „Triju mākslinieku portrets” (1915) | 1500 × 1211 | Nacionālā enciklopēdija | zemāka kvalitāte |
 | 1915–1919 | portrets | Jāzeps Grosvalds, „Vecais bēglis” (1917) | 1316 × 2000 | Nacionālā enciklopēdija | — |
 | 1915–1919 | sadzīve | Jēkabs Kazaks, „Bēgļi” (1917) | 4001 × 8134 | Commons (Google Art Project) | — |
@@ -203,10 +213,10 @@ ja labāka attēla nav, arī attēli zem 1200 px.
 | 1915–1919 | portrets | Romans Suta, „Pašportrets ar pīpi” (1919) | 1420 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
 | 1920–1924 | sadzīve | Jēkabs Kazaks, „Dāmas jūrmalā” (1920) | 4001 × 4448 | Commons (Google Art Project) | lielāks fails tam pašam darbam (sadzive-1) |
 | 1920–1924 | sadzīve | Eduards Brencēns, „Puķu pārdevēja” (1922) | tikai priekšskatījums | NMKK | aizstājējs sadzive-5; failu lūgt LNMM |
-| 1925–1929 | portrets | Uga Skulme, „Pašportrets” (1926) | 1351 × 1622 | Commons | — |
-| 1925–1929 | portrets | Jānis Roberts Tillbergs, „Mātes portrets” (1926) | 1201 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
-| 1925–1929 | portrets | Augusts Annuss, „Pašportrets” (1925) | 1036 × 1500 | Nacionālā enciklopēdija | zemāka kvalitāte |
-| 1925–1929 | portrets | Romans Suta, „Pašportrets dekorāciju darbnīcā” (1929) | 1500 × 853 | Nacionālā enciklopēdija | zemāka kvalitāte |
+| 1925–1929 | portrets | Romans Suta, „Pašportrets dekorāciju darbnīcā” (1929) | 1500 × 853 | Nacionālā enciklopēdija | aizstājējs; autoram jau ir 2 darbi |
+| 1925–1929 | sadzīve | Kārlis Miesnieks, „Dienišķā maize” (1929) | 494 × 600 | makslasvesture.lv; LNMM | aizstājējs sadzive-5; failu lūgt LNMM |
+| 1925–1929 | sadzīve | Aleksandra Beļcova, „Namdari” (1927) | 1200 × 950 | [Antonija](https://www.antonia.lv/lv/izsole/57/lote-14-aleksandra-belcova-1892-1981) | vai autori uzskata par latvieti |
+| 1925–1929 | portrets | Jānis Roberts Tillbergs, „Čigāniete” (1926) | 1276 × 1500 | Nacionālā enciklopēdija | aizstājējs; autoram jau ir 2 darbi |
 | 1930–1934 | portrets | Valdemārs Tone, „Pie loga” (1932) | 1500 px | Nacionālā enciklopēdija | aizstājējs |
 | 1935–1939 | portrets | Teodors Zaļkalns, fotogrāfija (1936) | 1500 px | Nacionālā enciklopēdija | aizstājējs portrets-5 |
 | 1935–1939 | sadzīve | Niklāvs Strunke, „Kaugurciema zvejnieki” (1935) | tikai priekšskatījums | NMKK | aizstājējs; failu lūgt LNMM |

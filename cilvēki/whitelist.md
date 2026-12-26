@@ -10,6 +10,7 @@ atzīmētas ar **jauns**.
   latviešu autors, pareizs 5 gadu posms, cilvēks kā galvenais motīvs, izmērs un tiesības.
 - **Izmērs** ir lielākais mākslas darba attēls, kas redzēts pārbaudē. Citiem darbiem tajā pašā vietnē tas var atšķirties.
   „Nav izmērīts” nozīmē, ka vietne darbojas, bet darba attēls nav pārbaudīts.
+- **„Tikai pārlūkā”** nozīmē, ka vietne liedz automātisku piekļuvi: skripti un aģenti to neatver, attēlus saglabā cilvēks ar roku. `robots.txt` pārbaudīts 2026-12-26.
 - Vispirms ņem **A**, tad **B**. **C** der tikai pavedienam: tur atrod darbu, bet attēlu meklē citur.
 - Fotogrāfijas ir atļautas (lietotāja lēmums 2026-12-25), bet gleznām un grafikām ir priekšroka. Fotoarhīvi ir 7. sadaļā.
 - Attēlus zem 1200 px drīkst ņemt tikai tad, ja labāka nav, un ar piezīmi „zema kvalitāte” (sk. [rules.md](rules.md)).
@@ -39,7 +40,7 @@ atzīmētas ar **jauns**.
 | A | Commons, **jauns**: [Portrait paintings in Latvia](https://commons.wikimedia.org/wiki/Category:Portrait_paintings_in_Latvia), [People of Latvia in art](https://commons.wikimedia.org/wiki/Category:People_of_Latvia_in_art), [Paintings by Janis Rozentals](https://commons.wikimedia.org/wiki/Category:Paintings_by_Janis_Rozentals) | Portreti un figurāli darbi ārpus Google projekta | no 600 px līdz 3673 × 2355 | Datu kvalitāte dažāda: autoru, gadu un tautību pārbaudi citā avotā |
 | A | [Nacionālā enciklopēdija](https://enciklopedija.lv/) | Mākslinieku šķirkļi ar LNMM darbiem; daudz portretu un pašportretu | garākā mala 1500–2000 px | **Labākais sākums 1890.–1930. gadam.** Datējums norādīts pie attēla. Zem 1600 px atzīmē „zemākas kvalitātes dublējums”; lielāku meklē Commons |
 | A | [LNMM: digitālo attēlu pieprasīšana](https://lnmm.gov.lv/en/collections/digital-image-requests) | Muzejs pēc rakstiska pieteikuma izsniedz augstas kvalitātes failus | pēc pieprasījuma | Atbilde 10 darbdienu laikā; var būt maksa |
-| A | [LNMM kolekcijas](https://lnmm.gov.lv/kolekcijas/) un izstāžu lapas | Galvenie darbi un izstādes ar pilniem parakstiem | līdz 2497 × 1314 | **Labākais avots 1975.–1979. gadam.** Lielākais attēls ir lapas `srcset` atribūtā ar „2x” |
+| A | [LNMM kolekcijas](https://lnmm.gov.lv/kolekcijas/) un izstāžu lapas | Galvenie darbi un izstādes ar pilniem parakstiem | līdz 2497 × 1314 | **Labākais avots 1975.–1979. gadam.** Lielākais attēls ir lapas `srcset` atribūtā ar „2x”. Starp pieprasījumiem jāgaida 10 s |
 | A | [Mākslas kolekcija 2020](https://www.makslaskolekcija.lv/) | LNMM platforma ar pēdējo 30 gadu mākslu | līdz 3840 × 3840 | Dzīvu autoru darbi ir aizsargāti. 2026-12-25 vietne īslaicīgi nedarbojās (izmērs no ainavu saraksta) |
 | A | [Nacionālā muzeju krājuma kopkatalogs (NMKK)](https://www.nmkk.lv/) | Visu akreditēto Latvijas muzeju priekšmeti, tostarp ļoti daudz portretu | 240 px priekšskatījums | Labākais datu avots: autors, gads, numurs, bieži arī attēlotais cilvēks |
 | A | [Google Arts & Culture: LNMM](https://artsandculture.google.com/partner/national-museum-latvia) | Kazaka „Jūlijs Sproģis” (1920), Rozentāla „Malvīne Vīgnere-Grīnberga” (1916) u. c. | 1200 px | Lielāku versiju meklē Commons |
@@ -71,9 +72,9 @@ vispirms meklē NMKK un tad raksti muzejam.
 | | Vietne | Kas tur ir | Izmērs | Piezīmes |
 |---|---|---|---|---|
 | A | [periodika.lv](https://periodika.lv/) | Portreti, sadzīves zīmējumi un gleznu reprodukcijas laikrakstos un žurnālos | lapa ap 1600 × 2400; pielikumi līdz 2951 × 2363 | Galvenais preses avots. Der arī fotogrāfijas; pārbaudi, vai portrets nav pārņemts no ārzemju izdevuma |
-| A | [LNB digitālā bibliotēka (DOM)](https://dom.lndb.lv/) | Litogrāfijas, atklātnes, izstāžu katalogi | 1600 × 1067 | Te ir Rikmana „Umurkumurs” (1842) ar svētku ļaudīm |
+| A | [LNB digitālā bibliotēka (DOM)](https://dom.lndb.lv/) | Litogrāfijas, atklātnes, izstāžu katalogi | 1600 × 1067 | Dažiem darbiem LNB neļauj lejupielādi, piemēram, Rikmana „Umurkumurs” (1842) |
 | A | [LNB grāmatas](https://gramatas.lndb.lv/) | Digitalizētas grāmatas un kalendāri | nav izmērīts | Daļa pieejama tikai bibliotēkā |
-| A | [Digitālā bibliotēka](https://digitalabiblioteka.lv/) | LNB kolekciju kopējā ieeja | nav izmērīts | |
+| A | [Digitālā bibliotēka](https://digitalabiblioteka.lv/) | LNB kolekciju kopējā ieeja | nav izmērīts | **Tikai pārlūkā:** `robots.txt` liedz skriptus |
 | A | [Europeana](https://www.europeana.eu/lv) | Eiropas muzeji un bibliotēkas | 1707 × 1200 pārbaudītajam darbam; MUIS darbiem tikai 400 px | Atver arī oriģinālo avotu. Kolekcijā „1989” ir daudz Baltijas ceļa fotogrāfiju |
 | B | [Dziesmu svētku krātuve](https://dziesmusvetki.lndb.lv/) — **jauns** | Dziesmu un deju svētku vēsture no pirmsākumiem | nav izmērīts | Der zīmējumi un svētku dalībnieku fotogrāfijas |
 | B | [„Rainis un Aspazija”](https://runa.lnb.lv/) — **jauns** | Dzejnieku sarakste | nav izmērīts | Noder arī viņu portretu datēšanai |
@@ -91,7 +92,7 @@ var pazust, tāpēc uzreiz saglabā saiti un datus. Pirms publicēšanas prasi a
 | B | [Galerija Daugava](https://galerijadaugava.lv/lv/20-gs-maksla-piedavajuma) | 20. gs. autori: Annuss, Baumane, Beļcova, Bērziņš, Fridrihsons u. c. | darbu lapās 1200 px; [e-veikalā](https://galerijadaugava.lv/lv/eveikals) līdz 3813 × 2915 | Failu nosaukumos bieži ir gads un tehnika |
 | B | [Stella Art](https://www.stellaart.lv/makslas-darbi) | Klasika un mūsdienas; piem., Ritums Ivanovs, „Pašportrets” (2021) | portreti 881 × 1600 un 1497 × 1600 | Darba lapā norādīts gads un tehnika |
 | B | [Birkenfelds](https://www.birkenfelds.lv/) | Iknedēļas izsoles tiešsaistē | ap 1000 px | Zemāka kvalitāte, tikai ja lielāka nav; pārbaudi autorību |
-| B | [Art Embassy](https://www.artembassy.lv/lv/) | Lielas izsoles; Rozentāls, Kalniņš | ap 1000 px | Zemāka kvalitāte, tikai ja lielāka nav |
+| B | [Art Embassy](https://www.artembassy.lv/lv/) | Lielas izsoles; Rozentāls, Kalniņš | ap 1000 px | **Tikai pārlūkā:** `robots.txt` liedz skriptus. Zemāka kvalitāte, tikai ja lielāka nav |
 | B | [LOOK!](https://www.look.gallery) | Mūsdienu autori | līdz 2500 × 3201 | |
 | B | [Asni](https://www.galerijaasni.com/) | Mūsdienu autori | līdz 2500 × 2970 | |
 | B | [Rāmis](https://www.galerijaramis.com/) | Mūsdienu glezniecība | 2560 × 1536 | Failu nosaukumos ir izmērs un gads |
@@ -105,17 +106,17 @@ var pazust, tāpēc uzreiz saglabā saiti un datus. Pirms publicēšanas prasi a
 | | Vietne | Kas tur ir | Izmērs | Piezīmes |
 |---|---|---|---|---|
 | B | [Ritums Ivanovs](https://ritumsivanovs.com/gleznas) | Portretists; arī oficiālie Valsts prezidentu portreti | portrets 1820 × 2048 | Daudz izstāžu skatu un darbnīcas fotogrāfiju; ņem tikai pašas gleznas |
-| B | [Kaspars Zariņš](https://www.kasparszarins.com/) | Figurālas gleznas, 2006–2025 | līdz 2560 × 1422 | Failu nosaukumos ir gads un izmērs |
+| B | [Kaspars Zariņš](https://www.kasparszarins.com/) | Figurālas gleznas, 2006–2025 | līdz 3000 × 3000 | Failu nosaukumos ir gads un izmērs |
 
 ## 4. Ārzemju muzeji
 
 | | Vietne | Kas tur ir | Izmērs | Piezīmes |
 |---|---|---|---|---|
-| B | [Igaunijas muzeju portāls MUIS](https://www.muis.ee/en_GB/search) | Tartu Mākslas muzejs: Poļa portreti (1974, 1991), Tabaka, Zariņi | nav izmērīts | 2026-12-25 vietne īslaicīgi nedarbojās |
+| B | [Igaunijas muzeju portāls MUIS](https://www.muis.ee/en_GB/search) | Tartu Mākslas muzejs: Poļa portreti (1974, 1991), Tabaka, Zariņi | nav izmērīts | **Tikai pārlūkā:** `robots.txt` liedz skriptiem darbu lapas un attēlus |
 | B | [Zimmerli muzejs](https://zimmerli.emuseum.com/) un [Dodža kolekcija](https://dodge.zimmerli.rutgers.edu/) | Padomju laika nonkonformisti: Polis, Skulme, Ābols | nav izmērīts | Atver pārlūkā. Labākais ārzemju avots 1956.–1991. gadam |
 | B | [Slovākijas Web umenia](https://www.webumenia.sk/) | Skulme, Osis, Pinnis, Indulis Zariņš | nav izmērīts | |
 | B | [Austrālijas Nacionālā portretu galerija](https://www.portrait.gov.au/) — **jauns** | Reinis Zusters, „Sir Edgar Coles” (1962) | nav izmērīts | Trimdas mākslinieks |
-| B | [Jaundienvidvelsas Mākslas galerija](https://www.artgallery.nsw.gov.au/) — **jauns** | Reinis Zusters, „John Price Strange” (1951) | nav izmērīts | Trimdas mākslinieks |
+| B | [Jaundienvidvelsas Mākslas galerija](https://www.artgallery.nsw.gov.au/) — **jauns** | Reinis Zusters, „John Price Strange” (1951) | nav izmērīts | **Tikai pārlūkā:** `robots.txt` liedz Claude. Trimdas mākslinieks |
 | B | [Viktorijas Nacionālā galerija](https://www.ngv.vic.gov.au/explore/collection/) | Ludmilla Meilerts, Jan Senbergs | nav izmērīts | |
 | B | [Nacionālā mākslas galerija, Vašingtona](https://www.nga.gov/) — **jauns** | Pēc Wikidata — 29 latviešu izcelsmes autoru darbi | nav izmērīts | Atver pārlūkā. Pārbaudi tautību: Wikidata par latviešiem sauc arī Latvijā dzimušus citu tautību autorus |
 | B | [Dalasas Mākslas muzejs](https://dma.org/) — **jauns** | Leo Mihelsons, „Churchill” (1958) | nav izmērīts | Mihelsona latviešu tautība nav pierādīta; bez pierādījuma darbs neder |
@@ -130,7 +131,7 @@ Autori te pārsvarā nav latvieši. Tos lieto tikai saskaņā ar izņēmumu `rul
 | | Vietne | Kas tur ir | Izmērs | Piezīmes |
 |---|---|---|---|---|
 | A | [Rijksmuseum](https://www.rijksmuseum.nl/) | Gravīras ar tautastērpiem | 4244 × 6418 | Atrastā lapa „Zemnieks, iespējams, no Latvijas” ir datēta ar 1700. gadu, tāpēc **neietilpst** laika līnijā; jāmeklē 19. gs. darbi |
-| B | [Digitaler Portraitindex](https://www.portraitindex.de/) | Vācu bibliotēku un muzeju grafikas portreti | nav izmērīts | Atver pārlūkā; automātiskai pārbaudei vietne liedz piekļuvi |
+| B | [Digitaler Portraitindex](https://www.portraitindex.de/) | Vācu bibliotēku un muzeju grafikas portreti | nav izmērīts | **Tikai pārlūkā:** `robots.txt` liedz skriptus |
 | B | [Bildindex (Marburgas fotoarhīvs)](https://www.bildindex.de/) — **jauns** | Rīgas un Latvijas 19. gs. portreti un sadzīves litogrāfijas; ap 124 ierakstu par Rīgu | ap 1200 px, līdz 1696 × 1200 | Pievienots 2026-12-25 ar lietotāja atļauju. **Tikai pārlūkā:** `robots.txt` liedz skriptus, tāpēc attēlus saglabā ar roku. Ierakstus meklē Europeana. Tiesības atzīmētas „In Copyright”; tās pieraksti |
 | B | [Herdera institūta attēlu katalogs](https://bildkatalog.herder-institut.de/bildkatalog/) | Austrumeiropas, arī Baltijas, attēli | nav izmērīts | **Tikai pārlūkā:** `robots.txt` liedz MI rīkus un skriptus |
 
@@ -159,13 +160,13 @@ Fotogrāfam jābūt latvietim vai nezināmam; skaita uzņemšanas gadu. Vārdu �
 | | Vietne | Kas tur ir | Izmērs | Piezīmes |
 |---|---|---|---|---|
 | A | [NMKK: fotogrāfijas](https://www.nmkk.lv/) | Muzeju fotokrājumi: Buclers, Johansons, Lapiņš, Rīdzenieks, Dzividzinska, Spuris, Briedis, Grants, Kajons, Ruka | 240 px priekšskatījums | Labākais datu avots; lielāku failu lūdz muzejam. Daudziem ierakstiem nav precīza gada |
-| A | [Personu un vietu attēlu datubāze](https://luis.lu.lv/pls/pub/persvietas.fr3) — **jauns** | LU Akadēmiskās bibliotēkas un LNRMM kopīga datubāze: rakstnieki, mūziķi, aktieri, zinātnieki | pārbaudītais attēls 306 × 480 | Zema kvalitāte, bet ļoti labi dati: vārds, dzīves gadi, profesija, attēla datējums un šifrs |
+| A | [Personu un vietu attēlu datubāze](https://luis.lu.lv/pls/pub/persvietas.fr3) — **jauns** | LU Akadēmiskās bibliotēkas un LNRMM kopīga datubāze: rakstnieki, mūziķi, aktieri, zinātnieki | pārbaudītais attēls 306 × 480 | **Tikai pārlūkā:** `robots.txt` liedz skriptus. Zema kvalitāte, bet ļoti labi dati: vārds, dzīves gadi, profesija, attēla datējums un šifrs |
 | B | Commons: [Photographs of Latvia by photographer](https://commons.wikimedia.org/wiki/Category:Photographs_of_Latvia_by_photographer), [Vilis Rīdzenieks](https://commons.wikimedia.org/wiki/Category:Vilis_R%C4%ABdzenieks) — **jauns** | Latvijas fotogrāfiju maz; portretu kategorijās 2026-12-25 bija tikai 3 faili | līdz 4035 × 2863 | Meklē pēc cilvēka vārda. Lietotāju augšupielādēts, tāpēc fotogrāfu, gadu un attēloto cilvēku pārbaudi citā avotā |
 | B | [„Redzi, dzirdi Latviju!”](https://www.redzidzirdilatviju.lv/lv/) — **jauns** | Valsts kinofotofonodokumentu arhīvs | nav izmērīts | Atver pārlūkā. Filmu kadri neder, fotogrāfijas der |
 | B | [Latvijas Fotogrāfijas muzejs](https://www.rigamuz.lv/lfm/) — **jauns** | Fotogrāfijas vēsture un [stāsti par fotogrāfiem](https://www.rigamuz.lv/lfm/fotografustasti-lv) | nav izmērīts | Labākais avots fotogrāfa tautībai un biogrāfijai |
 | B | [Garamantas](https://garamantas.lv/) — **jauns** | Folkloras krātuves teicēji, vācēji un ekspedīcijas | nav izmērīts | Atver pārlūkā; automātiskai pārbaudei vietne liedz piekļuvi |
 | B | [Latvijas Nacionālais arhīvs](https://www.arhivi.gov.lv/lv) | Dokumenti un fotogrāfijas | nav izmērīts | |
-| B | [FK Magazine](https://fkmagazine.lv/) — **jauns** | Fotogrāfu portfolio un raksti par latviešu fotogrāfiju | līdz 1500 × 1495 | Bieži norādīta vieta un gads. Tas ir žurnāls, nevis paša fotogrāfa vietne: privātu personu attēlus vērtē uzmanīgi |
+| B | [FK Magazine](https://fkmagazine.lv/) — **jauns** | Fotogrāfu portfolio un raksti par latviešu fotogrāfiju | līdz 1500 × 1495 | Bieži norādīta vieta un gads. Tas ir žurnāls, nevis paša fotogrāfa vietne: privātu personu attēlus vērtē uzmanīgi. Starp pieprasījumiem jāgaida 5 s |
 
 ## 8. Tikai pavedienam (C)
 

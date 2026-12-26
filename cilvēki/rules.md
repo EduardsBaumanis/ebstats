@@ -118,7 +118,8 @@ arī pēc lielākas versijas. Prasības autoram, gadam un avotam tā **nemazina*
 - **Saglabā uzreiz.** Tiklīdz darbs ir pārbaudīts, saglabā attēlu un ierakstu `saraksts.md`, tikai tad meklē nākamo.
 - **Viens darbs:** ne vairāk kā 2 minūtes, ieskaitot lielākas versijas meklēšanu. Ja tad gads vai autors vēl nav skaidrs,
   ieraksti to pie neiekļautajiem kandidātiem un ej tālāk. Ja trūkst tikai lielākas versijas, saglabā mazo.
-- **Saudzē vietnes:** vienā posmā no vienas vietnes atver ne vairāk kā ap 200 lapu un ne vairāk kā 2–3 reizē.
+- **Saudzē vietnes:** pirms jaunas vietnes skriptam pārbaudi `robots.txt` un ievēro aizliegumus un `crawl-delay`. Vienā posmā no vienas
+  vietnes atver ne vairāk kā 200 lapu un ne vairāk kā 2–3 reizē. `whitelist.md` vietnes ar piezīmi „Tikai pārlūkā” ar skriptu neatver.
 - **Viens avots:** ja vietne bloķē, prasa CAPTCHA vai neatbild, mēģini vēl vienu reizi un tad to izlaid.
   Negaidi ar `sleep` un neapej bloķēšanu.
 

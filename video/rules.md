@@ -17,8 +17,8 @@ If the user has not specified the target year/period or text polarity (dark text
 1. **Read the full testimony**, including its source line and closing note, in the `Liecības` part of the year page. The `cardData` excerpt alone is too short. Do not use `Artefakts Nr.<n>`, which is a separate item with the same number.
 2. **Skip it if there is no testimony:** if the year page is missing or the testimony has `"conf":"none"`, do not generate an image.
 3. **Extract the scene facts:** place, season or date, the livelihood or event described, and physical things it names (field, hay, manor, church, workshop, harbor, road).
-4. **Choose one main motif** that comes from those facts and can be shown as a quiet landscape or townscape. Write down the phrase it comes from; it goes into the prompt (Section 4).
-5. **Check the motif against Section 3** for the exact year. The motif lists there are an era check and a source of supporting detail, never a replacement for the testimony.
+4. **Choose one main motif** that comes from those facts and can be shown as a quiet landscape or townscape. Write down the phrase it comes from; it goes into the prompt (Section 5).
+5. **Check the motif against Sections 3 and 4** for the exact year and city. The motif lists there are an era and skyline check and a source of supporting detail, never a replacement for the testimony.
 
 **Turning a testimony into a scene:**
 - **Place:** use the place where the testimony happens, not where the newspaper was printed. If it names a town, do not substitute Riga or a generic skyline. If no place is given, use a typical setting for that region and social group without implying a specific landmark.
@@ -68,6 +68,11 @@ Based on an analysis of all 311 historical artworks across 46 periods in [`../ai
    - **No framing artifacts:** No picture frames, paper borders, museum mats, or stretched-canvas bevel edges.
    - **No people or crowd chaos:** Prefer uninhabited landscapes/townscapes; at most 1–2 tiny, motionless, distant silhouettes (e.g., a far river barge) with no faces or action.
    - **No high-frequency clutter:** No bare twig webs across the sky, no dense lit window grids, no neon, no dramatic storm lightning, and no oversaturated sunsets.
+6. **Three-Card Variety & Foreground Restraint (Anti-Monotony):**
+   - [`../linija.html`](../linija.html) shows a year's three testimonies side-by-side (`Liecība Nr.1`, `Nr.2`, `Nr.3` across social columns `I`, `II`, `III`). Design a year's three images as a distinct triptych so two columns never look like variations of the same view:
+   - **Do not overuse water foregrounds:** Limit wide open-water foregrounds (rivers, moats, reflection ponds, bays) to **at most 1 card per year** unless multiple testimonies explicitly take place on water or in a port. Do not place a reflection pond in front of every manor house or civic building; rotate across plowed furrows, meadows, snow tracks, sandy post roads, damp cobblestone squares, orchards, and park alleys.
+   - **Vary focal weight & adjacent years:** Alternate left-third, right-third, and low distant horizon massing across `Nr.1`–`Nr.3`, and inspect `year - 1` so consecutive years vary season, foreground plane, and camera angle.
+   - **Hold true era saturation:** Stage I (`1800–1850`) tinted washes naturally sit around `0.11–0.18` mean saturation, but Stages II–V (`1850–2026`) must carry full painterly gouache/oil body (`mean_sat ~ 0.16–0.26`, Mode L `sky_lum ~ 0.52–0.74`) rather than drifting into washed-out near-monochrome (`< 0.10`) ivory skies.
 
 ---
 
@@ -119,47 +124,92 @@ Keep camera distance, horizon height, negative space, and palette saturation con
 
 ---
 
-## 4. Master Prompt Template (for `image-generator` / Nano Banana 3)
+## 4. City Skyline Identity & Anti-Riga-Cloning Rules (Mandatory)
 
-When invoking Antigravity's `image-generator` subagent, always pass **one style-anchor image from `video/option-*.jpg`** plus **one historical reference from `../ainavas/<period>/`** alongside this structured brief. Fill in the testimony fields first; do not generate if they are empty:
+Every town or city in Latvia must have a **visually distinct urban feel, terrain, water scale, and architectural skyline** while keeping the shared *Atmospheric Baltic Tonalism* medium, low horizon (`28%–36%`), and text-safe calm.
+
+### 4.1 Preventing Reference Contamination ("Riga Cloning")
+[`option-1-1820s-riga-vedute.jpg`](option-1-1820s-riga-vedute.jpg) and [`option-4-1970s-twilight-city.jpg`](option-4-1970s-twilight-city.jpg) depict **Riga across the wide Daugava**. Passing a Riga reference unmodified when generating another town causes Nano Banana to clone Riga Castle, Riga's multi-spire Hanseatic skyline, and a 500 m-wide Daugava river into provincial cities (as seen in early Jelgava generations):
+- **Anchor selection for non-Riga towns:** Prefer [`option-3-1930s-tonal-town.jpg`](option-3-1930s-tonal-town.jpg) (land-based low provincial town massing, 1–2 story roofs, single steeple) as the spatial composition anchor for non-Riga towns, dialing the surface/palette to the target era (Section 3). If you pass `option-1` or `option-4` for era palette/medium, you **must** add an explicit anti-cloning directive: *"Use the style anchor ONLY for brushwork, atmospheric haze, and sky gradient — DO NOT copy its Riga Castle, tall multi-spire Riga skyline, wide Daugava river, or foreground sandy river spits."*
+- **Archival `../ainavas/` reference hygiene:** Many pre-1900 `ainavas/` files are monochrome engravings or lithographs with paper margins, printed titles, cross-hatching, foreground trees, or Riga landmarks. Explicitly instruct `image-generator` **never** to copy monochrome grayscale, engraving/hatching lines, borders, captions, crowds, or Riga buildings from `ainavas/`.
+
+### 4.2 Latvian City & Regional Character Matrix
+
+1. **Rīga (Exclusive Landmarks + Mandatory Viewpoint Rotation):**
+   - **Riga-only landmarks (STRICTLY FORBIDDEN in every other city):** **Riga Castle (*Rīgas pils*)** (massive rectangular block with stout round medieval corner towers and cupola), the clustered **Hanseatic multi-spire skyline** (*Sv. Pētera* tiered baroque spire, *Rīgas Doms* octagonal baroque cupola, *Sv. Jēkaba* slender needle spire), the `~400–500 m` lower Daugava expanse, `1930+` Central Market Zeppelin pavilions, `1935+` Freedom Monument, `1981+` Vanšu Bridge, `1986+` Zaķusala TV Tower, and `2014+` *Gaismas pils*.
+   - **Rotate viewpoints within Riga:** Because Riga appears in the majority of timeline years, **do not repeat** the left-bank wide-Daugava spit (`option-1`) or the *Pils laukums* Citadele moat wooden bridge in consecutive years or twice in one year. Match the testimony's specific Riga district: wooden suburbs (*Pārdaugava / Āgenskalns*, *Maskavas* or *Pēterburgas priekšpilsēta* with 1–2 story timber houses, board fences, and unpaved/cobblestone streets), bastion hill & canal boulevard parks (`1857+`), open Esplanade / market squares, harbor ship masts & timber yards, red-brick factory & railway outskirts (`1880s+`: Sarkandaugava, Torņakalns), or mid-century panel microdistricts (`1960s+`).
+2. **Jelgava (*Mitau*):**
+   - **Distinct feel:** Flat Zemgale plain on the much narrower, low-banked, reed-edged **Lielupe / Driksa**; broad, horizontal, low-slung Classical/Biedermeier profile (1–2 story plastered masonry and timber houses with red/ochre clay-tile hipped roofs and wide straight streets or grassy esplanades). Post-WWII (`1945+`): open rebuilt mid-century avenues after the July–Aug 1944 destruction of the historic burgher center.
+   - **Authentic landmarks (only when relevant):** Rastrelli's **Jelgava Palace** (long, flat 3-story Baroque horizontal wings on a low floodplain island — **zero round medieval castle towers, zero Gothic spires**), ***Academia Petrina*** (2-story Classical palace with a short central cylindrical domed observatory cupola), **St. Trinity Church** (sturdy octagonal brick/plaster tower with short baroque lantern cupola; standalone tower after 1944).
+   - **Forbidden in Jelgava:** Riga Castle and round medieval corner towers, tall Hanseatic multi-spire clusters, steep hills/bluffs, or Daugava-width estuary water.
+3. **Liepāja (*Libau*):**
+   - **Distinct feel:** Flat windswept **open Baltic Sea coast**, pale dunes, harbor breakwaters/lighthouses, and the straight **Trade Canal (*Tirdzniecības kanāls*)**. 1–2 story coastal wooden houses with carved trim and linden alleys, `1870s+` red-brick port warehouses, grain elevators, and factory/railway yards, stepped baroque tower of St. Trinity Church (no Gothic needle), and `1900+` *Karosta* naval port / golden-domed cathedral (for Karosta/naval testimonies only).
+   - **Forbidden in Liepāja:** Medieval castle or castle ruins, Riga multi-spire skyline, inland hills.
+4. **Daugavpils (*Dinaburga / Dvinska*):**
+   - **Distinct feel:** Upper Daugava valley with sandy pine terraces and long flood dike (`1841+`). **Dinaburga / Daugavpils Fortress** (`1810–1833+`) has **low, flat horizontal earth-and-stone bastions**, arched neoclassical gates, and low 1–2 story Empire arsenal roofs (**zero tall castle towers**); `1860s+` railway junction & distinctive 1–2 story red-brick (*Latgales sarkano ķieģeļu*) town streets; `1890s–1905+` *Baznīcu kalns* (multi-confessional mix of twin Neo-Gothic towers, Baroque Catholic cupolas, and Russian Orthodox onion domes).
+5. **Kurzeme & Vidzeme Provincial Towns (`Kuldīga`, `Cēsis`, `Valmiera`, `Bauska`, `Talsi`, `Tukums`, `Aizpute`, `Dobele`, `Limbaži`, `Valka`, `Alūksne`, `Grobiņa`):**
+   - **Distinct feel:** Intimate small-town scale (like [`option-3-1930s-tonal-town.jpg`](option-3-1930s-tonal-town.jpg)): rolling hills or narrow winding river valleys (*Venta / Alekšupīte* & `1874+` wide brick arch bridge at Kuldīga; wooded *Gauja* bluffs & medieval **stone castle ruins** at Cēsis/Valmiera; *Mūsa/Mēmele* confluence & ruins at Bauska; hills & small town lake at Talsi). 1–2 story limewashed plaster and horizontal-timber houses with steep clay-tile or shingle half-hipped roofs, damp cobblestone or sandy streets, orchards, and **at most ONE modest parish church steeple**.
+   - **Forbidden:** Multi-spire metropolitan skylines, Riga Castle, wide sea-port rivers, or pre-Soviet 4–5 story masonry blocks.
+6. **Latgale Towns (`Rēzekne`, `Ludza`, `Krāslava`, `Jēkabpils / Krustpils`):**
+   - **Distinct feel:** Moraine hills and lakes (*Ludza*, *Rēzekne* mound ruins) or middle-Daugava banks; 1-story shuttered wooden houses, **whitewashed twin-towered Baroque Catholic churches** (*Krāslava*, *Ludza*) or small wooden/masonry Orthodox and Old Believer domes — visually distinct from single-steeple Lutheran Kurzeme/Vidzeme towns and Hanseatic Riga.
+7. **Coastal & Resort Towns (`Ventspils`, `Jūrmala`):**
+   - **Ventspils:** Venta mouth into the sea, dunes, fishing/timber port jetties, and the compact square plastered Livonian Order castle block (zero Riga multi-spires).
+   - **Jūrmala:** Pine forest canopy, sandy Gulf beach, and `1870s+` 1–2 story wooden resort cottages (*vasarnīcas*) with glazed verandas — zero castle, zero masonry old-town skyline.
+
+### 4.3 Mandatory City Skyline Check (Post-Generation Gate)
+Before accepting any `pilseta` or town-edge image, run these three visual checks:
+1. **No Riga landmarks outside Riga:** Confirm **zero Riga Castle** (rectangular palace + round medieval corner tower), **zero clustered Hanseatic multi-spire Riga silhouette**, and **no 500 m Daugava-width river** in any non-Riga town.
+2. **Recognizably different urban feel:** Confirm building height (1–2 stories in provincial towns), roof profile, terrain, water width, and confessional church silhouette match Section 4.2 so the city cannot be mistaken for Riga.
+3. **No repeated Riga template:** If the city *is* Riga, confirm it does not duplicate the same camera angle used in another card of the same year or in `year - 1`.
+
+**Automatic rejection:** Any non-Riga image showing Riga Castle or Riga's multi-spire Hanseatic skyline fails inspection and must be regenerated before saving.
+
+---
+
+## 5. Master Prompt Template (for `image-generator` / Nano Banana 3)
+
+When invoking Antigravity's `image-generator` subagent, always pass **one style-anchor image from `video/option-*.jpg`** (choosing `option-3` or adding the anti-cloning directive from Section 4.1 when the city is not Riga) plus **one historical reference from `../ainavas/<period>/`** alongside this structured brief. Fill in the testimony fields first; do not generate if they are empty:
 
 ```markdown
 Generate a 16:9 widescreen background illustration for a Latvian history game video, designed specifically to sit quietly behind overlaid text.
 
-Return the exact saved file path.
+STRICT SINGLE-SHOT RULE: Call `generate_image` ONCE and return the exact saved file path immediately without running `v2`/`v3` refinement passes (unless the image contains visible text, a frame/border, or an unmistakable landmark violation), to conserve image-generation quota.
 
 ### Visual References & Master Style ("Atmospheric Baltic Tonalism")
-Inspect `<PATH_TO_VIDEO_STYLE_ANCHOR>` (for composition, edge softness, and text-safe calm) and `<PATH_TO_AINAVAS_ERA_REFERENCE>` (for historical period atmosphere).
-- **Aspect ratio:** 16:9 horizontal widescreen.
+Inspect `<PATH_TO_VIDEO_STYLE_ANCHOR>` (for painted medium, edge softness, and text-safe calm) and `<PATH_TO_AINAVAS_ERA_REFERENCE>` (for historical period architecture/landscape atmosphere ONLY — do NOT copy any monochrome grayscale, engraving/cross-hatching lines, paper borders, printed captions, or crowds from the archival print; if the scene is outside Riga, do NOT copy Riga Castle, Riga's multi-spire skyline, or wide Daugava river geometry from the style anchor).
+- **Aspect ratio:** 16:9 horizontal widescreen, full-bleed edge-to-edge painted surface.
 - **Medium & surface:** Finely blended matte gouache and thinned oil wash on fine linen, soft northern Baltic atmospheric mist/haze, gentle diffused edges, NO chunky impasto, NO cross-hatching, NO sharp black outlines.
 - **Text-safe low-chaos layout (CRITICAL):** Place the horizon low (~30–35% from the bottom). At least 60% of the frame—especially the entire upper-center sky and the smooth lower foreground plane—must consist of tranquil, low-contrast tonal gradients (`std <= 0.065`) with zero visual clutter behind overlaid typography. Keep taller trees or spires subtle and pushed toward the outer thirds or softened by mist.
-- **Strict exclusions:** NO text, NO letters, NO shop signs, NO signatures, NO watermarks, NO picture frames or canvas bevel borders, NO crowds or prominent human figures, NO historical anachronisms past `<YEAR_OR_PERIOD>`.
+- **Strict exclusions:** NO text, NO letters, NO shop signs, NO signatures, NO watermarks, NO picture frames or canvas bevel borders, NO crowds or prominent human figures, NO historical anachronisms past `<YEAR_OR_PERIOD>`, `<and if non-Riga: NO Riga Castle, NO round medieval castle towers, NO multi-spire Hanseatic Riga skyline, NO wide Daugava river>`.
 
 ### Scene Brief — `<YEAR_OR_PERIOD>` (`<pilseta | daba>`, `<Mode L Daylight | Mode D Twilight>`)
 - **Testimony source:** `laika linija/<YEAR>.html`, `Liecība Nr.<N>`
 - **What it describes:** `<1–2 sentence factual English summary: who, where, when, what>`
 - **Main motif and the phrase it comes from:** `<motif>` — `<short phrase from the testimony>` (context only; never render these words in the image)
-- **Scene:** `<2–3 sentences placing the main motif in a specific Latvian landscape or townscape: testimony's place and season, foreground plane, low horizon, atmospheric weather>`
+- **City / regional skyline identity:** `<Exact town/region from Section 4.2: building height, terrain, water width or land-only foreground, church/roof character, and forbidden Riga landmarks — or intra-Riga district viewpoint>`
+- **Scene:** `<2–3 sentences placing the main motif in a specific Latvian landscape or townscape: testimony's place and season, non-repetitive foreground plane, low horizon, atmospheric weather>`
 - **Era stylistic nuance:** `<Stage I / II / III / IV / V surface & architectural nuance from Section 3>`
-- **Color palette:** `<4–5 exact HEX codes selected from Section 1 & Mode L/D, keeping overall saturation ~18–24%>`
+- **Color palette:** `<4–5 exact HEX codes selected from Section 1 & Mode L/D, holding era saturation from Sections 1.6 & 3>`
 ```
 
 ---
 
-## 5. Post-Processing, Edge Trim & Verification Workflow
+## 6. Post-Processing, Edge Trim & Verification Workflow
 
 Nano Banana 3 painterly generations occasionally include a faint `1–3 px` stretched-canvas shadow along the outer perimeter. After every generation:
 
 1. **Visually inspect the output** with `read_file`, next to the full testimony text, to verify:
    - the main motif is recognizable, and the place and season match the testimony (Section 0);
-   - zero pseudo-text, signatures, or watermarks;
+   - **passes the City Skyline Check (Section 4.3):** non-Riga cities have zero Riga Castle / Riga multi-spire cloning and a distinct local urban feel, and Riga scenes rotate viewpoints rather than repeating adjacent cards;
+   - **passes the Three-Card Variety Check (Section 1.6):** foreground planes and left/right focal massing vary across the year's 3 cards without defaulting to redundant water/pond foregrounds;
+   - zero pseudo-text, signatures, frames/borders, or watermarks;
    - zero anachronistic buildings, bridges, vehicles, or utility poles for the target year;
    - calm, uncluttered central/upper text region matching the `video/option-*.jpg` baseline.
-2. **Run the edge-bleed trim and WCAG contrast check** before saving into `video/` (crops `16 px` horizontally and `9 px` vertically to preserve exact `16:9`, saves at quality `95` without chroma subsampling, and verifies text-zone smoothness and contrast):
+2. **Run the edge-bleed trim and WCAG contrast check** before saving into `linija bildes/` (crops `16 px` horizontally and `9 px` vertically to preserve exact `16:9`, saves at quality `95` without chroma subsampling, and verifies text-zone smoothness, saturation, and contrast):
 
 ```bash
 python3 -c '
-import sys
+import colorsys, sys
 from PIL import Image
 
 src, dst, mode = sys.argv[1], sys.argv[2], sys.argv[3]  # mode: "L" or "D"
@@ -182,8 +232,10 @@ mean_l = sum(lums) / len(lums)
 std_l = (sum((x - mean_l) ** 2 for x in lums) / len(lums)) ** 0.5
 target_l = rel_lum(26, 26, 26) if mode == "L" else rel_lum(255, 255, 255)
 ratio = (max(mean_l, target_l) + 0.05) / (min(mean_l, target_l) + 0.05)
+sats = [colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)[1] for r, g, b in cropped.resize((160, 90)).getdata()]
+mean_sat = sum(sats) / len(sats)
 
-print(f"Saved {dst} ({w}x{h}) | sky_lum={mean_l:.2f} | std={std_l:.3f} | contrast={ratio:.1f}:1")
+print(f"Saved {dst} ({w}x{h}) | sky_lum={mean_l:.2f} | std={std_l:.3f} | sat={mean_sat:.3f} | contrast={ratio:.1f}:1")
 assert std_l <= 0.075, f"Sky zone too busy for text (std={std_l:.3f})"
 min_ratio = 8.5 if mode == "L" else 7.5
 assert ratio >= min_ratio, f"Insufficient text contrast ({ratio:.1f}:1 < {min_ratio}:1)"
@@ -192,7 +244,7 @@ assert ratio >= min_ratio, f"Insufficient text contrast ({ratio:.1f}:1 < {min_ra
 
 ---
 
-## 6. File Naming & Storage
+## 7. File Naming & Storage
 
 ```text
 ebstats/
@@ -214,13 +266,15 @@ ebstats/
 
 ---
 
-## 7. Final Checklist
+## 8. Final Checklist
 
 - [ ] Full text of the matching `Liecība Nr.<n>` was read, and the main motif traces to a specific phrase in it.
 - [ ] Place and season fit the testimony, nothing unsupported was added, and the image passes the relevance test (Section 0).
+- [ ] **Passes City Skyline Check (Section 4.3):** non-Riga towns contain zero Riga Castle, zero Riga multi-spire Hanseatic skyline, and no Daugava-width river, and feel unmistakably distinct from Riga; Riga scenes rotate viewpoints rather than repeating adjacent cards.
+- [ ] **Passes Three-Card Variety Check (Section 1.6):** foreground planes (max 1 open-water foreground per year unless required by testimonies) and left/right focal balance vary across `Nr.1`–`Nr.3` and differ from `year - 1`.
 - [ ] Exact `16:9` aspect ratio (`1344 × 756` or `1920 × 1080`), outer perimeter cropped free of any canvas-edge border.
 - [ ] Low horizon (`28%–36%` from bottom) with `55%–65%` smooth, low-noise negative space (`sky std ≤ 0.065`, hard ceiling `0.075`).
 - [ ] Passes WCAG AAA contrast check (`≥ 8.5:1` for Mode L dark ink `#1a1a1a`, or `≥ 7.5:1` for Mode D white `#ffffff`).
-- [ ] Matches *Atmospheric Baltic Tonalism* palette and the subtle era dial (Stages I–V) without impasto glare, hatching, or sharp outlines.
+- [ ] Matches *Atmospheric Baltic Tonalism* palette and the subtle era dial (Stages I–V, holding true era saturation `0.16–0.26` in Stages II–V) without impasto glare, hatching, or sharp outlines.
 - [ ] Zero historical anachronisms for the depicted Latvian year/period.
 - [ ] Zero text, signage, watermarks, signatures, frames, or prominent people.

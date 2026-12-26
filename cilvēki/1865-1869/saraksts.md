@@ -12,8 +12,8 @@ Vienu valdošo stilu tieši 1865.–1869. gadam avoti nenosauc; formulējums aug
 - [Nacionālā enciklopēdija: Kārlis Hūns](https://enciklopedija.lv/skirklis/172287-K%C4%81rlis-H%C5%ABns)
 - [Latvijas mākslas vēsture: Kārlis Hūns](https://www.makslasvesture.lv/index.php?curid=1596)
 
-**Kopsavilkums:** 10 no 10 vietām (5 portreti, 5 sadzīves darbi): 4 eļļas gleznas, 2 fotogrāfijas un 4 preses attēli (kokgriezuma tipa ilustrācijas, autors nav zināms).
-Zem 1200 px („zema kvalitāte”) ir 4 darbi: portrets-4, portrets-5, sadzive-1 un sadzive-5; pārējie 6 ir zemākas kvalitātes dublējumi (1200–1599 px).
+**Kopsavilkums:** 9 no 10 vietām (5 portreti, 4 sadzīves darbi): 4 eļļas gleznas, 2 fotogrāfijas un 3 preses attēli (kokgriezuma tipa ilustrācijas, autors nav zināms).
+Zem 1200 px („zema kvalitāte”) ir 3 darbi: portrets-4, portrets-5 un sadzive-1; pārējie 6 ir zemākas kvalitātes dublējumi (1200–1599 px).
 Latviešu autora tautība ir pierādīta 4 darbiem (Roze, Hūns).
 
 **Saīsinājumi:** LNMM — Latvijas Nacionālais mākslas muzejs; NMKK — [Nacionālā muzeju krājuma kopkatalogs](https://www.nmkk.lv).
@@ -141,17 +141,8 @@ lielākas versijas un Hūna darbi krievu muzejos. „Redzi, dzirdi Latviju!” l
 - Tiesības: 1865. gada iespieddarbs, autors nav zināms
 - Statuss: verificēts; autora latviešu tautība nav pierādīta
 
-### sadzive-5.jpg — Pārnēsājama sēdekle strādniekiem („Pahrnehsajama sehdekle preeksch strahdneekeem”)
-- Autors: nav zināms; paraksts nav saskatīts
-- Kas attēlots: dārza strādnieks darbā uz kājas piestiprinātas sēdekles; raksts stāsta par Amerikas saimniecībām, tātad attēls, visticamāk, nerāda Latviju
-- Gads: 1865 (iespiests 4. februārī)
-- Veids: prese
-- Tehnika: iespiesta ilustrācija, pēc izskata kokgriezums
-- Izšķirtspēja: fails 724 × 594 px; pats attēls ap 680 × 530 px — **zema kvalitāte** (mazs attēls lielā lapā); labāks 1865.–1869. gada darbs, kur cilvēks ir galvenais, enciklopēdijā, mākslas vēstures vietnē un periodika.lv nav atrasts
-- Atbilstība stilam: reālistisks, precīzi svītrots zīmējums ar vienu strādājošu cilvēku.
-- Avots: „Pēterburgas Avīzes”, 1865. gada 4. februāris, Nr. 4, 29. lpp. (skenējuma 5. lapa), [periodika.lv](https://periodika.lv/viewerOpener?id=1159886)
-- Tiesības: 1865. gada iespieddarbs, autors nav zināms
-- Statuss: verificēts; autora latviešu tautība nav pierādīta
+### sadzive-5 — nav atrasts
+- Meklēts: iepriekšējais attēls 2026-12-26 izņemts (sk. „Neiekļautie kandidāti”). Labākais kandidāts ir Kārļa Hūna „Ādu skalošana Šartrā” (1866).
 
 ## Neiekļautie kandidāti
 
@@ -164,6 +155,7 @@ Labākie pavedieni nomaiņai:
 
 Neder vai ir neskaidri:
 
+- **„Pārnēsājama sēdekle strādniekiem”** („Pēterburgas Avīzes”, 1865, Nr. 4, 29. lpp., [periodika.lv](https://periodika.lv/viewerOpener?id=1159886)) — izņemts 2026-12-26 pēc lietotāja lēmuma: raksts stāsta par Amerikas saimniecībām, tātad attēls, visticamāk, nerāda Latviju.
 - **„Jānis Misiņš bērnībā”** ([ap 1867. gadu], fotogrāfs Oskars Priedītis, [datubāze](https://luis.lu.lv/pls/pub/persvietas.view_a?pvid1=2976)) — datējums nav ticams: kartītes zīmogā, šķiet, minēta Vecgulbenes stacija, un Igaunijas arhīvs šī fotogrāfa darbu datē ar 1900.–1920. gadu. Tad attēlā nevar būt 1862. gadā dzimušais Misiņš.
 - **Krišjānis Barons, Maskava** (19. gs. 60. gadu beigas, [Nacionālā enciklopēdija](https://enciklopedija.lv/skirklis/159293-Kri%C5%A1j%C4%81nis-Barons)) — fotogrāfs F. Višņevskis ir zināms, un viņa latviešu tautība nav pierādīta.
 - **Krišjānis Valdemārs ar sievu Luīzi Johannu** (1860–1869) un **Krišjānis Valdemārs** (Maskava, 1867–1872, [Nacionālā enciklopēdija](https://enciklopedija.lv/skirklis/107502-Kri%C5%A1j%C4%81nis-Valdem%C4%81rs)) — datējums sniedzas ārpus posma.

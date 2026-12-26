@@ -93,7 +93,7 @@ PVA — LU Akadēmiskās bibliotēkas un Rakstniecības un mūzikas muzeja [Pers
 - Atbilstība stilam: figūras, zirgi, formas un lielgabali zīmēti konkrēti un ar akadēmisku precizitāti, bez romantiskas idealizācijas.
 - Avots: LNMM, VMM-9300, [NMKK](https://www.nmkk.lv/prieksmeti/88040); attēls: [Nacionālā enciklopēdija](https://enciklopedija.lv/skirklis/101611-%C4%80dams-Alksnis)
 - Tiesības: publiskais īpašums pēc autora nāves gada (1897); attēla avots — LNMM
-- Statuss: verificēts; paraksts „А. Альксне” redzams labajā apakšējā stūrī. Attēlā ir krituši zirgi un ievainoti karavīri
+- Statuss: verificēts; paraksts „А. Альксне” redzams labajā apakšējā stūrī. Attēlā ir krituši zirgi un ievainoti karavīri; lietotājs 2026-12-26 nolēma darbu paturēt
 
 ### sadzive-2 — nav atrasts
 - Meklēts: skatīt „Kur meklēts”. Tuvākais kandidāts ir LNB atklātne „Kalsnava. Zemes aršana”, bet tās gads ir apšaubāms (sk. zemāk).

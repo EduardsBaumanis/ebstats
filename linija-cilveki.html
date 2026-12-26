@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cilvēki | Latviešu laika līnija</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="kolekcija.css">
+</head>
+<body>
+<main>
+<div class="top">
+<h1>Cilvēki</h1>
+<nav aria-label="Laika līnijas">
+<a href="linija.html">Laika līnija</a>
+<a href="linija-ainavas.html">Ainavas</a>
+<a href="linija-cilveki.html" aria-current="page">Cilvēki</a>
+<a href="linija-bildes.html">Liecību attēli</a>
+</nav>
+</div>
+<p class="intro">Portreti un sadzīves ainas no 1800. gada: gleznas, grafikas, fotogrāfijas un preses attēli. Izvēlies posmu un atver attēlu, lai redzētu autoru, avotu un tiesības.</p>
+<div class="picker">
+<div class="timeline-header">
+<div><div id="yr"></div><div id="pd"></div></div>
+</div>
+<div class="era-track">
+<div id="strip"></div>
+<input type="range" id="sl" min="1800" max="2026" step="5" value="1905" aria-label="Piecu gadu posms">
+<div id="mk" aria-hidden="true"></div>
+</div>
+<div id="axisLabels"></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="content"></div>
+</main>
+
+<script src="shared.js"></script>
+<script src="kolekcija.js"></script>
+<script>
+initCollection('cilvēki',[['portrets','Portreti'],['sadzive','Sadzīve']]);
+reportHeightToParent();
+</script>
+</body>
+</html>

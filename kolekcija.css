@@ -1,0 +1,55 @@
+/* Attēlu lapu noformējums: linija-ainavas.html, linija-cilveki.html un linija-bildes.html. */
+html{scrollbar-gutter:stable}
+main{max-width:1180px;padding-top:1.5rem}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+.top h1{margin:0}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.top nav a{color:var(--c-dl);text-decoration:none;padding:4px 0}
+.top nav a:hover{text-decoration:underline}
+.top nav a[aria-current]{color:var(--ink);font-weight:500}
+.intro{color:var(--ink2);font-size:14px;max-width:75ch;margin:.25rem 0 1rem}
+.picker{background:var(--bg);padding:12px 0 1px;margin-bottom:1rem;border-bottom:1px solid var(--border)}
+.picker .timeline-header{margin-bottom:10px}
+.picker #axisLabels{margin-bottom:.75rem}
+@media (min-width:681px) and (min-height:700px){.picker{position:sticky;top:0;z-index:2}}
+
+#style{color:var(--ink2);font-size:14px;max-width:75ch;margin:0 0 .5rem}
+#content{transition:opacity .15s ease}
+#content[aria-busy=true]{opacity:.35}
+#status{color:var(--ink2);font-size:14px;margin:0}
+.group{border-top:0;padding:.75rem 0}
+.group h2{margin-bottom:.75rem}
+.group h2 small{color:var(--muted);font-size:13px;font-weight:400;margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:20px 16px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:680px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.three{grid-template-columns:1fr}}
+
+.card{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+button.card{cursor:pointer}
+.card .pic{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:var(--neutral);border-radius:6px;overflow:hidden;color:var(--muted);font-size:13px;text-align:center}
+.three .card .pic{aspect-ratio:16/9}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+button.card:hover .pic{outline:2px solid var(--c-dl);outline-offset:2px}
+button.card:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.card .title,.card .by,.card .when{display:block}
+.card .title{font-size:14px;line-height:1.35;font-weight:500;margin-top:8px}
+.card .by,.card .when{font-size:13px;line-height:1.4;color:var(--ink2)}
+.card .title,.card .by{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.card .numeral{display:block;text-align:center;font:400 22px/1.25 Georgia,"Times New Roman",serif;margin-bottom:8px}
+.card .quote{display:block;font-size:14px;line-height:1.5;color:var(--ink2);margin-top:8px}
+
+#viewer{width:min(1180px,96vw);max-width:none;max-height:94vh;padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink)}
+#viewer::backdrop{background:rgba(0,0,0,.72)}
+#viewer .bar{position:sticky;top:0;display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;background:var(--bg);z-index:1}
+#viewer .bar button{min-height:36px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+#viewer .bar button:hover{background:var(--neutral)}
+#viewer .bar button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#viewer img{display:block;max-width:100%;max-height:58vh;margin:0 auto;background:var(--neutral)}
+#viewer .info{padding:14px 22px 22px;max-width:80ch;margin:0 auto}
+#viewer h2{font-size:21px;margin-bottom:.5rem;outline:0}
+#viewer dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 16px;margin:0;font-size:14px}
+#viewer dt{color:var(--ink2)}
+#viewer dd{margin:0;overflow-wrap:anywhere}
+#viewer a{color:var(--c-dl)}
+@media (max-width:680px){#viewer dl{display:block}#viewer dd{margin-bottom:8px}}

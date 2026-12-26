@@ -151,7 +151,7 @@ Noraidīti:
 
 Rezerve:
 - Ādolfs Melnārs (1908–1963, latvietis pēc [timenote.info](https://timenote.info/lv/Adolfs-Melnars-04.03.1908)) „Mazpilsētas ainava” (1948, gads arī parakstā, [Galerija Daugava](https://www.galerijadaugava.lv/lv/20-gs-maksla-piedavajuma/adolfs-melnars/103)), kartons, eļļa, 80 × 100 cm: autors, gads un motīvs der, bet 1200 × 1003 px attēlā ir arī rāmis, un pati glezna ir tikai ap 1025 px plata. Lielāku failu var lūgt galerijai.
-- Biruta Baumane „Tirgus laukumā” (1946, gads arī parakstā, [109. izsole](https://www.antonia.lv/lv/izsole/109/lote-1-biruta-baumane-1922-2017)), eļļa, 2442 × 1200 px: labs fails, bet cilvēki un pajūgi aizņem lielu daļu, tāpēc tuvāk sadzīves ainai. Pirmā aizstājēja tukšajai vietai pilseta-5, ja sadzīves ainas īpatsvars ir pieņemams.
+- Biruta Baumane „Tirgus laukumā” (1946, gads arī parakstā, [109. izsole](https://www.antonia.lv/lv/izsole/109/lote-1-biruta-baumane-1922-2017)), eļļa, 2442 × 1200 px: labs fails, bet cilvēki un pajūgi aizņem lielu daļu, tāpēc tuvāk sadzīves ainai. Kopš 2026-12-26 izmantota cilvēku kolekcijā (`cilvēki/1945-1949/sadzive-1.jpg`), tāpēc pilseta-5 vietai vairs neder.
 - Ansis Artums „Ceļš uz Tukumu” (1946, [153. izsole](https://www.antonia.lv/lv/izsole/153/lote-25-ansis-artums-1908-1997)), eļļa, 1636 × 1200 px: tas pats skats kā „Tukuma nomalē”.
 - Ansis Artums „Ainava” (1946, [Galerija Daugava](https://galerijadaugava.lv/lv/eveikals/229-ainava)), eļļa, 1200 × 916 px: autors jau pārstāvēts.
 - Artūrs Baumanis „Jūras spēks” (1948, [119. izsole](https://www.antonia.lv/lv/izsole/119/lote-551-arturs-baumanis-1892-1975)), eļļa, 1446 × 1200 px ar rāmi: autora tautība un gads parakstā nav pārbaudīti.

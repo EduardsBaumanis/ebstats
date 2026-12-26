@@ -132,18 +132,19 @@ function reportHeightToParent(){
 }
 
 // Gada izvēle darbojas arī tad, ja nav ielādēta diagrammu bibliotēka.
-function initYearSelector(onSelect){
+// Slēdzis #showAncient un saite #viewLink lapā nav obligāti; `from` ir slīdņa pirmais gads.
+function initYearSelector(onSelect,from=SERF){
   const slider=document.getElementById('sl');
   const toggle=document.getElementById('showAncient');
   const strip=document.getElementById('strip');
   const axis=document.getElementById('axisLabels');
   const link=document.getElementById('viewLink');
-  const destination=link.getAttribute('href');
+  const destination=link?.getAttribute('href');
   const params=new URLSearchParams(location.search);
   const requested=Number(params.get('year'));
   const initial=Number.isInteger(requested)&&requested>=ANCIENT&&requested<=MAXY
     ? requested : Number(slider.value);
-  toggle.checked=initial<SERF||params.get('ancient')==='1';
+  if(toggle)toggle.checked=initial<SERF||params.get('ancient')==='1';
   let start;
   const position=y=>100*(y-start)/(MAXY-start);
 
@@ -175,13 +176,15 @@ function initYearSelector(onSelect){
     document.getElementById('pd').textContent=period;
     document.getElementById('mk').style.left=position(year)+'%';
     slider.setAttribute('aria-valuetext',year+'. gads, '+period);
-    link.href=destination+'?year='+year+(toggle.checked?'&ancient=1':'');
-    if(previewPalette)link.href+='&palette='+paletteNumber;
+    if(link){
+      link.href=destination+'?year='+year+(toggle?.checked?'&ancient=1':'');
+      if(previewPalette)link.href+='&palette='+paletteNumber;
+    }
     onSelect(year,start);
   }
 
   function setRange(year){
-    start=toggle.checked?ANCIENT:SERF;
+    start=toggle?.checked?ANCIENT:from;
     slider.min=start;
     slider.max=MAXY;
     renderEraStrip(strip,start);
@@ -189,7 +192,7 @@ function initYearSelector(onSelect){
     select(Math.max(start,year));
   }
 
-  toggle.addEventListener('change',()=>setRange(Number(slider.value)));
+  toggle?.addEventListener('change',()=>setRange(Number(slider.value)));
   slider.addEventListener('input',()=>select(Number(slider.value)));
   slider.addEventListener('pointermove',event=>{
     if(event.pointerType!=='mouse')return;

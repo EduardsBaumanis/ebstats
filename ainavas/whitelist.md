@@ -130,7 +130,7 @@ Konkrētie darbi zemāk atrasti Wikidata vai muzeju datos. Pirms lietošanas pā
 ## 6. Faktu pārbaudei
 
 Te pārbauda autoru, gadu, tautību un stilu, nevis ņem attēlus: [Wikidata](https://www.wikidata.org/),
-[Literatura.lv](https://www.literatura.lv/), [Arterritory](https://arterritory.com/lv/), [LSM Māksla](https://www.lsm.lv/kultura/maksla/),
+[Literatura.lv](https://www.literatura.lv/) (tikai pārlūkā: `robots.txt` liedz Claude), [Arterritory](https://arterritory.com/lv/), [LSM Māksla](https://www.lsm.lv/kultura/maksla/),
 [Neputns](https://www.neputns.lv/) (mākslas grāmatas), [„Letonica”](https://lulfmi.lv/letonica) (pētījumi, arī par Zeltiņu un Purvīti), [Studija](http://www.studija.lv/),
 [Echo Gone Wrong](https://echogonewrong.com/) (Baltijas laikmetīgās mākslas ziņas un recenzijas angliski).
 

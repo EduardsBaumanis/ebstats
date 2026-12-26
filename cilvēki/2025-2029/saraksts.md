@@ -127,7 +127,7 @@ nebija pieejama (2026-12-26, kļūda 503). Neviena avota lapa nenorāda, ka darb
 - Statuss: verificēts; vājāks motīvs: bērns ir vienīgā darbojošās figūra, bet lielāko daļu gleznas aizņem dārzs
 
 ### sadzive-4.jpg — Visi pasaules sapņi
-- Autors: Kalvis Zuters (dzimis 1969 Jelgavā); „Latvian” pēc [Campden Gallery](https://campdengallery.co.uk/artists/62-kalvis-zuters/overview/), biogrāfija arī galerijas Stella Art darba lapā
+- Autors: Kalvis Zuters (dzimis 1969 Jelgavā); **tiešs avots tautībai nav atrasts:** [Campden Gallery](https://campdengallery.co.uk/artists/62-kalvis-zuters/overview/) raksta tikai, ka viņš dzimis Jelgavā un beidzis Latvijas Mākslas akadēmiju; biogrāfija arī galerijas Stella Art darba lapā
 - Kas attēlots: vīrietis platmalē no mugurpuses aplūko gleznu dzeltenā, applūdušā telpā; ūdenī peld pīle un rotaļu pīlēns
 - Gads: 2026 (galerijas datējums)
 - Veids: glezna

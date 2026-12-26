@@ -113,7 +113,7 @@ def nmkk(autori, no, lidz):
                     continue
                 if not any("lezniec" in k or "rafika" in k for k in i.get("categoryNames") or []):
                     continue
-                datums = i.get("manufacturingDate") or {}
+                datums = i.get("manufacturingDate") or {"dateFrom": i.get("manufacturingDateYear")}
                 a = (datums.get("dateFrom") or {}).get("year")
                 b = (datums.get("dateTo") or {}).get("year") or a
                 aptuvens = i.get("approximateManufacturingDate") or ""

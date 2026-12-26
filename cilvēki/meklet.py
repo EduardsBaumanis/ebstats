@@ -69,7 +69,7 @@ def nmkk_foto(fotografi, no, lidz):
                     continue
                 if not any(re.search("foto|diapoz|audio-viz|pastkart", k, re.I) for k in i.get("categoryNames") or []):
                     continue
-                datums = i.get("manufacturingDate") or {}
+                datums = i.get("manufacturingDate") or {"dateFrom": i.get("manufacturingDateYear")}
                 a, b = ((datums.get(k) or {}).get("year") for k in ("dateFrom", "dateTo"))
                 nosaukums, aptuvens = i.get("displayName") or "", i.get("approximateManufacturingDate") or ""
                 der = m.gads_der(f"{a or ''} {b or ''} {aptuvens} {nosaukums}", no, lidz)

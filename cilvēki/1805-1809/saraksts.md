@@ -12,17 +12,21 @@ modē bija portretu miniatūras uz ziloņkaula. Stils un pirmie divi avoti pār�
 - [LNMM: ekspozīcija „Latvijas māksla 1780–1915”](https://lnmm.gov.lv/latvijas-nacionalais-makslas-muzejs/par-muzeju/pastavigas-ekspozicijas/latvijas-maksla-1780-1915-1)
 - [RVKM: virtuālā izstāde „Saderīgi pāri”](https://www.rigamuz.lv/rvkm/izstade_virtuala/saderigi-pari-17-20-gadsimta-paru-portreti-no-muzeja-krajuma-gleznas-grafikas-un-miniaturas/) (par miniatūrām)
 
-**Kopsavilkums:** 4 no 10 vietām (portreti 4 no 5, sadzīve 0 no 5): 2 gleznas (miniatūras), 1 grafika un 1 grāmatas ilustrācija; fotogrāfiju nav.
-**Visi četri ir izņēmumi** posmam pirms 1850. gada: autori nav latvieši vai nav zināmi. Trīs portreti (2, 3, 4) ir **zemas kvalitātes**.
+**Kopsavilkums:** 9 no 10 vietām (portreti 5 no 5, sadzīve 4 no 5): 2 gleznas (miniatūras), 1 grafika un 6 grāmatu ilustrācijas; fotogrāfiju nav.
+**Visi deviņi ir izņēmumi** posmam pirms 1850. gada: autori nav latvieši, nav zināmi vai to latviešu tautība nav pierādīta. Četri portreti (2, 3, 4, 5) ir **zemas kvalitātes**.
+Visas četras sadzīves lapas ir zemnieku tipu un tērpu attēli, nevis darba vai svētku ainas.
 
 **Saīsinājumi:** Leksikons — Vilhelma Neimaņa [„Lexikon baltischer Künstler”](https://www.gutenberg.org/ebooks/50628) (1908);
 LNB — Latvijas Nacionālā bibliotēka; LNMM — Latvijas Nacionālais mākslas muzejs; NMKK — [Nacionālā muzeju krājuma kopkatalogs](https://www.nmkk.lv/);
 MUIS — Igaunijas muzeju portāls; RVKM — Rīgas vēstures un kuģniecības muzejs.
 
-**Kur meklēts (2026. gada 26. decembrī):** Leksikons (visi 1805.–1809. gada minējumi), NMKK, Europeana, Internet Archive (almanahi, ceļojumu apraksti, tērpu grāmatas,
+**Kur meklēts (2026. gada 26. decembrī), pirmā reize:** Leksikons (visi 1805.–1809. gada minējumi), NMKK, Europeana, Internet Archive (almanahi, ceļojumu apraksti, tērpu grāmatas,
 G. Merķeļa darbi), LNB digitālā bibliotēka (abi Neredzīgā Indriķa grāmatas eksemplāri), trīs RVKM izstāžu lapas, Wikidata un tīmekļa meklēšana.
-**Nepārbaudīts:** Wikimedia Commons lielāko daļu meklējumu atteica pieprasījumu skaita dēļ (429), tāpēc tur redzama tikai daļa Broces zīmējumu un to gadi nav pārbaudīti.
-Nav pārmeklēts Rijksmuseum, Digitaler Portraitindex, Bildindex un Herdera institūta katalogs (pēdējie trīs — tikai pārlūkā).
+**Otrā reize (tajā pašā dienā):** Internet Archive 1805.–1809. gada grāmatas par Vidzemi un Kurzemi (Petri, Keizerlings un Deršavs, Hennigs); Broces kolekcijas rādītājs (7. sējuma 3. daļa, 8.–10. sējums)
+un 22 lapas ar gadu 1805–1807; Europeana (attēli un grāmatas); NMKK (10 meklējumi pēc jauniem vārdiem); Rijksmuseum datu saskarne (Rīga un Latvija 1800.–1809. gadā: 0 darbu).
+**Nepārbaudīts:** Wikimedia Commons abās reizēs lielāko daļu meklējumu atteica pieprasījumu skaita dēļ (429). Nav apskatīts T. F. Ērmaņa „Neueste Länder- und Völkerkunde” (Internet Archive, ap 25 sējumu;
+iespējams sējums par Krieviju ar tērpu tabulām), R. K. Portera 1809. gada otrais sējums, LNB kalendāri 1806.–1810. gadam un žurnāls „Ruthenia” (Internet Archive nav atrasts).
+Digitaler Portraitindex, Bildindex un Herdera institūta katalogs atverami tikai pārlūkā.
 
 ## Portreti
 
@@ -78,29 +82,101 @@ Nav pārmeklēts Rijksmuseum, Digitaler Portraitindex, Bildindex un Herdera inst
 - Tiesības: kā portrets-3
 - Statuss: verificēts attēls, gads un attēlotais cilvēks. **Neskaidrs:** dzīvesvieta (sk. portrets-3)
 
-### portrets-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Labākais kandidāts ir Neredzīgā Indriķa portrets (sk. zemāk), ja izdodas noskaidrot tā gadu.
+### portrets-5.jpg — Kuldīgas ārsts Johans Kristofs Kesters („D. Joh. Christoph Koester”)
+- **Izņēmums: Latvijas iedzīvotāja attēls, autora latviešu tautība nav pierādīta**
+- Autors: uz lapas „Jg. v. Kranszewski pinx.” (sīkie burti nav droši salasāmi; iespējams, Kraszewski), dzīves dati nav atrasti; gravējis Arnts (Arndt) Leipcigā — viņu nosauc grāmatas teksts, uz lapas gravētāja vārda nav. Abu tautība avotā nav norādīta
+- Attēlotais cilvēks: Johans Kristofs Kesters (Köster / Koester, dzimis 1764. gada 28. februārī Landsbergā Prūsijā), ārsts; mācījies Berlīnē un Kēnigsbergā, tad apmeties Kuldīgā (grāmatas 382.–384. lpp.)
+- Gads: 1809 (titullapa). Gleznas gads nav norādīts; grāmatā teikts, ka pēc 1807. gada slimības ārsts mainījies un tie, kas viņu pazina tikai agrāk, varbūt neredzēs pilnīgu līdzību — tātad portrets, šķiet, rāda viņu pēc 1807. gada
+- Veids: grāmatas ilustrācija
+- Tehnika: gravīra punktējuma manierē
+- Izšķirtspēja: 1230 × 1170 px ar parakstu un lapas malām (pats ovāls ap 850 × 760 px) — **zema kvalitāte**; nogrieztas tikai lapas malas, sākotnējais skenējums 2016 × 1223 px. Tās pašas grāmatas [Google skenējumā](https://archive.org/details/bub_gb_syBLAAAAcAAJ) ovāls ir ap 1030 × 900 px, bet tas ir melnbalts, ar pārspīlētu kontrastu. Meklēts arī Europeana
+- Atbilstība stilam: klasicisma krūšutēls ovālā ar gludu fonu; uzmanība nopietnajai sejai un baltajam kaklautam.
+- Avots: E. Hennigs, „Geschichte der Stadt Goldingen in Kurland”, 1. daļa („Kurländische Sammlungen”, 1. sēj. 1. daļa), Jelgava: Steffenhagen, 1809, titulattēls, skenējuma attēls n5; [Internet Archive](https://archive.org/details/10784353bsb/page/n5), Bavārijas Valsts bibliotēkas eksemplārs
+- Tiesības: autortiesības beigušās; iespiests 1809. gadā. Šim skenējumam licence nav norādīta
+- Statuss: verificēts attēls, paraksts, gads, izdevums un attēlotais cilvēks. **Neskaidrs:** gleznotāja vārds
 
 ## Sadzīve
 
-### sadzive-1 — nav atrasts
-### sadzive-2 — nav atrasts
-### sadzive-3 — nav atrasts
-### sadzive-4 — nav atrasts
+### sadzive-1.jpg — Latvietis („Ein Lette”)
+- **Izņēmums: latvieša attēls, autora latviešu tautība nav pierādīta**
+- Autors: gravējis Rīdels Leipcigā (uz lapas „Riedel sc. Leipz. 1808.”); zīmētājs nav nosaukts, Rīdela vārds un tautība nav noskaidroti
+- Kas attēlots: bārdains zemnieks ar nūju un cepuri rokā, pastalās un sajoztos svārkos; fonā otrs vīrs ar rīku uz pleca. Grāmatā teikts: „Der auf Taf. 5. … Mann ist ein Lette”, nūjas dēļ, visticamāk, kubjas (muižas darbu uzraugs). Tā ir tipa un tērpa lapa; konkrēta vieta nav nosaukta
+- Gads: 1808 (uz lapas), grāmata iespiesta 1809
+- Veids: grāmatas ilustrācija
+- Tehnika: vara gravīra
+- Izšķirtspēja: 1950 × 1295 px ar parakstiem (pats attēls ap 1715 × 1120 px); nogrieztas tikai lapas malas, sākotnējais skenējums ap 2330 × 1340 px
+- Atbilstība stilam: skaidra kontūra un viena mierīgi stāvoša figūra priekšplānā kā klasicisma laika tērpu gravīrās.
+- Avots: J. K. Petri, „Neuestes Gemählde von Lief- und Ehstland unter Katharina II. und Alexander I.”, 1. sēj., Leipciga: Dyk, 1809, 5. tabula, skenējuma attēls n495, paskaidrojums 471. lpp.; [Internet Archive](https://archive.org/details/10783245bsb/page/n495), Bavārijas Valsts bibliotēkas eksemplārs
+- Tiesības: autortiesības beigušās; iespiests 1809. gadā. Skenējumam licence nav norādīta
+- Statuss: verificēts attēls, paraksti, gads un izdevums. Priekšvārdā apgalvots, ka attēli „uzņemti uz vietas un ir uzticamas oriģinālu kopijas”; zīmējuma gads nav zināms. Pats teksts par zemniekiem vietām ir nicinošs, tāpēc to nevajag citēt bez paskaidrojuma
+
+### sadzive-2.jpg — Latviete („Eine Lettin”)
+- **Izņēmums: latvietes attēls, autora latviešu tautība nav pierādīta**
+- Autors: gravējis Rīdels (uz lapas „Riedel sc. 1809.”; sk. sadzive-1); zīmētājs nav nosaukts
+- Kas attēlots: precēta zemniece baltā aubē, villainē, svītrainā priekšautā un pastalās; fonā latvietis ved zirgu ar lokā iejūgtiem mazajiem ratiem (paskaidrots grāmatā). Tā ir tipa un tērpa lapa; konkrēta vieta nav nosaukta
+- Gads: 1809 (uz lapas un titullapā)
+- Veids: grāmatas ilustrācija
+- Tehnika: vara gravīra
+- Izšķirtspēja: 1945 × 1210 px ar parakstiem (pats attēls ap 1715 × 1080 px); nogrieztas tikai lapas malas, sākotnējais skenējums 2342 × 1320 px. Papīrs vietām plankumains
+- Atbilstība stilam: līdzsvarota stāvfigūra ar antīkām drapērijām līdzīgām villaines krokām.
+- Avots: J. K. Petri, tā pati grāmata, 2. sēj., Leipciga: Dyk, 1809, titulattēls, skenējuma attēls n5; paskaidrojums 1. sējumā pēc 471. lpp.; [Internet Archive](https://archive.org/details/10783246bsb/page/n5), Bavārijas Valsts bibliotēkas eksemplārs
+- Tiesības: autortiesības beigušās; iespiests 1809. gadā. Skenējumam licence nav norādīta
+- Statuss: verificēts attēls, paraksti, gads un izdevums; zīmējuma gads nav zināms
+
+### sadzive-3.jpg — Zemnieks un zemniece no Ventspils apkaimes svētdienas drēbēs („Abbildung eines Bauern und einer Bæuerin aus der Gegend um Windau, in ihren Sontags Kleidern”)
+- **Izņēmums: Latvijas iedzīvotāju attēls, autora latviešu tautība nav pierādīta**
+- Autors: nav zināms, paraksta nav. Grāmatas autori ir Ernsts fon Deršavs un P. fon Keizerlings
+- Kas attēlots: sieviete zilā villainē ar lielu saktu, tumšos svārkos un rakstainos cimdos; vīrietis svītrotos svārkos ar platu jostu, augstu cepuri un pātagu. Tā ir tērpu lapa, nevis darba vai svētku aina
+- Gads: 1805 (titullapa)
+- Veids: grāmatas ilustrācija
+- Tehnika: krāsots ar roku; pēc izskata zīmējums ar akvareli vai guašu un rokrakstā rakstītu parakstu (avotā tehnika nav norādīta)
+- Izšķirtspēja: 1955 × 1810 px ar parakstu; nogrieztas tikai lapas malas, sākotnējais skenējums 2534 × 2082 px. Cauri papīram spīd otras lapas teksts
+- Atbilstība stilam: vienkāršs, nedaudz naivs klasicisma laika tērpu attēls — divas šķirtas figūras uz tukša fona ar precīzi attēlotām detaļām.
+- Avots: „Beschreibung der Provinz Kurland”, Jelgava: Steffenhagen, 1805, lapa starp 194. un 195. lpp., skenējuma attēls n218; [Internet Archive](https://archive.org/details/10691465bsb/page/n218), Bavārijas Valsts bibliotēkas eksemplārs
+- Tiesības: autortiesības beigušās. Skenējumam licence nav norādīta
+- Statuss: verificēts attēls, paraksts, vieta un izdevums. **Neskaidrs:** grāmatas tekstā atsauce uz šo lapu nav atrasta, tāpēc gads balstās tikai uz grāmatu; cits eksemplārs salīdzināšanai nav atrasts
+
+### sadzive-4.jpg — Krieviņu sieviete svētdienas tērpā („Eine Krewinnin im Sonntagsstaat”)
+- **Izņēmums: Latvijas iedzīvotājas attēls, autora latviešu tautība nav pierādīta**
+- Autors: nav zināms, paraksta nav. Grāmatā teikts, ka attēlu devis koleģijas asesors fon Reke no savas novadpētniecības materiālu krājuma
+- Kas attēlots: sieviete zilā, ar krāsainu dziju izšūtā tērpā, garā rakstainā priekšautā un plīvurā ar sudraba adatu. Krieviņi dzīvoja Bauskas pusē (grāmatā nosauktas muižas „Neu-Rahden”, „Memelhoff”, „Krussen” un „Wittwenhoff”) un runāja lībiešiem līdzīgā valodā. Tā ir tērpu lapa, nevis darba vai svētku aina
+- Gads: 1805 (titullapa); attēls no Rekes krājuma var būt nedaudz senāks
+- Veids: grāmatas ilustrācija
+- Tehnika: krāsots ar roku; pēc izskata zīmējums ar akvareli vai guašu (avotā tehnika nav norādīta)
+- Izšķirtspēja: 2070 × 2030 px ar parakstu (pati figūra ap 1460 px augsta); nogrieztas tikai lapas malas, sākotnējais skenējums 2535 × 2094 px
+- Atbilstība stilam: viena stāvfigūra uz neliela zemes laukuma, kā pieņemts tā laika tērpu attēlos; visa uzmanība rakstiem un rotām.
+- Avots: „Beschreibung der Provinz Kurland”, Jelgava: Steffenhagen, 1805, lapa pēc 188. lpp., skenējuma attēls n210; [Internet Archive](https://archive.org/details/10691465bsb/page/n210), Bavārijas Valsts bibliotēkas eksemplārs
+- Tiesības: autortiesības beigušās. Skenējumam licence nav norādīta
+- Statuss: verificēts attēls, paraksts un izdevums; teksts pats atsaucas uz pievienoto krieviņu tērpa attēlu
+
 ### sadzive-5 — nav atrasts
-- Meklēts: skatīt „Kur meklēts”. Droši datēta 1805.–1809. gada sadzīves aina no Latvijas nav atrasta. Labākais virziens ir Broces zīmējumi (sk. zemāk).
+- Meklēts: skatīt „Kur meklēts”. Labākais kandidāts ir siena kaudzes kraušana Petri grāmatā (sk. zemāk), ja pierāda, ka tā rāda Latvijas pusi.
 
 ## Neiekļautie kandidāti
 
 Šo darbu attēli nav saglabāti.
 
+**Gads der, bet nav pierādīts, ka aina ir no Latvijas:**
+- **Rīdels**, „Eine Heukuje, die eben aufgeworfen wird…” (siena kaudzes kraušana; uz lapas 1808), J. K. Petri „Neuestes Gemählde von Lief- und Ehstland”, 1. sēj., 4. tabula,
+  [skenējuma attēls n489](https://archive.org/details/10783245bsb/page/n489), 2343 × 1342 px (pats attēls ap 1720 × 1110 px). **Labākais kandidāts vietai sadzive-5**: īsta darba aina ar zemniekiem, bet teksts runā
+  par Vidzemi un Igauniju kopā, un vieta nav nosaukta. Vajadzīgs lietotāja lēmums.
+- **Rīdels**, „Eine Riege mit der Windkammer…” (turpat, 3. tabula, [n467](https://archive.org/details/10783245bsb/page/n467)) — galvenā ir rija, cilvēks tikai sīka figūra; vieta nav nosaukta. Titulattēls „Eine Ehstin” rāda igaunieti.
+
+**Gads un vieta der, bet cilvēki ir tikai sīkas figūras ainavā:**
+- **Broces kolekcija, [BM10015A](https://www.acadlib.lu.lv/broce/lielbildes/sejums_nr10/bm10015am.htm)**, „Gegend am rig. Meerbusen bei Kaugern Krug. 1807”: divi zvejnieki pie laivas Kauguru krogā, 640 × 418 px.
+- **Broces kolekcija, [BM10018A](https://www.acadlib.lu.lv/broce/lielbildes/sejums_nr10/bm10018am.htm)**, daļa Straupciema 1807. gadā: viens vīrs malā, 640 × 415 px.
+- Pārējās 20 apskatītās Broces lapas ar gadu 1805–1807 (Ropaži, Alūksne, Rauna, Ebeļmuiža, Sloka u. c.) ir ainavas, ēkas un senlietas.
+- **Bez gada — Broces kolekcija, [BM09225A](https://www.acadlib.lu.lv/broce/lielbildes/sejums_nr9/bm09225am.htm)**, Jelgavas mācītāja un profesora J. N. Tīlinga gravēts portrets — gada nav.
+- **„Ansicht eines kurischen Bauerhofes od: Gesindes”** (1805, tā pati Kurzemes grāmata, [n278](https://archive.org/details/10691465bsb/page/n278), 2549 × 2069 px) — krāsots zemnieku sētas skats bez cilvēkiem; neder šeit, bet ir pavediens ainavu kolekcijai.
+
 **Latvijas iedzīvotājs, bet gads nav zināms:**
 - **Johans Samuels Benedikts Grūne** (ap 1782–1848), Neredzīgā Indriķa portrets, punktējuma manierē gravējis Arnts — min Leksikons, bez gada.
-  **Labākais kandidāts**, jo attēlots latviešu dzejnieks (1783–1828). Indriķa grāmatā „Tā Neredzīga Indriķa dziesmas” (Jelgava, 1806) tā nav: apskatītas abu LNB
+  Vērtīgs, jo attēlots latviešu dzejnieks (1783–1828). Indriķa grāmatā „Tā Neredzīga Indriķa dziesmas” (Jelgava, 1806) tā nav: apskatītas abu LNB
   eksemplāru sākuma un beigu lapas ([505742](https://dom.lndb.lv/data/obj/505742.html), [634916](https://dom.lndb.lv/data/obj/634916.html)).
-  Latviešu Vikipēdijas šķirklī izmantots fails [„Neredzīgais Indriķis.jpg”](https://commons.wikimedia.org/wiki/File:Neredz%C4%ABgais_Indri%C4%B7is.jpg); tas nav atvērts, un nav zināms, vai tas ir šis portrets.
+  Latviešu Vikipēdijas šķirklī izmantots fails [„Neredzīgais Indriķis.jpg”](https://commons.wikimedia.org/wiki/File:Neredz%C4%ABgais_Indri%C4%B7is.jpg); otrajā reizē pārbaudīts tikai faila apraksts: 297 × 466 px, autors, gads un avots nav norādīti,
+  tāpēc nav zināms, vai tas ir šis portrets. Arntu Leipcigā kā gravētāju min arī 1809. gada Kuldīgas grāmata (portrets-5); vai tas ir tas pats cilvēks, nav pārbaudīts.
 - **Johans Kristofs Broce** (1742–1823), latviešu zemnieku, kalpoņu un piena pārdevēja zīmējumi (Commons, piem.,
-  [„Latvian boy selling milk”](https://commons.wikimedia.org/wiki/File:Latvian_boy_selling_milk_by_Brotze.jpg)) — kopijas pārsvarā 300–640 px, un zīmējumu gadi nav pārbaudīti. Der sadzīvei, ja kādam atrod 1805.–1809. gada datējumu.
+  [„Latvian boy selling milk”](https://commons.wikimedia.org/wiki/File:Latvian_boy_selling_milk_by_Brotze.jpg)) — kopijas pārsvarā 300–640 px, un piena pārdevēja lapai (288 × 479 px) Commons gada nav. 8.–10. sējuma rādītājā neviena zemnieku tērpu lapa nav datēta ar 1805.–1809. gadu; 1.–6. sējuma un 7. sējuma 1.–2. daļas rādītājs šim posmam nav pārskatīts.
 - **Tomasa Cukerbekera un viņa sievas portreti** (stikls, zeltījums, tuša; RVKM izstāde „Saderīgi pāri”) — tikai „19. gs. sākums”.
 - **Gerhards fon Kīgelgens**, Rīgas birģermeistara Ādama Hinriha Švarca un citu rīdzinieku portreti (Leksikons) — gads nav norādīts, attēli nav meklēti atsevišķi.
 

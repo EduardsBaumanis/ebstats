@@ -86,7 +86,7 @@ function load(key,url,render,missing){
       return;
     }
     try{
-      const response=await fetch(url,{signal:controller.signal});
+      const response=await fetch(url,{signal:controller.signal,cache:'no-cache'});
       if(response.status===404){clear(missing);return;}
       if(!response.ok)throw new Error('servera atbilde '+response.status);
       const text=await response.text();

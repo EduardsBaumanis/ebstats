@@ -4,7 +4,7 @@ Goal: generate a visually unified set of **16:9 widescreen** background scenerie
 
 **Every timeline image must be inspired by its own testimony (*liecība*) in [`../laika linija/`](../laika%20linija/NOTEIKUMI.md).** The testimony decides *what* is shown; the style, layout, and era rules below decide *how* it is shown. See Section 0.
 
-> **Scope boundary:** AI-generated images belong **only** in `video/` (style anchors) and [`../linija bildes/`](../linija%20bildes/) (timeline testimony sceneries). Never place generated or AI-edited images into [`../ainavas/`](../ainavas/rules.md), [`../cilvēki/`](../cilvēki/rules.md), or [`../laika linija/atteli/`](../laika%20linija/criteria.md), which require verified archival artworks and photographs.
+> **Scope boundary:** AI-generated images belong **only** in `video/` (style anchors), [`../linija bildes/`](../linija%20bildes/) (timeline testimony sceneries), and [`../linija cilveki/`](../linija%20cilveki/plan.md) (game character art). Never place generated or AI-edited images into [`../ainavas/`](../ainavas/rules.md), [`../cilvēki/`](../cilvēki/rules.md), or [`../laika linija/atteli/`](../laika%20linija/criteria.md), which require verified archival artworks and photographs.
 
 If the user has not specified the target year/period or text polarity (dark text on daylight mist vs. white text on twilight slate), ask before generating a large batch. Do not ask for the setting (`pilseta` vs. `daba`): take it from the testimony.
 

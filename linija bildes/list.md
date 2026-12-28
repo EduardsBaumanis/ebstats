@@ -83,27 +83,3 @@ These illustrate testimonies, so they follow all of [`../video/rules.md`](../vid
 | `1832-3.jpg` | [An order against forest fires](../laika%20linija/1832.html) | ☐ |
 | `1833-1.jpg` | [How many young people could read](../laika%20linija/1833.html) | ☐ |
 | `1833-2.jpg` | [A servant's book for town households](../laika%20linija/1833.html) | ☐ |
-
-## 4. Pictures to enlarge
-
-These 47 pictures are only 1344 × 756 px and would look soft behind sharper characters. Make copies at 1920 × 1080 for the game and leave the originals as they are.
-
-| Year | Pictures |
-|---|---|
-| 1817 | ☐ `1817-1` ☐ `1817-2` ☐ `1817-3` |
-| 1818 | ☐ `1818-1` ☐ `1818-2` ☐ `1818-3` |
-| 1819 | ☐ `1819-1` ☐ `1819-2` ☐ `1819-3` |
-| 1820 | ☐ `1820-1` ☐ `1820-2` ☐ `1820-3` |
-| 1821 | ☐ `1821-1` ☐ `1821-2` ☐ `1821-3` |
-| 1822 | ☐ `1822-1` ☐ `1822-2` ☐ `1822-3` |
-| 1823 | ☐ `1823-1` ☐ `1823-2` ☐ `1823-3` |
-| 1824 | ☐ `1824-1` ☐ `1824-2` ☐ `1824-3` |
-| 1825 | ☐ `1825-1` ☐ `1825-2` ☐ `1825-3` |
-| 1826 | ☐ `1826-1` ☐ `1826-2` ☐ `1826-3` |
-| 1827 | ☐ `1827-1` ☐ `1827-2` ☐ `1827-3` |
-| 1828 | ☐ `1828-1` ☐ `1828-2` ☐ `1828-3` |
-| 1829 | ☐ `1829-1` ☐ `1829-2` ☐ `1829-3` |
-| 1830 | ☐ `1830-1` ☐ `1830-2` ☐ `1830-3` |
-| 1831 | ☐ `1831-1` |
-| 1833 | ☐ `1833-3` |
-| 1834 | ☐ `1834-1` ☐ `1834-2` ☐ `1834-3` |

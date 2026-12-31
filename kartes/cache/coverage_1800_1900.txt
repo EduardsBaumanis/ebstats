@@ -1,0 +1,17 @@
+Total indexed 1800-1900 records: 354
+Years with >=1 candidate (1800-1900):            90 / 101
+Years with >=1 Latvia/Baltic-specific candidate: 45 / 101
+Gap years (0 candidates):                        11 -> [1805, 1806, 1809, 1813, 1819, 1868, 1869, 1878, 1886, 1891, 1896]
+
+Per-decade summary:
+  1800-1809: 7/10 covered (2 Latvia-specific, 10 total) | gaps: [1805, 1806, 1809]
+  1810-1819: 8/10 covered (1 Latvia-specific, 20 total) | gaps: [1813, 1819]
+  1820-1829: 10/10 covered (2 Latvia-specific, 33 total) | gaps: []
+  1830-1839: 10/10 covered (3 Latvia-specific, 54 total) | gaps: []
+  1840-1849: 10/10 covered (6 Latvia-specific, 32 total) | gaps: []
+  1850-1859: 10/10 covered (6 Latvia-specific, 51 total) | gaps: []
+  1860-1869: 8/10 covered (6 Latvia-specific, 27 total) | gaps: [1868, 1869]
+  1870-1879: 9/10 covered (6 Latvia-specific, 64 total) | gaps: [1878]
+  1880-1889: 9/10 covered (7 Latvia-specific, 40 total) | gaps: [1886]
+  1890-1899: 8/10 covered (5 Latvia-specific, 29 total) | gaps: [1891, 1896]
+  1900-1900: 1/1 covered (1 Latvia-specific, 3 total) | gaps: []

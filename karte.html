@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latviešu zemes · Vēstures atlants</title>
+<link rel="stylesheet" href="karte.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="-25 -25 50 50" width="48" height="48" aria-hidden="true">
+      <g fill="none" stroke="currentColor"><circle r="18"/><circle r="15"/><path d="M-14 -14L14 14M14 -14L-14 14"/></g>
+      <path d="M0 -25L5 -5L24 0L5 5L0 24L-5 5L-24 0L-5 -5Z" fill="#204540"/>
+      <path d="M0 -25L0 0L-5 -5ZM24 0H0L5 -5ZM0 24V0L5 5ZM-24 0H0L-5 5Z" fill="#ba824c"/>
+      <circle r="2" fill="white"/>
+    </svg>
+    <div><p class="eyebrow">Vēstures atlants &nbsp; / &nbsp; 1817–1904</p><h1>Latviešu zemes</h1></div>
+  </div>
+  <nav><button id="sheets">Kartes un oriģināls</button><button id="info">Avoti</button><a id="back" href="linija.html">Laika skala ↗</a></nav>
+</header>
+<section class="time" aria-label="Laika skala">
+  <output id="year" for="slider">1898</output>
+  <div class="transport">
+    <button id="prev" title="Iepriekšējais gads" aria-label="Iepriekšējais gads">‹</button>
+    <button id="play" aria-label="Atskaņot" title="Atskaņot"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg></button>
+    <button id="next" title="Nākamais gads" aria-label="Nākamais gads">›</button>
+  </div>
+  <div class="scale"><div id="ticks"></div><input id="slider" type="range" min="1817" max="1904" step="1" value="1898" aria-label="Gads"><div id="years"></div></div>
+</section>
+<div class="layout">
+<section class="atlas" aria-label="Interaktīva karte">
+  <div id="viewport" tabindex="0" aria-label="Velciet karti vai izmantojiet bulttaustiņus. Tuvināšanai lietojiet plusu un mīnusu.">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" aria-label="Latviešu zemju karte">
+      <image href="video/openai-karte-1898.jpg" width="1672" height="941" preserveAspectRatio="none"/>
+      <g id="grid" stroke="#674620" stroke-width=".8" opacity=".29"></g>
+      <g id="borders" fill="none" stroke-linejoin="round">
+        <path stroke="#b94e36" d="M165 854l44 16 42-73 16-82 76-32 36-39 84 39 52-5 54 12 38-4 30 18 42-20 27 9 73 21 59-18 97-62 57 42 13 61 47 28 46-4 42-23 -29 44 42 33 87 85 77-41 88 4M612 438L661 492 690 516 737 538 791 548 826 561 857 582 877 557 906 567"/>
+        <path stroke="#617943" d="M1095 596L1161 582 1182 550 1205 544 1230 517 1273 500 1308 510 1304 477 1290 451 1317 391 1390 315 1413 211 1460 119 1518 94 1549 0"/>
+      </g>
+      <g id="geography">
+        <text transform="translate(128 420) rotate(-72)">BALTIJAS JŪRA</text>
+        <text x="654" y="286" text-anchor="middle" class="gulf">RĪGAS</text>
+        <text x="654" y="325" text-anchor="middle" class="gulf">LĪCIS</text>
+        <text transform="translate(938 611) rotate(12)" class="river">Daugava</text>
+        <text transform="translate(895 392) rotate(-24)" class="river">Gauja</text>
+        <text transform="translate(338 557) rotate(-80)" class="river">Venta</text>
+      </g>
+      <g id="regions">
+        <text transform="translate(300 552) rotate(6)">KURZEME</text>
+        <text transform="translate(1060 419) rotate(-12)">VIDZEME</text>
+        <text transform="translate(1240 705) rotate(-12)">LATGALE</text>
+        <text transform="translate(604 643) rotate(6)">ZEMGALE</text>
+      </g>
+      <g id="routes"></g><g id="places"></g>
+    </svg>
+    <div class="zoom"><button id="plus" aria-label="Tuvināt" title="Tuvināt">+</button><button id="minus" aria-label="Tālināt" title="Tālināt">−</button><button id="reset" title="Visa karte" aria-label="Visa karte"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg></button></div>
+  </div>
+  <div class="legend">
+    <label><input id="rail" type="checkbox" checked><i></i>Dzelzceļi</label>
+    <label><input id="boundary" type="checkbox" checked><i></i>Guberņu robežas</label>
+    <label><input id="events" type="checkbox" checked><i></i>Vietas liecībās</label>
+    <label><input id="german" type="checkbox"><i></i>Vācu nosaukumi</label>
+  </div>
+</section>
+<aside>
+  <div class="location">
+    <label for="city" class="eyebrow">Izvēlētā vieta</label>
+    <select id="city"></select>
+    <p id="subtitle"></p>
+    <div id="connections"></div>
+    <div id="visits" hidden>
+      <button id="earlier"></button><span>Citi gadi liecībās</span><button id="later"></button>
+    </div>
+  </div>
+  <div class="annual">
+    <h2 class="eyebrow" id="heading"></h2>
+    <div id="articles"></div>
+    <a id="story"></a>
+  </div>
+</aside>
+</div>
+<footer><span id="summary"></span><span>Ilustratīva rekonstrukcija pēc 19. gs. kartēm</span></footer>
+</main>
+<dialog id="dialog">
+  <form method="dialog"><h2 id="modalTitle"></h2><button aria-label="Aizvērt">×</button></form>
+  <div id="gallery">
+    <div id="chooser"></div>
+    <iframe id="original" title="West-Russland · 1898" hidden></iframe>
+    <div id="plate"><img id="scan" alt=""></div>
+    <p><span id="caption"></span> <a id="full" target="_blank" rel="noopener">Pilns izmērs ↗</a></p>
+  </div>
+  <div id="sources">
+    <p>Pamatne veidota pēc Hansa Fišera 1898. gada lapas <a href="galvenā%20karte/index.html"><i>West-Russland</i></a> krāsām. Krastu, ūdeņu un vietu izvietojumam izmantotas arī <a href="kartes/1855-1859/1859.jpg">1859.</a> un <a href="kartes/1890-1894/1893.jpg">1893. gada kartes</a>.</p>
+    <p>Robežas rāda aptuvenu 19. gadsimta guberņu dalījumu pēc <a href="kartes/1830-1834/1834.jpg">1834. gada kartes</a> (SDUK, J. un C. Walker, <a href="https://archive.org/details/dr_russia-part-lii-kourland-vilna-esthonia-livonia-st-petersburg-pskov-00524096">David Rumsey Map Collection</a>, skenējums <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>). Tās nemainās līdz ar gadu. Vietvārdi doti mūsdienu latviešu valodā vai vēsturiskajos vācu variantos.</p>
+    <p>Izvēlētie dzelzceļa posmi parādās satiksmes atklāšanas gadā pēc <a href="https://www.railwaymuseum.lv/lv/content/dzelzcelu-liniju-latvija-buvniecibas-hronologija">Latvijas dzelzceļa vēstures muzeja hronoloģijas</a>. Līniju novietojums ir shematisks. Parādīta daļa maršrutu.</p>
+    <p>Zeltainie apļi izceļ atlasīto vietu nosaukumus, kas atrasti gada liecībās. Minējums var attiekties arī uz apkārtni. Meklēšana neaptver visus vēsturiskās rakstības variantus.</p>
+    <p>Gada liecības ved uz avotu lapām. Upmaļu dzimtas stāsts ir daiļliteratūra. Karšu ilustrācijas veidotas ar OpenAI attēlu ģeneratoru.</p>
+  </div>
+</dialog>
+<script src="karte-gadi.js"></script>
+<script src="karte.js"></script>
+</body></html>

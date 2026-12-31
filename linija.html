@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="shared.css">
 <style>
 main>section{border-top:0;padding-top:0}
+#mapLink{margin-right:1.5rem;font-size:13px;font-weight:500;color:var(--c-dl);text-decoration:none}
+#mapLink:hover{text-decoration:underline}
 #strip{--era-800:#d4d4d4;--era-1200:#aaa;--era-1561:#818181;--era-1721:#565656}
 @media (prefers-color-scheme:dark){
   #strip{--era-800:#494949;--era-1200:#727272;--era-1561:#9b9b9b;--era-1721:#c4c4c4}
@@ -54,6 +56,7 @@ a.yr-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14
 <div id="axisLabels"></div>
 <div id="artifacts" class="yr-cols"></div>
 <p class="note" id="artifactStatus" role="status" aria-live="polite"></p>
+<a id="mapLink" href="karte.html" hidden>Skatīt karti →</a>
 <a id="viewLink" href="demokratija.html">Skatīt grafikus →</a>
 </section>
 </main>
@@ -171,7 +174,12 @@ async function drawArtifacts(currentYear){
   }
 }
 
-initYearSelector(drawArtifacts);
+const mapLink=document.getElementById('mapLink');
+initYearSelector(year=>{
+  mapLink.hidden=year<1817||year>1904;
+  mapLink.href='karte.html?year='+year;
+  drawArtifacts(year);
+});
 reportHeightToParent();
 </script>
 </body>

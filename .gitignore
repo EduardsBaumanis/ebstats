@@ -1,2 +1,5 @@
 # Game characters: only on this computer
 /linija cilveki/
+
+# Raw downloaded GeoJSON source cache (baked outputs live in game/assets/maps/)
+/game/tools/geo_cache/

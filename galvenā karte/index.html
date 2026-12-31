@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West-Russland · 1898</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr) auto;
+    font: 14px system-ui, sans-serif; color: #233e39; background: #faf4e6 }
+  header, nav, footer { display: flex; align-items: center }
+  header, footer { justify-content: space-between; padding: 8px 18px; gap: 6px 16px; flex-wrap: wrap }
+  h1 { margin: 0; font: 23px Georgia, serif }
+  span { color: #943d28 }
+  nav { gap: 4px; flex-wrap: wrap }
+  button,select { font: inherit; color: inherit; background: transparent; padding: 0 10px; height: 38px;
+    border: 1px solid #c6bda8; border-radius: 3px; cursor: pointer }
+  button:hover, button[aria-pressed=true] { color: #faf4e6; background: #23443e; border-color: #23443e }
+  button:disabled { opacity: .45; cursor: default }
+  #out, #in { font: 22px Georgia, serif; width: 38px }
+  #out { margin-left: 12px }
+  #scale { width: 65px; padding: 0; font-variant-numeric: tabular-nums }
+  canvas { width: 100%; height: 100%; min-height: 0; min-width: 0; display: block; cursor: grab;
+    background: #303b37; touch-action: none; user-select: none }
+  canvas:active { cursor: grabbing }
+  canvas:focus-visible { outline: 2px solid #ad7125; outline-offset: -2px }
+  footer { font-size: 13px }
+  footer button { height: 30px }
+  #status:empty { display: none }
+  #description { flex: 1; min-width: 190px }
+  #description a { font-size: 12px }
+  select { font-variant-numeric: tabular-nums; background: #fffaf0 }
+  #previous, #next { font: 23px Georgia, serif }
+  dialog { max-width: min(94vw,560px); color: inherit; background: #faf4e6; border: 3px double; padding: 20px; line-height: 1.6 }
+  dialog::backdrop { background: #152621aa }
+  dialog button { float: right }
+  h2 { font: 22px Georgia, serif; margin: 4px 0 14px }
+  #sources { display: flex; flex-wrap: wrap; gap: 14px }
+  @media(max-width: 1000px) { h1 { display:none } }
+  a { color: inherit; text-underline-offset: 3px }
+  @media(max-width: 720px) {
+    header, footer { padding: 6px; justify-content: center }
+    button,select { font-size: 13px; padding: 0 6px }
+    #out { margin-left: 2px }
+    footer { text-align: center; font-size: 11px }
+    #description { flex-basis: 100% }
+    #description a { font-size: 10px }
+    nav { justify-content: center }
+    footer { gap: 3px 14px }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>West-Russland</h1>
+  <nav aria-label="Laikposms">
+    <button id="previous" aria-label="Iepriekšējais laikposms">‹</button>
+    <select id="period" aria-label="Izvēlēties laikposmu"></select>
+    <button id="next" aria-label="Nākamais laikposms">›</button>
+    <button id="compare">Oriģināls</button>
+  </nav>
+  <nav aria-label="Kartes skats">
+    <button id="sheet">Visa lapa</button>
+    <button id="latvia">Latvija</button>
+    <button id="riga">Rīga</button>
+    <button id="out" aria-label="Tālināt">−</button>
+    <button id="scale" title="Skatīt 100 % izmērā" aria-label="Skatīt 100 % izmērā">100%</button>
+    <button id="in" aria-label="Tuvināt">+</button>
+  </nav>
+</header>
+<canvas tabindex="0" aria-label="West-Russland, 1898. Velciet karti vai izmantojiet bulttaustiņus. Tuviniet ar peles ritenīti, diviem pirkstiem vai plusa un mīnusa taustiņiem.">West-Russland, 1898</canvas>
+<footer>
+  <div id="description"><a id="credit" href="https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~266687~90041233%3ANo--33--West---Russland" target="_blank" rel="noopener">David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries</a><span id="summary"></span></div>
+  <span role="status" id="status"></span>
+  <button id="info">Avoti</button>
+  <a id="download" href="1898.jp2" download>Lejupielādēt oriģinālu · JP2 · 12 MB</a>
+</footer>
+<dialog>
+  <form method="dialog"><button>Aizvērt</button></form>
+  <h2 id="sourceTitle"></h2>
+  <div id="sources"></div>
+  <section id="changes">
+    <h3>Šajā laikposmā atklātie dzelzceļa posmi kartē</h3>
+    <ul></ul>
+  </section>
+  <p>Oriģināls ir 1898. gada <i>West-Russland</i> skenējums. Pārējās lapas ir rekonstrukcijas tajā pašā mērogā un aptvērumā. Vietvārdu izlase galvenokārt mainās Latvijas apkārtnē. Citviet saglabāti arī 1898. gada orientieri.</p>
+  <p>Nosaukumi atspoguļo dažādu karšu valodu un rakstību. Nosaukuma trūkums nenozīmē, ka vieta vēl nepastāvēja. Aplīši rāda vietas, zvaigzne apzīmē Dinaburgas cietoksni. Piekrastē atzīmētas atsevišķas bākas. Krāsainās joslas rāda aptuvenas Baltijas guberņu robežas.</p>
+  <p>Brūnās līnijas rāda šoseju un agrāko pasta ceļu (pārtraukta līnija), sarkanās – dzelzceļus. Atlasīti posmi parādīti shematiski perioda beigās. 1900.–1904. gadam pieejama viena 1900. gada avota karte.</p>
+  <p><a href="https://enciklopedija.lv/skirklis/89593" target="_blank" rel="noopener">Pasta ceļi</a> · <a href="https://www.railwaymuseum.lv/lv/content/dzelzcelu-liniju-latvija-buvniecibas-hronologija" target="_blank" rel="noopener">Dzelzceļi</a> · <a href="https://enciklopedija.lv/skirklis/202455-Daugavpils" target="_blank" rel="noopener">Dinaburga un Dvinska</a></p>
+  <p><a href="https://warszawa.ap.gov.pl/pociag-do-archiwum-train-to-the-archive-english-version/" target="_blank" rel="noopener">Varšavas arhīvs</a> · <a href="https://www.evr.ee/en/about" target="_blank" rel="noopener">Eesti Raudtee</a> · <a href="https://rautatiemuseo.fi/rtm-story/1-524-millimetria/" target="_blank" rel="noopener">Somijas Dzelzceļa muzejs</a> · <a href="README.md" target="_blank" rel="noopener">Metode un avoti</a></p>
+  <small>David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries · Natural Earth · Mapzen Terrain Tiles, EU-DEM, USGS, NOAA. Reljefs un ūdeņi veidoti pēc mūsdienu ģeogrāfiskajiem datiem.</small>
+</dialog>
+<script src="groups.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

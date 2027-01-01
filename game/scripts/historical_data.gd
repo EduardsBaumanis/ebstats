@@ -329,8 +329,13 @@ static func get_city_name(city: Dictionary, year: int) -> String:
 	var names: Dictionary = city["names"]
 	var best_year: int = -9999
 	var best_name: String = String(city["id"])
+	var first_year: int = 9999
 	for y in names.keys():
 		var yi: int = int(y)
+		if yi < first_year: # before the first known name the city keeps that one
+			first_year = yi
+			if best_year == -9999:
+				best_name = String(names[y])
 		if yi <= year and yi >= best_year:
 			best_year = yi
 			best_name = String(names[y])

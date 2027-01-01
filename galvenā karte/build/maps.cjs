@@ -89,18 +89,18 @@ function labels(primaryPlaces) {
     const anchor = tx === box[2] ? 'end' : 'start';
     const ty = box[1] + size * 0.86;
 
-    // Authentic Debes 6-tier population symbology
+    // Authentic Debes 6-tier population symbology (crisp carmine-red & charcoal ink!)
     let sym = '';
     if (tier === 1) {
-      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#ac4f32" stroke="#2d2017" stroke-width="1.15"/><circle cx="${x}" cy="${y}" r="5.1" fill="none" stroke="#2d2017" stroke-width=".6"/>`;
+      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#bd3822" stroke="#1e1510" stroke-width="1.15"/><circle cx="${x}" cy="${y}" r="5.1" fill="none" stroke="#1e1510" stroke-width=".62"/>`;
     } else if (tier === 2) {
-      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#ac4f32" stroke="#2d2017" stroke-width="1.05"/><circle cx="${x}" cy="${y}" r="3.9" fill="none" stroke="#2d2017" stroke-width=".48"/>`;
+      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#bd3822" stroke="#1e1510" stroke-width="1.05"/><circle cx="${x}" cy="${y}" r="3.9" fill="none" stroke="#1e1510" stroke-width=".48"/>`;
     } else if (tier === 3) {
-      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#f9ebce" stroke="#2d2017" stroke-width=".95"/><circle cx="${x}" cy="${y}" r=".75" fill="#2d2017"/>`;
+      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#fbf2de" stroke="#1e1510" stroke-width=".95"/><circle cx="${x}" cy="${y}" r=".78" fill="#1e1510"/>`;
     } else if (tier === 4) {
-      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#f9ebce" stroke="#382a20" stroke-width=".75"/>`;
+      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#fbf2de" stroke="#2d2219" stroke-width=".75"/>`;
     } else {
-      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#3a2c20"/>`;
+      sym = `<circle cx="${x}" cy="${y}" r="${radius}" fill="#2b2118"/>`;
     }
 
     // Underline governorate capitals per Debes ZEICHENERKLÄRUNG!
@@ -158,8 +158,8 @@ function routes(end) {
   }
   if (end >= 1835) out += '<path stroke="#825f3e" stroke-width="1.25" d="M1160 104L1142 298 1019 455 1011 508 980 566 970 620 940 666 868 769 833 799 763 963"/>';
   for (const [year, title, d, narrow] of rail.filter(r => r[0] <= end)) {
-    const ink = year > end - 5 ? '#b32c16' : '#85382a';
-    out += `<g><title>${year} · ${title}</title><path d="${d}" stroke="${ink}" stroke-width="${narrow ? 1.55 : 2.2}"/><path d="${d}" stroke="#f7e3c3" stroke-width=".72" ${narrow ? 'stroke-dasharray="2 2"' : ''}/></g>`;
+    const ink = year > end - 5 ? '#c62414' : '#9c2c20';
+    out += `<g><title>${year} · ${title}</title><path d="${d}" stroke="${ink}" stroke-width="${narrow ? 1.55 : 2.2}"/><path d="${d}" stroke="#fbf0d9" stroke-width=".72" ${narrow ? 'stroke-dasharray="2 2"' : ''}/></g>`;
   }
   if (end >= 1810) out += `<path transform="translate(862 761)" d="M0 -5L2 -2 5 -2 4 1 5 4 1 3 -2 5 -3 2 -6 0 -3 -2 -3 -5Z" stroke="#43281c" stroke-width=".9" fill="${end < 1833 ? 'none' : '#a34c29'}"/>`;
   for (const [year, x, y, name] of [[1814, 446, 492, 'Oviši'], [1879, 417, 548, 'Užava'], [1884, 468, 488, 'Miķeļtornis'], [1884, 526, 458, 'Kolka']]) {
@@ -177,13 +177,13 @@ function geography(gulf, courland, livonia) {
   if (gulf === 'Gulf of Livonia') mid = 2;
   const water = (x, y, n, angle, size, spacing) =>
     `<text x="${x}" y="${y}" transform="rotate(${angle} ${x} ${y})" font-size="${size}" letter-spacing="${spacing}">${esc(n)}</text>`;
-  return `<g text-anchor="middle" fill="#3a524d" font-style="italic">
+  return `<g text-anchor="middle" fill="#2f5266" font-style="italic">
   ${water(342, 480, 'OSTSEE', -74, 22, 20)}
   ${water(837, 145, 'FINNISCHER MEERBUSEN', -6, 11, 3.2)}
   ${water(930, 302, 'Peipus', -14, 10, 1)}
   ${water(606, 487, words.slice(0, mid).join(' '), 1, 11, 1.65)}
   ${water(608, 506, words.slice(mid).join(' '), 1, 11, 1.65)}
-  </g><g text-anchor="middle" font-size="12" opacity=".72" letter-spacing="4.5" font-weight="bold">
+  </g><g text-anchor="middle" font-size="12" opacity=".76" letter-spacing="4.5" font-weight="bold">
   ${courland ? water(528, 613, courland.toUpperCase(), 7, 11.5, 4.5) : ''}
   ${livonia ? water(792, 428, livonia.toUpperCase(), -8, 11.5, 4.5) : ''}
   </g>`;
@@ -217,8 +217,13 @@ function makeMap(row, i) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5800" height="7662" viewBox="10 7 1450 1915.5">
 <title>West-Russland · ${period} · rekonstrukcija</title>
 <desc>${esc(subtitle)}. Avotu kartes — ${years.join(', ')}. Vietvārdu izlase. Satiksmes shēma perioda beigās (${routesLegend}). Ģeogrāfiskais pamats — Natural Earth, Mapzen Terrain Tiles, EU-DEM, USGS. Lapas paraugs — David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries, 8002.062.</desc>
-<style>text{font-family:Georgia,'Times New Roman',serif}.towns text{paint-order:stroke;stroke:#f1e6d0;stroke-width:1.45;stroke-linejoin:round}</style>
-<g fill="#2b2118">
+<style>
+text{font-family:'P052','Palatino Linotype','Book Antiqua','Noto Serif Display',serif}
+.towns text{font-family:'P052','Noto Serif Display',serif;paint-order:stroke;stroke:#f7efe0;stroke-width:1.45;stroke-linejoin:round}
+.legend-box text,.scale-box text{font-family:'P052','Palatino Linotype',serif}
+.compass-rose text,.region-titles text{font-family:'Noto Serif Display','P052',serif}
+</style>
+<g fill="#1c1510">
 ${base}
 ${politicalBorders(end)}
 ${forestsAndPeaks()}

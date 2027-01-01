@@ -7,21 +7,21 @@
 <style>
   * { box-sizing: border-box }
   body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr) auto;
-    font: 14px system-ui, sans-serif; color: #233e39; background: #faf4e6 }
+    font: 14px 'P052', 'Palatino Linotype', 'Book Antiqua', serif; color: #2b2118; background: #f8f1e2 }
   header, nav, footer { display: flex; align-items: center }
   header, footer { justify-content: space-between; padding: 8px 18px; gap: 6px 16px; flex-wrap: wrap }
-  h1 { margin: 0; font: 23px Georgia, serif }
+  h1 { margin: 0; font: 700 24px 'Noto Serif Display', 'P052', serif; letter-spacing: .04em }
   span { color: #943d28 }
   nav { gap: 4px; flex-wrap: wrap }
   button,select { font: inherit; color: inherit; background: transparent; padding: 0 10px; height: 38px;
     border: 1px solid #c6bda8; border-radius: 3px; cursor: pointer }
   button:hover, button[aria-pressed=true] { color: #faf4e6; background: #23443e; border-color: #23443e }
   button:disabled { opacity: .45; cursor: default }
-  #out, #in { font: 22px Georgia, serif; width: 38px }
+  #out, #in { font: 22px 'Noto Serif Display', 'P052', serif; width: 38px }
   #out { margin-left: 12px }
   #scale { width: 65px; padding: 0; font-variant-numeric: tabular-nums }
   canvas { width: 100%; height: 100%; min-height: 0; min-width: 0; display: block; cursor: grab;
-    background: #303b37; touch-action: none; user-select: none }
+    background: #26221d; touch-action: none; user-select: none }
   canvas:active { cursor: grabbing }
   canvas:focus-visible { outline: 2px solid #ad7125; outline-offset: -2px }
   footer { font-size: 13px }
@@ -30,11 +30,11 @@
   #description { flex: 1; min-width: 190px }
   #description a { font-size: 12px }
   select { font-variant-numeric: tabular-nums; background: #fffaf0 }
-  #previous, #next { font: 23px Georgia, serif }
-  dialog { max-width: min(94vw,560px); color: inherit; background: #faf4e6; border: 3px double; padding: 20px; line-height: 1.6 }
-  dialog::backdrop { background: #152621aa }
+  #previous, #next { font: 23px 'Noto Serif Display', 'P052', serif }
+  dialog { max-width: min(94vw,560px); color: inherit; background: #f8f1e2; border: 3px double; padding: 20px; line-height: 1.6 }
+  dialog::backdrop { background: #15120eaa }
   dialog button { float: right }
-  h2 { font: 22px Georgia, serif; margin: 4px 0 14px }
+  h2 { font: 700 22px 'Noto Serif Display', 'P052', serif; margin: 4px 0 14px }
   #sources { display: flex; flex-wrap: wrap; gap: 14px }
   @media(max-width: 1000px) { h1 { display:none } }
   a { color: inherit; text-underline-offset: 3px }

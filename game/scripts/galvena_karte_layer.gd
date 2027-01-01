@@ -5,6 +5,8 @@ extends Node2D
 ## stitched 2x2 tiles) with the active galvenā karte reconstructed period map
 ## (1800-1804 .. 1900-1904) composited cleanly inside the exact 4-corner inner
 ## map frame — matching galvenā karte/index.html seamlessly.
+## The period map is one shared picture of sea, paper and hills with everything else
+## drawn over it as shapes (map_vectors.gd), sharp at any zoom.
 
 const SCAN_W: float = 7412.0
 const SCAN_H: float = 10660.0
@@ -36,12 +38,14 @@ var map_material: ShaderMaterial
 var _base_sprites: Array[Sprite2D] = []
 var _period_poly: Polygon2D
 var _period_cache: Dictionary = {} # folder -> ImageTexture
+var _vectors: Node2D # roads, towns and the rest; null when its files are missing
 
 func _ready() -> void:
 	_setup_material()
 	_load_base_1898_tiles()
 	_load_groups_manifest()
 	_setup_period_polygon()
+	_setup_vectors()
 
 func _setup_material() -> void:
 	var shader: Shader = load("res://shaders/map_color_scheme.gdshader") as Shader
@@ -54,10 +58,12 @@ func _setup_material() -> void:
 		map_material.set_shader_parameter("parchment_age", 0.0)
 		map_material.set_shader_parameter("vignette_strength", 0.0)
 
-func _load_texture_direct(res_path: String) -> Texture2D:
+func _load_texture_direct(res_path: String, mipmaps: bool = false) -> Texture2D:
 	var img: Image = Image.new()
 	var abs_path: String = ProjectSettings.globalize_path(res_path)
-	if img.load(abs_path) == OK:
+	if FileAccess.file_exists(abs_path) and img.load(abs_path) == OK: # not there in an exported game
+		if mipmaps:
+			img.generate_mipmaps()
 		return ImageTexture.create_from_image(img)
 	if ResourceLoader.exists(res_path):
 		return load(res_path) as Texture2D
@@ -134,6 +140,20 @@ func _setup_period_polygon() -> void:
 	_period_poly.visible = false
 	add_child(_period_poly)
 
+func _setup_vectors() -> void:
+	var tex: Texture2D = _load_texture_direct("res://assets/maps/base_map.webp", true)
+	var node: Node2D = preload("res://scripts/map_vectors.gd").new()
+	var font: Font = preload("res://scripts/game_font.gd").create()
+	if tex == null or not node.setup(Rect2(FRAME_X, FRAME_Y, FRAME_W, FRAME_H), _period_poly.polygon, font):
+		node.free()
+		return
+	_vectors = node
+	_vectors.z_index = 2
+	_vectors.visible = false
+	add_child(_vectors)
+	_period_poly.texture = tex
+	_apply_period_uvs(tex)
+
 func _apply_period_uvs(tex: Texture2D) -> void:
 	if tex == null or _period_poly == null:
 		return
@@ -157,12 +177,9 @@ func folder_for_year(year: int) -> String:
 
 func set_year(year: int) -> void:
 	var folder: String = folder_for_year(year)
-	if show_original_1898 or folder == "":
-		current_period_folder = ""
-		if _period_poly != null:
-			_period_poly.visible = false
-		return
-	set_period_folder(folder)
+	if _vectors != null:
+		_vectors.set_year(year)
+	set_period_folder("" if show_original_1898 else folder)
 
 func set_period_folder(folder: String) -> void:
 	if _period_poly == null:
@@ -170,8 +187,17 @@ func set_period_folder(folder: String) -> void:
 	if folder == "" or show_original_1898:
 		current_period_folder = ""
 		_period_poly.visible = false
+		if _vectors != null:
+			_vectors.visible = false
 		return
 	if folder == current_period_folder and _period_poly.visible:
+		return
+
+	if _vectors != null and _vectors.has_period(folder):
+		current_period_folder = folder
+		_vectors.show_period(folder)
+		_vectors.visible = true
+		_period_poly.visible = true
 		return
 
 	var tex: Texture2D = null
@@ -200,7 +226,14 @@ func set_show_original_1898(orig: bool, year: int) -> void:
 	show_original_1898 = orig
 	set_year(year)
 
+## Lightning along the telegraph wires to a place on the map, for as long as the map has any.
+func send_telegram(to: Vector2) -> void:
+	if _vectors != null:
+		_vectors.send_telegram(to)
+
 func set_scheme_params(scheme_a: int, scheme_b: int, blend_t: float) -> void:
+	if _vectors != null:
+		_vectors.set_scheme_params(scheme_a, scheme_b, blend_t)
 	if map_material != null:
 		map_material.set_shader_parameter("scheme_a", scheme_a)
 		map_material.set_shader_parameter("scheme_b", scheme_b)

@@ -21,6 +21,7 @@
   }
   function carry(href) {
     var m = /^(\d{4}\.html)(#s[123])?/.exec(href);
+    if (location.protocol === 'file:' && /^cilveki\/index\.html\?gads=\d{4}$/.test(href)) return href + '#i=' + state.r + '.' + state.t + '.' + state.s;
     if (!m || location.protocol !== 'file:' || +m[1].slice(0, 4) === YEAR) return href;
     return m[1] + (m[2] || '#') + (m[2] ? '&' : '') + 'i=' + state.r + '.' + state.t + '.' + state.s;
   }

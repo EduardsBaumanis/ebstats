@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/map_world.gd" id="2_world"]
 [ext_resource type="Script" path="res://scripts/map_camera.gd" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/story/story.gd" id="4_story"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -22,3 +23,6 @@ script = ExtResource("2_world")
 [node name="MapCamera" type="Camera2D" parent="."]
 position = Vector2(2052, 2236)
 script = ExtResource("3_cam")
+
+[node name="Story" type="CanvasLayer" parent="."]
+script = ExtResource("4_story")

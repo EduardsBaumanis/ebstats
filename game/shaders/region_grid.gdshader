@@ -1,12 +1,14 @@
 shader_type canvas_item;
 
-// High-performance GPU real geographic regions shader (3,882 official regions; 589 Latvian pagasti & pilsētas).
-// Renders organic parish/town/commune/district boundaries, dynamic faction borders, hover glow,
-// and pulsing selection highlight in ONE single draw call at 120+ FPS.
+// Real geographic regions (3,655 parishes, towns, communes and districts) in one draw call.
+//
+// The id texture (tools/smooth_regions.cjs) holds for each pixel its region, the region across the
+// nearest border, and the distance to that border. Blending the distances of the four nearest pixels
+// gives a smooth border at any zoom, and every line below has a width in screen pixels.
 
-uniform sampler2D region_id_tex : filter_nearest, repeat_disable;
-uniform sampler2D land_mask_tex : filter_linear, repeat_disable;
-uniform sampler2D region_state_tex : filter_nearest, repeat_disable; // 256x32 RG8: R=province(1..12), G=override_faction(0..13)
+uniform sampler2D region_id_tex : filter_nearest, repeat_disable;    // R + low G = region, B + high G = neighbour, A = distance
+uniform sampler2D land_mask_tex : filter_linear, repeat_disable;     // distance to the coast, land above the middle
+uniform sampler2D region_state_tex : filter_nearest, repeat_disable; // 256x32 RGB8: R=province(1..12), G=override_faction(0..13), B=tone
 uniform sampler2D palette_tex : filter_nearest, repeat_disable;      // 16x2 RGBA8: row 0=province colors, row 1=override faction colors
 
 uniform vec2 tex_size = vec2(2532.0, 3348.0);
@@ -16,117 +18,139 @@ uniform float overlay_opacity = 0.68;
 uniform float net_opacity = 0.52;
 uniform float cam_zoom = 0.52;
 uniform float time_sec = 0.0;
-uniform vec4 net_color = vec4(0.16, 0.14, 0.12, 1.0);
+uniform vec4 net_color = vec4(0.30, 0.21, 0.13, 1.0);
+uniform vec4 select_color = vec4(0.76, 0.42, 0.08, 1.0);
 uniform bool show_regions = true;
 uniform bool show_net = true;
 
-int fetch_rid(ivec2 c, ivec2 sz) {
-	if (c.x < 0 || c.y < 0 || c.x >= sz.x || c.y >= sz.y) {
-		return 0;
-	}
-	vec4 raw = texelFetch(region_id_tex, c, 0);
-	int lo = int(floor(raw.r * 255.0 + 0.5));
-	int hi = int(floor(raw.g * 255.0 + 0.5));
-	return lo + (hi << 8);
+const float RANGE = 4.0; // texels; the largest distance the textures hold
+
+ivec4 state_of(int rid) {
+	return ivec4(texelFetch(region_state_tex, ivec2(rid & 255, rid >> 8), 0) * 255.0 + 0.5);
 }
 
-int fetch_owner(int rid) {
-	if (rid <= 0) {
-		return 0;
+int owner_of(ivec4 st) {
+	return (st.g > 0) ? (100 + st.g) : st.r;
+}
+
+vec4 color_of(ivec4 st) {
+	vec4 c = (st.g > 0)
+		? texelFetch(palette_tex, ivec2(clamp(st.g, 0, 15), 1), 0)
+		: texelFetch(palette_tex, ivec2(clamp(st.r, 0, 15), 0), 0);
+	// Subtle tonal variation (+/- 5.5%) so adjacent parishes are distinct
+	return vec4(clamp(c.rgb + vec3((float(st.b) / 255.0 - 0.5) * 0.11), 0.0, 1.0), c.a);
+}
+
+// Lay a colour over what is there
+void lay(inout vec4 under, vec3 c, float a) {
+	float sum = a + under.a * (1.0 - a);
+	if (sum > 0.0) {
+		under.rgb = (c * a + under.rgb * under.a * (1.0 - a)) / sum;
 	}
-	vec4 st = texelFetch(region_state_tex, ivec2(rid & 255, rid >> 8), 0);
-	int prov = int(floor(st.r * 255.0 + 0.5));
-	int ov = int(floor(st.g * 255.0 + 0.5));
-	return (ov > 0) ? (100 + ov) : prov;
+	under.a = sum;
+}
+
+// Cover of a line along a border, `e` screen pixels away, `w` wide
+float line(float e, float w) {
+	return clamp(w * 0.5 + 0.5 - e, 0.0, 1.0);
 }
 
 void fragment() {
-	vec2 uv = UV;
-	float mask = texture(land_mask_tex, uv).r;
-	if (mask < 0.08) {
+	vec2 p = UV * tex_size;
+	float px = max(length(dFdx(p)), 0.0001); // texels in one screen pixel
+	float coast = (texture(land_mask_tex, UV).r * 255.0 - 127.5) / 127.0 * RANGE;
+	float cover = clamp(coast / px + 0.5, 0.0, 1.0);
+	if (cover <= 0.0) {
 		discard;
 	}
 
-	ivec2 sz = ivec2(tex_size);
-	ivec2 ic = clamp(ivec2(floor(uv * tex_size)), ivec2(0), sz - ivec2(1));
-	vec4 raw = texelFetch(region_id_tex, ic, 0);
-	int rid = int(floor(raw.r * 255.0 + 0.5)) + (int(floor(raw.g * 255.0 + 0.5)) << 8);
+	// The four nearest texels: region, neighbour, weighted distance
+	vec2 q = p - 0.5;
+	ivec2 base = ivec2(floor(q));
+	vec2 f = q - floor(q);
+	ivec2 top = ivec2(tex_size) - ivec2(1);
+	ivec4 t0 = ivec4(texelFetch(region_id_tex, clamp(base, ivec2(0), top), 0) * 255.0 + 0.5);
+	ivec4 t1 = ivec4(texelFetch(region_id_tex, clamp(base + ivec2(1, 0), ivec2(0), top), 0) * 255.0 + 0.5);
+	ivec4 t2 = ivec4(texelFetch(region_id_tex, clamp(base + ivec2(0, 1), ivec2(0), top), 0) * 255.0 + 0.5);
+	ivec4 t3 = ivec4(texelFetch(region_id_tex, clamp(base + ivec2(1, 1), ivec2(0), top), 0) * 255.0 + 0.5);
+	ivec4 ids = ivec4(t0.r, t1.r, t2.r, t3.r) + (ivec4(t0.g, t1.g, t2.g, t3.g) & ivec4(15)) * 256;
+	ivec4 others = ivec4(t0.b, t1.b, t2.b, t3.b) + (ivec4(t0.g, t1.g, t2.g, t3.g) >> ivec4(4)) * 256;
+	vec4 w = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y);
+	vec4 wd = w * vec4(float(t0.a - 1), float(t1.a - 1), float(t2.a - 1), float(t3.a - 1)) / 254.0 * RANGE;
+
+	// The region with the largest share owns the pixel; the lead over the next one is the distance
+	int rid = 0;
+	int next = 0;
+	float s1 = -1.0;
+	float s2 = -1.0;
+	for (int k = 0; k < 4; k++) {
+		int id = ids[k];
+		float s = dot(wd, vec4(float(ids.x == id), float(ids.y == id), float(ids.z == id), float(ids.w == id)));
+		if (id == rid || id == next) {
+			continue;
+		}
+		if (s > s1) {
+			next = rid;
+			s2 = s1;
+			rid = id;
+			s1 = s;
+		} else if (s > s2) {
+			next = id;
+			s2 = s;
+		}
+	}
 	if (rid <= 0) {
 		discard;
 	}
+	if (next == 0) { // all four are the same region: the neighbour is the one noted nearest to here
+		int k = (f.x > 0.5 ? 1 : 0) + (f.y > 0.5 ? 2 : 0);
+		next = others[k];
+	}
+	float dist = s1 - max(s2, 0.0);
+	float e = (next == 0 || dist > RANGE * 0.97) ? 1000.0 : dist / px;
 
-	vec4 st = texelFetch(region_state_tex, ivec2(rid & 255, rid >> 8), 0);
-	int prov = int(floor(st.r * 255.0 + 0.5));
-	int ov = int(floor(st.g * 255.0 + 0.5));
-	int owner = (ov > 0) ? (100 + ov) : prov;
+	ivec4 st = state_of(rid);
+	vec4 col = color_of(st);
+	bool other_owner = false;
+	if (next > 0) {
+		ivec4 st2 = state_of(next);
+		other_owner = owner_of(st2) != owner_of(st);
+		col = mix(col, color_of(st2), clamp(0.5 - e, 0.0, 0.5));
+	}
+	col.a = show_regions ? col.a * overlay_opacity : 0.0;
 
-	vec4 base_col = (ov > 0)
-		? texelFetch(palette_tex, ivec2(clamp(ov, 0, 15), 1), 0)
-		: texelFetch(palette_tex, ivec2(clamp(prov, 0, 15), 0), 0);
-
-	// Subtle organic per-region tonal variation (+/- 5.5%) so adjacent parishes are clearly distinct
-	float micro = (raw.b - 0.5) * 0.11;
-	vec3 rgb = clamp(base_col.rgb + vec3(micro), 0.0, 1.0);
-	float fill_a = show_regions ? (base_col.a * overlay_opacity) : 0.0;
-
-	// Zoom-adaptive border sampling step (keeps organic borders crisp at every zoom level)
-	int step_px = clamp(int(floor(0.85 / max(cam_zoom, 0.15) + 0.5)), 1, 3);
-	int id_l = fetch_rid(ic + ivec2(-step_px, 0), sz);
-	int id_r = fetch_rid(ic + ivec2(step_px, 0), sz);
-	int id_u = fetch_rid(ic + ivec2(0, -step_px), sz);
-	int id_d = fetch_rid(ic + ivec2(0, step_px), sz);
-
-	bool is_sub_border = (id_l != rid && id_l > 0) || (id_r != rid && id_r > 0) || (id_u != rid && id_u > 0) || (id_d != rid && id_d > 0);
-	bool is_any_edge = (id_l != rid) || (id_r != rid) || (id_u != rid) || (id_d != rid);
-
-	bool is_pol_border = false;
-	if (is_sub_border) {
-		int o_l = fetch_owner(id_l);
-		int o_r = fetch_owner(id_r);
-		int o_u = fetch_owner(id_u);
-		int o_d = fetch_owner(id_d);
-		is_pol_border = (o_l > 0 && o_l != owner) || (o_r > 0 && o_r != owner) || (o_u > 0 && o_u != owner) || (o_d > 0 && o_d != owner);
+	// Parish and municipality borders: a hairline in ink that fades as the map gets smaller
+	if (show_net) {
+		float near = smoothstep(0.35, 2.0, cam_zoom);
+		lay(col, net_color.rgb, net_opacity * mix(0.20, 0.78, near) * line(e, 1.0));
 	}
 
-	vec4 out_col = vec4(rgb, fill_a);
-
-	// Delicate organic parish / municipality boundary lines
-	if (show_net && is_sub_border) {
-		float zoom_vis = smoothstep(0.16, 0.42, cam_zoom);
-		float na = net_opacity * (0.52 + 0.48 * zoom_vis);
-		out_col.rgb = mix(out_col.rgb, net_color.rgb, clamp(na * 0.78, 0.0, 0.80));
-		out_col.a = max(out_col.a, na * 0.68);
+	// Borders between provinces and painted areas
+	if (show_regions && other_owner && overlay_opacity > 0.02) {
+		lay(col, mix(color_of(st).rgb * 0.36, net_color.rgb, 0.5), min(0.85, 0.02 + overlay_opacity * 1.05) * line(e, 1.5));
 	}
 
-	// Stronger political / painted territory borders (auto-wraps custom painted parishes!)
-	if (show_regions && is_pol_border && overlay_opacity > 0.02) {
-		vec3 bcol = base_col.rgb * 0.36;
-		out_col.rgb = mix(out_col.rgb, bcol, 0.88);
-		out_col.a = max(out_col.a, min(0.94, overlay_opacity * 0.98));
+	// Region under the cursor
+	if (hover_region_num > 0 && hover_region_num != selected_region_num) {
+		float he = (rid == hover_region_num) ? min(e, max(coast, 0.0) / px) : ((next == hover_region_num) ? e : 1000.0);
+		if (rid == hover_region_num) {
+			lay(col, vec3(1.0, 0.97, 0.84), 0.20);
+		}
+		lay(col, net_color.rgb, 0.60 * line(he, 1.4));
 	}
 
-	// Hovered real geographic region highlight (exact organic shape + crisp outline!)
-	if (hover_region_num > 0 && rid == hover_region_num) {
-		float h_edge = is_any_edge ? 1.0 : 0.0;
-		out_col.rgb = mix(out_col.rgb, vec3(1.0, 0.97, 0.82), 0.32 + 0.56 * h_edge);
-		out_col.a = max(out_col.a, 0.50 + 0.44 * h_edge);
+	// Selected region: a light tint, a soft edge inside, and a line
+	if (selected_region_num > 0) {
+		float pulse = 0.86 + 0.14 * sin(time_sec * 2.6);
+		float inside = min(dist, max(coast, 0.0));
+		float se = (rid == selected_region_num) ? min(e, max(coast, 0.0) / px) : ((next == selected_region_num) ? e : 1000.0);
+		if (rid == selected_region_num) {
+			float glow = 1.0 - smoothstep(0.0, min(9.0 * px, RANGE * 0.9), inside);
+			lay(col, select_color.rgb, 0.12 + 0.26 * glow * pulse);
+		}
+		lay(col, select_color.rgb, 0.95 * line(se, 2.2));
 	}
 
-	// Selected real geographic region highlight (exact organic shape + bold pulsing gold border!)
-	if (selected_region_num > 0 && rid == selected_region_num) {
-		int s2 = step_px * 2;
-		bool thick_edge = is_any_edge
-			|| (fetch_rid(ic + ivec2(-s2, 0), sz) != rid)
-			|| (fetch_rid(ic + ivec2(s2, 0), sz) != rid)
-			|| (fetch_rid(ic + ivec2(0, -s2), sz) != rid)
-			|| (fetch_rid(ic + ivec2(0, s2), sz) != rid);
-		float pulse = 0.78 + 0.22 * sin(time_sec * 4.5);
-		vec3 gold = vec3(1.0, 0.86, 0.22);
-		float edge_w = thick_edge ? 1.0 : 0.0;
-		out_col.rgb = mix(out_col.rgb, gold, 0.38 * pulse + 0.60 * edge_w);
-		out_col.a = max(out_col.a, 0.58 * pulse + 0.40 * edge_w);
-	}
-
-	out_col.a *= mask;
-	COLOR = out_col;
+	col.a *= cover;
+	COLOR = col;
 }

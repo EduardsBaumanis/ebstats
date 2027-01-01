@@ -178,9 +178,17 @@ With the ten-year return, the careful planner usually needs about 4 or 5 attempt
 
 An acquaintance is listed as useful until the year of their quest. To add a quest, give the scene an option `c` in `lapas/v/`, and give that option `?name` in `statistika.txt`.
 
+## In the game
+
+The Godot project in `game/` plays the same story on the map: time runs month by month, and every scene and conversation has its own month and place. How that works is described in [game/scripts/story/README.md](../game/scripts/story/README.md). The texts and numbers come from the same source, but the game has its own copy, made by `python3 lapas/spele.py` in the recipe folder. A game saved in the browser and one saved in Godot are separate.
+
 ## Characters
 
 The folder `cilveki/` holds 508 separate pictures with a transparent background. A file name is the person, the year from which they look like that, and what is different in this one: `andrejs-1817-ziema-maks.webp` is Andrejs as he looks from 1817, in winter clothes, with a purse. `andrejs2` is the younger Andrejs. Names without a year, such as `barons1`, are people outside the family.
+
+[cilveki/index.html](cilveki/index.html) describes everyone: 43 people of the family and the farm, 78 others with a picture, and 6 who only speak in a conversation. Each has one to three of 30 traits, and choosing a trait shows who has it. The traits describe people and do not change the statistics. Every description is a backstory that ends where the person enters the story, so the page gives away nothing that happens later. The groups follow the story's order.
+
+"Ģimene" in the bar of a story page opens the same page with only the family members who have appeared up to that year, for example `cilveki/index.html?gads=1845`. "Rādīt visus" shows everyone, and the link at the top leads back to the year.
 
 - Everyone looks to the right. The pages mirror those who stand on the right.
 - Family members keep the same face for life. Hair turns grey and clothes change with age.

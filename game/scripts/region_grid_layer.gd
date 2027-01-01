@@ -6,7 +6,9 @@ extends Node2D
 ## 78 Estonian municipalities, plus Belarusian/Russian/Ukrainian/Swedish/Finnish districts).
 ##
 ## Renders all 3,882 organic regions in ONE GPU draw call via region_grid.gdshader,
-## with O(1) CPU click hit-testing directly from geo_regions_id.png (2532x3348).
+## with O(1) CPU click hit-testing directly from geo_regions_smooth.png (2532x3348).
+## That image and land_edge.png hold distances to the borders and the coast, so that the shader
+## can draw smooth lines; tools/smooth_regions.cjs makes both.
 
 const STATE_TEX_W: int = 256
 const STATE_TEX_H: int = 32 # 8,192 region slots
@@ -54,6 +56,7 @@ const BUCKET_SIZE: float = 250.0
 var _id_img: Image
 var _id_tex: ImageTexture
 var _mask_tex: ImageTexture
+var _mask_img: Image
 var _state_img: Image
 var _state_tex: ImageTexture
 var _palette_img: Image
@@ -72,7 +75,7 @@ func _ready() -> void:
 func _load_raw_image(res_path: String) -> Image:
 	var img: Image = Image.new()
 	var abs_path: String = ProjectSettings.globalize_path(res_path)
-	if img.load(abs_path) == OK:
+	if FileAccess.file_exists(abs_path) and img.load(abs_path) == OK: # not there in an exported game
 		return img
 	if ResourceLoader.exists(res_path):
 		var tex: Texture2D = load(res_path) as Texture2D
@@ -104,8 +107,8 @@ func _load_geo_assets() -> void:
 	var fr: Array = md.get("frame", [456.0, 840.0, 3376.0, 4464.0])
 	frame_rect = Rect2(float(fr[0]), float(fr[1]), float(fr[2]), float(fr[3]))
 
-	# Populate regions_meta (keyed by int ID) and build 256x32 GPU state texture (R=province, G=override)
-	_state_img = Image.create(STATE_TEX_W, STATE_TEX_H, false, Image.FORMAT_RG8)
+	# Populate regions_meta (keyed by int ID) and build 256x32 GPU state texture (R=province, G=override, B=tone)
+	_state_img = Image.create(STATE_TEX_W, STATE_TEX_H, false, Image.FORMAT_RGB8)
 	_state_img.fill(Color(0.0, 0.0, 0.0, 1.0))
 
 	regions_meta.clear()
@@ -132,6 +135,7 @@ func _load_geo_assets() -> void:
 			"center": center_v,
 			"bbox": Rect2(float(barr[0]), float(barr[1]), maxf(2.0, float(barr[2]) - float(barr[0])), maxf(2.0, float(barr[3]) - float(barr[1]))),
 			"area_km2": int(rd.get("a", 10)),
+			"tone": float(rd.get("v", 128)) / 255.0,
 		}
 		regions_meta[rid] = entry
 		var bkey: Vector2i = Vector2i(int(floor(center_v.x / BUCKET_SIZE)), int(floor(center_v.y / BUCKET_SIZE)))
@@ -140,7 +144,7 @@ func _load_geo_assets() -> void:
 		var bucket: Array = _spatial_buckets[bkey]
 		bucket.append(rid)
 		if rid > 0 and rid < STATE_TEX_W * STATE_TEX_H:
-			_state_img.set_pixel(rid & 255, rid >> 8, Color(float(p_idx) / 255.0, 0.0, 0.0, 1.0))
+			_state_img.set_pixel(rid & 255, rid >> 8, Color(float(p_idx) / 255.0, 0.0, entry["tone"], 1.0))
 
 	# Sort each spatial bucket by visual label priority (towns & larger Latvian parishes first)
 	for bkey in _spatial_buckets.keys():
@@ -154,21 +158,22 @@ func _load_geo_assets() -> void:
 		)
 	_state_tex = ImageTexture.create_from_image(_state_img)
 
-	_id_img = _load_raw_image("res://assets/maps/geo_regions_id.png")
+	_id_img = _load_raw_image("res://assets/maps/geo_regions_smooth.png")
 	if _id_img == null:
-		push_error("RegionGridLayer: failed to load res://assets/maps/geo_regions_id.png")
+		push_error("RegionGridLayer: failed to load res://assets/maps/geo_regions_smooth.png")
 		return
-	if _id_img.get_format() != Image.FORMAT_RGB8:
-		_id_img.convert(Image.FORMAT_RGB8)
+	if _id_img.get_format() != Image.FORMAT_RGBA8:
+		_id_img.convert(Image.FORMAT_RGBA8)
 	tex_w = _id_img.get_width()
 	tex_h = _id_img.get_height()
 	_id_tex = ImageTexture.create_from_image(_id_img)
 
-	var mask_img: Image = _load_raw_image("res://assets/maps/land_mask.png")
+	var mask_img: Image = _load_raw_image("res://assets/maps/land_edge.png")
 	if mask_img == null:
-		push_error("RegionGridLayer: failed to load res://assets/maps/land_mask.png")
+		push_error("RegionGridLayer: failed to load res://assets/maps/land_edge.png")
 		return
 	_mask_tex = ImageTexture.create_from_image(mask_img)
+	_mask_img = mask_img
 
 	# 16x2 RGBA8 GPU palette lookup: row 0 = province era colors, row 1 = custom override faction colors
 	_palette_img = Image.create(16, 2, false, Image.FORMAT_RGBA8)
@@ -212,13 +217,21 @@ func is_loaded() -> bool:
 # ---------------------------------------------------------------------------
 
 func hit_test_geo_region(world_pos: Vector2) -> int:
-	if not _loaded or not frame_rect.has_point(world_pos):
+	if not _loaded or not frame_rect.has_point(world_pos) or is_sea(world_pos): # regions reach a little into the sea
 		return 0
 	var px: int = clampi(int(floor((world_pos.x - frame_rect.position.x) * float(tex_w) / frame_rect.size.x)), 0, tex_w - 1)
 	var py: int = clampi(int(floor((world_pos.y - frame_rect.position.y) * float(tex_h) / frame_rect.size.y)), 0, tex_h - 1)
 	var col: Color = _id_img.get_pixel(px, py)
-	var rid: int = col.r8 + (col.g8 << 8)
+	var rid: int = col.r8 + ((col.g8 & 15) << 8) # the rest is the neighbour and the distance
 	return rid if regions_meta.has(rid) else 0
+
+## Open sea inside the map frame (lakes count as land here).
+func is_sea(world_pos: Vector2) -> bool:
+	if _mask_img == null or not frame_rect.has_point(world_pos):
+		return false
+	var px: int = clampi(int((world_pos.x - frame_rect.position.x) * float(_mask_img.get_width()) / frame_rect.size.x), 0, _mask_img.get_width() - 1)
+	var py: int = clampi(int((world_pos.y - frame_rect.position.y) * float(_mask_img.get_height()) / frame_rect.size.y), 0, _mask_img.get_height() - 1)
+	return _mask_img.get_pixel(px, py).r < 0.5
 
 func get_region_info(rid: int) -> Dictionary:
 	if regions_meta.has(rid):
@@ -254,6 +267,8 @@ func _make_short_name(full_name: String) -> String:
 	if s.begins_with("gmina "):
 		return s.substr(6)
 	if s.ends_with(" vald"):
+		return s.substr(0, s.length() - 5)
+	if s.ends_with(" linn"):
 		return s.substr(0, s.length() - 5)
 	if s.ends_with(" District"):
 		return s.substr(0, s.length() - 9)
@@ -331,7 +346,7 @@ func rebuild_override_texture(geo_overrides: Dictionary, year: int) -> void:
 					fac = String(entry["faction"])
 			if fac != "":
 				fidx = int(_faction_to_idx.get(fac, 13))
-		_state_img.set_pixel(rid_i & 255, rid_i >> 8, Color(float(p_idx) / 255.0, float(fidx) / 255.0, 0.0, 1.0))
+		_state_img.set_pixel(rid_i & 255, rid_i >> 8, Color(float(p_idx) / 255.0, float(fidx) / 255.0, rd["tone"], 1.0))
 	_state_tex.update(_state_img)
 
 func set_region_override_pixel(rid: int, faction_key: String) -> void:
@@ -340,8 +355,11 @@ func set_region_override_pixel(rid: int, faction_key: String) -> void:
 	var rd: Dictionary = regions_meta[rid]
 	var p_idx: int = int(rd["prov_idx"])
 	var fidx: int = int(_faction_to_idx.get(faction_key, 0)) if faction_key != "" else 0
-	_state_img.set_pixel(rid & 255, rid >> 8, Color(float(p_idx) / 255.0, float(fidx) / 255.0, 0.0, 1.0))
+	_state_img.set_pixel(rid & 255, rid >> 8, Color(float(p_idx) / 255.0, float(fidx) / 255.0, rd["tone"], 1.0))
 	_state_tex.update(_state_img)
+
+static func select_color(is_dark: bool) -> Color:
+	return Color(1.0, 0.82, 0.30) if is_dark else Color(0.76, 0.42, 0.08)
 
 func sync_shader_uniforms(
 	show_regions: bool,
@@ -364,5 +382,5 @@ func sync_shader_uniforms(
 	_shader_mat.set_shader_parameter("time_sec", time_sec)
 	_shader_mat.set_shader_parameter("hover_region_num", hover_region_num)
 	_shader_mat.set_shader_parameter("selected_region_num", selected_region_num)
-	var ncol: Color = Color(0.42, 0.78, 0.96, 1.0) if is_dark else Color(0.16, 0.14, 0.12, 1.0)
-	_shader_mat.set_shader_parameter("net_color", ncol)
+	_shader_mat.set_shader_parameter("net_color", Color(0.55, 0.78, 0.92) if is_dark else Color(0.30, 0.21, 0.13))
+	_shader_mat.set_shader_parameter("select_color", select_color(is_dark))

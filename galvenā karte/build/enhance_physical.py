@@ -114,12 +114,12 @@ def enhance_relief_png(orig_b64: str) -> str:
                     hach = 0.76
                 if boosted > 85 and cross == 0:
                     hach *= 1.18
-            final_a = min(210, max(0, int(boosted * hach)))
-            # Deeper sepia-umber on steep Carpathians, warm bistre on gentle uplands
+            final_a = min(215, max(0, int(boosted * hach)))
+            # Rich warm copper-chestnut / burnt-sienna on Carpathians & uplands (zero muddy grey-green!)
             if boosted > 90:
-                opx[x, y] = (74, 46, 22, final_a)
+                opx[x, y] = (112, 58, 24, final_a)
             else:
-                opx[x, y] = (104, 68, 34, final_a)
+                opx[x, y] = (138, 82, 38, final_a)
 
     # Paint authentic engraved horizontal swamp/marsh hatching (Debes Sümpfe!)
     marsh_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -164,11 +164,11 @@ def enhance_relief_png(orig_b64: str) -> str:
                 continue
             phase = (x + offset) % 13
             if phase < 6:
-                a_m = min(135, int(mv * 0.52))
-                ml_px[x, y] = (68, 92, 74, a_m)
+                a_m = min(120, int(mv * 0.44))
+                ml_px[x, y] = (74, 96, 108, a_m)
             elif phase == 8 and (y % 6 == 0):
-                # Subtle marsh reed dot
-                ml_px[x, y] = (64, 82, 62, min(110, int(mv * 0.42)))
+                # Subtle marsh reed dot in warm sepia-slate
+                ml_px[x, y] = (92, 82, 62, min(95, int(mv * 0.36)))
 
     out = Image.alpha_composite(out, marsh_layer)
 
@@ -259,9 +259,9 @@ def build_extra_hydrography() -> str:
     lines = [f'<path d="{path_lonlat(r)}"/>' for r in tributaries]
     canal_svg = []
     for cname, pts in canals:
-        canal_svg.append(f'<path d="{path_lonlat(pts)}" stroke="#35595e" stroke-width=".65" stroke-dasharray="2.4 1.1"/>')
+        canal_svg.append(f'<path d="{path_lonlat(pts)}" stroke="#2c5970" stroke-width=".68" stroke-dasharray="2.4 1.1"/>')
     return (
-        '<g stroke="#44585a" stroke-width=".42" opacity=".78" fill="none" stroke-linejoin="round">'
+        '<g stroke="#385b6d" stroke-width=".44" opacity=".82" fill="none" stroke-linejoin="round">'
         + "".join(lines)
         + "</g>"
         + '<g fill="none" stroke-linejoin="round">'
@@ -285,7 +285,7 @@ def build_bathymetry_and_soundings() -> str:
         [(22.8, 59.4), (24.2, 59.65), (25.8, 59.8), (27.4, 59.9), (28.6, 60.0)],
     ]
     c_paths = "".join(
-        f'<path d="{path_lonlat(c)}" stroke="#5c7e77" stroke-width=".38" stroke-dasharray="1.6 1.8" opacity=".55" fill="none"/>'
+        f'<path d="{path_lonlat(c)}" stroke="#6c8fa0" stroke-width=".38" stroke-dasharray="1.6 1.8" opacity=".52" fill="none"/>'
         for c in contours
     )
 
@@ -307,7 +307,7 @@ def build_bathymetry_and_soundings() -> str:
             s_txt.append(f'<text x="{x}" y="{y}">{val}</text>')
     return (
         c_paths
-        + '<g font-size="5.6" fill="#466660" font-style="italic" opacity=".78" text-anchor="middle">'
+        + '<g font-size="5.6" fill="#446575" font-style="italic" opacity=".78" text-anchor="middle">'
         + "".join(s_txt)
         + "</g>"
     )
@@ -315,7 +315,7 @@ def build_bathymetry_and_soundings() -> str:
 
 def build_physical_labels() -> str:
     """Engraved water, island, marsh and mountain names matching the 1898 Debes sheet."""
-    def lbl(lon, lat, text, angle=0, size=7.5, spacing=0.5, fill="#3b5652", italic=True, weight="normal"):
+    def lbl(lon, lat, text, angle=0, size=7.5, spacing=0.5, fill="#305366", italic=True, weight="normal"):
         x, y = project(lon, lat)
         rot = f' transform="rotate({angle} {x} {y})"' if angle else ""
         sp = f' letter-spacing="{spacing}"' if spacing else ""
@@ -388,13 +388,13 @@ def build_physical_labels() -> str:
         lbl(25.10, 52.10, "Dniepr-Bug-Kanal", 2, 5.2, 0.2, "#355558"),
         lbl(25.72, 52.66, "Oginski-K.", -75, 5.1, 0.2, "#355558"),
         # Iconic Polesia / Pripjet Marshes label (just like orig1898_east.jpg!)
-        lbl(27.35, 51.92, "P r i p j e t - S ü m p f e", -3, 9.2, 2.2, "#46634f", True),
-        lbl(26.85, 51.45, "S  ü  m  p  f  e", 2, 8.2, 2.8, "#46634f", True),
+        lbl(27.35, 51.92, "P r i p j e t - S ü m p f e", -3, 9.2, 2.2, "#4c5d63", True),
+        lbl(26.85, 51.45, "S  ü  m  p  f  e", 2, 8.2, 2.8, "#4c5d63", True),
         # Carpathian & Tatra mountain labels at bottom of sheet
-        lbl(21.45, 49.45, "W e s t - B e s k i d e n", 14, 8.8, 2.4, "#543b24", False, "bold"),
-        lbl(20.08, 49.18, "Hohe Tatra", 8, 7.2, 1.0, "#543b24", True),
-        lbl(23.55, 48.92, "W a l d - K a r p a t h e n", 24, 9.4, 2.8, "#543b24", False, "bold"),
-        lbl(20.85, 50.88, "Poln. Mittelgebirge", 10, 6.2, 0.7, "#5a442d", True),
+        lbl(21.45, 49.45, "W e s t - B e s k i d e n", 14, 8.8, 2.4, "#5c3419", False, "bold"),
+        lbl(20.08, 49.18, "Hohe Tatra", 8, 7.2, 1.0, "#5c3419", True),
+        lbl(23.55, 48.92, "W a l d - K a r p a t h e n", 24, 9.4, 2.8, "#5c3419", False, "bold"),
+        lbl(20.85, 50.88, "Poln. Mittelgebirge", 10, 6.2, 0.7, "#633c1f", True),
     ]
     return '<g text-anchor="middle" opacity=".88">' + "\n".join(items) + "</g>"
 
@@ -420,33 +420,34 @@ def main():
     bathy = build_bathymetry_and_soundings()
     phys_labels = build_physical_labels()
 
-    # Reconstruct upgraded physical.svg.inc keeping #land and graticule verbatim
+    # Reconstruct upgraded physical.svg.inc: authentic pale powder-blue Ostsee, luminous warm ivory paper,
+    # rich copper-chestnut relief hachures, cerulean-slate lakes & crisp slate-blue rivers!
     new_inc = f"""<defs>
 {land_m.group(0)}
-<pattern id="waves" width="6" height="1.8" patternUnits="userSpaceOnUse"><path d="M0 .9H6" stroke="#537d76" stroke-width=".26" opacity=".46"/></pattern>
-<pattern id="papergrain" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".4" fill="#6b5133" opacity=".06"/><circle cx="9" cy="8" r=".35" fill="#4b3822" opacity=".05"/><path d="M0 6H12" stroke="#8b704e" stroke-width=".2" opacity=".04"/></pattern>
+<pattern id="waves" width="6" height="1.9" patternUnits="userSpaceOnUse"><path d="M0 .95H6" stroke="#7c9eab" stroke-width=".25" opacity=".38"/></pattern>
+<pattern id="papergrain" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".4" fill="#7c5b36" opacity=".055"/><circle cx="9" cy="8" r=".35" fill="#593f22" opacity=".045"/><path d="M0 6H12" stroke="#967750" stroke-width=".2" opacity=".035"/></pattern>
 </defs>
-<rect width="1460" height="1950" fill="#c8dad0"/>
+<rect width="1460" height="1950" fill="#d5e1e4"/>
 <rect width="1460" height="1950" fill="url(#waves)"/>
 {bathy}
-<g fill="none" stroke="#6a8f85">
-<use href="#land" stroke-width="28" opacity=".13"/>
-<use href="#land" stroke-width="18" opacity=".18"/>
-<use href="#land" stroke-width="11" opacity=".24"/>
-<use href="#land" stroke-width="5.5" opacity=".32"/>
-<use href="#land" stroke-width="2.4" opacity=".42"/>
+<g fill="none" stroke="#85a4b0">
+<use href="#land" stroke-width="26" opacity=".12"/>
+<use href="#land" stroke-width="16" opacity=".18"/>
+<use href="#land" stroke-width="9.5" opacity=".24"/>
+<use href="#land" stroke-width="4.8" opacity=".32"/>
+<use href="#land" stroke-width="2.0" opacity=".42"/>
 </g>
-<use href="#land" fill="#f1e6d0" stroke="#3c3024" stroke-width=".85"/>
+<use href="#land" fill="#f7efe0" stroke="#362a1e" stroke-width=".85"/>
 <use href="#land" fill="url(#papergrain)"/>
 <image href="data:image/png;base64,{new_relief_b64}" width="1460" height="1950"/>
-<g stroke="#3f5355" fill="none" stroke-linejoin="round">
+<g stroke="#315263" fill="none" stroke-linejoin="round">
 <path stroke-width=".48" d="{rivers_eu_m.group(1)}"/>
 <path stroke-width=".95" d="{rivers_main_m.group(1)}"/>
-<path fill="#a3c2b8" stroke="#3f5557" stroke-width=".58" d="{lakes_m.group(1)}"/>
+<path fill="#9abcc7" stroke="#345668" stroke-width=".58" d="{lakes_m.group(1)}"/>
 </g>
 {extra_hydro}
 {phys_labels}
-<path fill="none" stroke="#5b5244" stroke-width=".45" opacity=".52" d="{grid_m.group(1)}"/>"""
+<path fill="none" stroke="#615648" stroke-width=".42" opacity=".48" d="{grid_m.group(1)}"/>"""
 
     OUT_INC.write_text(new_inc, encoding="utf-8")
     print(f"Wrote upgraded physical.svg.inc ({len(new_inc):,} bytes)")

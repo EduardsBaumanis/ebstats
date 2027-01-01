@@ -12,61 +12,12 @@ shader_type canvas_item;
 // 4 = Modern Cartographic (Crisp Daylight)
 // 5 = Blueprint Night Ops (Deep Navy & Cyan)
 
-uniform int scheme_a : hint_range(0, 5) = 0;
-uniform int scheme_b : hint_range(0, 5) = 0;
-uniform float blend_t : hint_range(0.0, 1.0) = 0.0;
+#include "map_schemes.gdshaderinc"
+
 uniform float brightness : hint_range(0.6, 1.4) = 1.0;
 uniform float contrast : hint_range(0.6, 1.6) = 1.0;
 uniform float vignette_strength : hint_range(0.0, 0.8) = 0.14;
 uniform float parchment_age : hint_range(0.0, 1.0) = 0.0;
-
-vec3 apply_scheme(vec3 c, int scheme_id) {
-	float luma = dot(c, vec3(0.299, 0.587, 0.114));
-
-	if (scheme_id == 0) {
-		// 0: Original Authentic Galvenā Karte / 1898 Debes Lithograph (zero tint distortion)
-		return clamp(c, 0.0, 1.0);
-	} else if (scheme_id == 1) {
-		// 1: Imperial Sepia
-		vec3 dark_ink = vec3(0.18, 0.12, 0.07);
-		vec3 mid_tone = vec3(0.64, 0.51, 0.34);
-		vec3 paper = vec3(0.95, 0.88, 0.74);
-		vec3 sepia = mix(dark_ink, paper, smoothstep(0.08, 0.92, luma));
-		sepia = mix(sepia, mid_tone, 0.12 * (1.0 - abs(luma * 2.0 - 1.0)));
-		return mix(c, sepia, 0.82);
-	} else if (scheme_id == 2) {
-		// 2: Wartime Tactical (Desaturated Olive/Slate field map so overlays & frontlines pop)
-		vec3 gray = vec3(luma);
-		vec3 desat = mix(c, gray, 0.78);
-		vec3 olive = desat * vec3(0.84, 0.88, 0.80);
-		olive = (olive - 0.5) * 1.16 + 0.5;
-		return clamp(olive, 0.0, 1.0);
-	} else if (scheme_id == 3) {
-		// 3: Soviet Mid-Century Print (Cool pale paper, crisp dark ink)
-		vec3 cool = mix(c, vec3(luma), 0.35);
-		cool *= vec3(0.93, 0.97, 1.01);
-		cool = (cool - 0.5) * 1.12 + 0.5;
-		return clamp(cool, 0.0, 1.0);
-	} else if (scheme_id == 4) {
-		// 4: Modern Cartographic (Bright, clean, elevated color clarity)
-		vec3 sat = mix(vec3(luma), c, 1.32);
-		vec3 clean = sat * vec3(0.98, 1.01, 1.04);
-		clean = (clean - 0.5) * 1.14 + 0.52;
-		return clamp(clean, 0.0, 1.0);
-	} else {
-		// 5: Night Operations / Blueprint
-		float inv = 1.0 - luma;
-		vec3 deep_navy = vec3(0.05, 0.09, 0.16);
-		vec3 mid_blue = vec3(0.11, 0.24, 0.39);
-		vec3 cyan_ink = vec3(0.56, 0.86, 0.98);
-		vec3 bp = mix(deep_navy, mid_blue, smoothstep(0.0, 0.45, inv));
-		bp = mix(bp, cyan_ink, smoothstep(0.45, 0.95, inv));
-		// Subtle sea detection (original sea has higher blue/green than red)
-		float sea_hint = clamp((c.b - c.r) * 4.0, 0.0, 1.0);
-		bp = mix(bp, vec3(0.03, 0.14, 0.26), sea_hint * 0.45);
-		return clamp(bp, 0.0, 1.0);
-	}
-}
 
 void fragment() {
 	vec4 tex = texture(TEXTURE, UV);

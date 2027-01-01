@@ -20,7 +20,7 @@ function compassRose(cx = 342, cy = 252, r = 34) {
   let out = `<g class="compass-rose" transform="translate(${cx} ${cy})">`;
 
   // Ultra-faint radiating navigational rhumb lines across the open Baltic Sea
-  out += '<g stroke="#4a6c66" stroke-width=".32" opacity=".24" stroke-dasharray="3 2">';
+  out += '<g stroke="#4b6e80" stroke-width=".32" opacity=".24" stroke-dasharray="3 2">';
   for (let i = 0; i < 16; i++) {
     const ang = (i * Math.PI) / 8;
     const len = i % 4 === 0 ? 155 : (i % 2 === 0 ? 105 : 68);
@@ -29,9 +29,9 @@ function compassRose(cx = 342, cy = 252, r = 34) {
   out += '</g>';
 
   // Outer engraved double degree ring & 32 fine tick marks
-  out += `<circle r="${(r * 0.86).toFixed(1)}" fill="#e6eee6" fill-opacity=".38" stroke="#3b4d47" stroke-width=".75"/>`;
-  out += `<circle r="${(r * 0.78).toFixed(1)}" fill="none" stroke="#4f645d" stroke-width=".42"/>`;
-  out += `<circle r="${(r * 0.36).toFixed(1)}" fill="#f2e7d0" fill-opacity=".75" stroke="#3b4d47" stroke-width=".55"/>`;
+  out += `<circle r="${(r * 0.86).toFixed(1)}" fill="#edf2f3" fill-opacity=".46" stroke="#364c59" stroke-width=".78"/>`;
+  out += `<circle r="${(r * 0.78).toFixed(1)}" fill="none" stroke="#4d6878" stroke-width=".42"/>`;
+  out += `<circle r="${(r * 0.36).toFixed(1)}" fill="#f7eed9" fill-opacity=".82" stroke="#364c59" stroke-width=".55"/>`;
 
   out += '<g stroke="#3b4d47" stroke-width=".45">';
   for (let i = 0; i < 32; i++) {
@@ -121,10 +121,10 @@ function maritimeRoutesAndShips(end) {
   ];
 
   for (const lane of lanes) {
-    out += `<path d="${pathLL(lane.pts)}" stroke="#42635d" stroke-width=".52" stroke-dasharray="1.4 2.2" fill="none" opacity=".68"/>`;
+    out += `<path d="${pathLL(lane.pts)}" stroke="#3d6175" stroke-width=".52" stroke-dasharray="1.4 2.2" fill="none" opacity=".68"/>`;
     if (lane.label) {
       const [lx, ly] = pt(lane.pts[lane.lidx][0], lane.pts[lane.lidx][1]);
-      out += `<text x="${lx}" y="${ly - 3.5}" transform="rotate(${lane.angle} ${lx} ${ly - 3.5})" font-size="5.3" font-style="italic" fill="#3a5751" opacity=".82" text-anchor="middle">${lane.label}</text>`;
+      out += `<text x="${lx}" y="${ly - 3.5}" transform="rotate(${lane.angle} ${lx} ${ly - 3.5})" font-size="5.3" font-style="italic" fill="#325366" opacity=".84" text-anchor="middle">${lane.label}</text>`;
     }
   }
 
@@ -201,9 +201,9 @@ function maritimeRoutesAndShips(end) {
 function forestsAndPeaks() {
   let out = '<g class="ornaments-land">';
 
-  // Miniature hand-engraved spruce/oak tree cluster SVG helper
+  // Miniature hand-engraved spruce/oak tree cluster SVG helper (warm antique olive-umber!)
   const treeTuft = (x, y, s = 1.0) =>
-    `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -4.8 L2 -1.2 L-2 -1.2 Z M0 -2.6 L2.4 1.2 L-2.4 1.2 Z M0 1.2 V2.5" fill="#63744d" fill-opacity=".46" stroke="#455237" stroke-width=".35"/>`;
+    `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -4.8 L2 -1.2 L-2 -1.2 Z M0 -2.6 L2.4 1.2 L-2.4 1.2 Z M0 1.2 V2.5" fill="#707348" fill-opacity=".42" stroke="#4f4f31" stroke-width=".34"/>`;
 
   // Famous historic 19th-century woodlands of West-Russland
   const woods = [

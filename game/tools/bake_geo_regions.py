@@ -466,6 +466,7 @@ def main():
     VEC_PATH.write_text(json.dumps(vec, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(f"\nDONE! {total_regions:,} real regions ({lv_count} in Latvia), all 49 cities aligned to galvenā karte!", flush=True)
+    print("Now run: node tools/smooth_regions.cjs   (the game draws its borders from what that makes)")
     print("Latvian city checks:", [x for x in city_checks if x[0] in ("riga", "jelgava", "liepaja", "ventspils", "daugavpils", "rezekne", "cesis", "valmiera", "kolka")])
     print("Cities on water:", [x for x in city_checks if x[1] == "WATER"])
 

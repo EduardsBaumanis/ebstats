@@ -48,24 +48,24 @@ function organicPathLL(pts, amp = 2.2) {
 // 1. Period-Accurate Political & Governorate Borders (with Debes Pastel Washes)
 // ---------------------------------------------------------------------------
 
-// Helper to draw a Debes hand-tinted border ribbon (wide translucent wash + crisp dot-dash ink)
-function borderRibbon(d, washColor, washWidth = 6.5, washOpacity = 0.40, isInternational = false) {
+// Helper to draw a Debes hand-tinted border ribbon (luminous chromolithograph wash + crisp dot-dash ink)
+function borderRibbon(d, washColor, washWidth = 7.4, washOpacity = 0.50, isInternational = false) {
   const dash = isInternational ? '3.4 1.2 .7 1.2' : '2.2 1.0 .45 1.0';
-  const inkW = isInternational ? 0.95 : 0.62;
-  const inkCol = isInternational ? '#261e17' : '#4a3d30';
+  const inkW = isInternational ? 1.0 : 0.65;
+  const inkCol = isInternational ? '#1f1712' : '#403328';
   return (
     `<path d="${d}" stroke="${washColor}" stroke-width="${washWidth}" opacity="${washOpacity}"/>` +
     `<path d="${d}" stroke="${inkCol}" stroke-width="${inkW}" stroke-dasharray="${dash}"/>`
   );
 }
 
-// Double-sided international border (two adjacent pastel washes like Debes 1898!)
-function intlBorder(pts, colorA, colorB, width = 7.8) {
+// Double-sided international border (vivid two-color Debes pastel washes!)
+function intlBorder(pts, colorA, colorB, width = 9.4) {
   const d = pathLL(pts);
   return (
-    `<path d="${d}" stroke="${colorA}" stroke-width="${width}" opacity=".40"/>` +
-    `<path d="${d}" stroke="${colorB}" stroke-width="${(width * 0.56).toFixed(1)}" opacity=".42" stroke-dasharray="10 4"/>` +
-    `<path d="${d}" stroke="#231b14" stroke-width="1.05" stroke-dasharray="3.5 1.3 .8 1.3"/>`
+    `<path d="${d}" stroke="${colorA}" stroke-width="${width}" opacity=".50"/>` +
+    `<path d="${d}" stroke="${colorB}" stroke-width="${(width * 0.54).toFixed(1)}" opacity=".52" stroke-dasharray="11 4"/>` +
+    `<path d="${d}" stroke="#1c1510" stroke-width="1.12" stroke-dasharray="3.5 1.3 .8 1.3"/>`
   );
 }
 
@@ -256,79 +256,100 @@ const B = {
 function politicalBorders(end) {
   let out = '';
 
-  // 1. Always-present core Baltic & Russian governorate internal borders
-  // (Hand-tinted pastel washes like Debes: Kurland/Livland salmon-orange, Russian gouv. rose/sage/ochre)
-  out += borderRibbon(pathLL(B.kurlandLivland), '#c86b52', 5.2, 0.36);
-  out += borderRibbon(pathLL(B.livlandEstland), '#c86b52', 5.0, 0.34);
-  out += borderRibbon(pathLL(B.livlandEast), '#789c6a', 5.2, 0.34);
-  out += borderRibbon(pathLL(B.kurlandKowno), '#789c6a', 5.2, 0.34);
+  // 0. Delicate translucent chromolithographic region tint washes (7-10% opacity!),
+  //    clipped strictly to #land so zero watercolor tint ever bleeds into the sea!
+  const tintPoly = (pts, fill, op = 0.085) =>
+    `<path d="${pathLL(pts)}Z" fill="${fill}" fill-opacity="${op}" stroke="none"/>`;
+
+  let tints = '';
+  // Ostsee-Provinzen warm dusty-coral tint
+  tints += tintPoly([[20.8,56.0],[21.2,57.8],[22.0,59.2],[24.8,59.7],[28.2,59.6],[27.6,58.0],[27.5,57.2],[26.5,55.85],[24.0,56.34]], '#d66c56', 0.085);
+  // Prussia / Germany warm rose-blush tint
+  tints += tintPoly([[16.0,55.2],[18.7,55.0],[20.8,55.6],[21.1,55.92],[22.84,54.63],[22.48,53.68],[20.12,53.15],[18.52,52.66],[17.78,51.82],[19.22,50.08],[17.5,49.8],[16.0,50.2]], '#dc6e78', 0.11);
+  // Galicia / Austria-Hungary warm apricot-ochre tint
+  tints += tintPoly([[18.5,50.1],[19.22,50.08],[21.76,50.68],[24.08,50.50],[26.18,49.55],[26.45,48.1],[18.5,48.1]], '#e38c52', 0.12);
+  // Finland golden-amber tint
+  tints += tintPoly([[20.5,59.7],[25.0,59.9],[29.95,60.15],[30.9,61.8],[20.5,61.8]], '#dfa83e', 0.10);
+  // Sweden warm saffron tint
+  tints += tintPoly([[15.0,57.0],[19.6,57.0],[19.6,61.5],[15.0,61.5]], '#d4a34c', 0.09);
+  // Poland subtle emerald-sage tint (or Duchy of Warsaw / Pre-Tilsit partition)
+  if (end <= 1806) {
+    tints += tintPoly([[18.5,53.2],[23.85,54.55],[23.85,52.32],[21.25,51.86],[19.16,50.28]], '#dc6e78', 0.09);
+    tints += tintPoly([[19.16,50.28],[21.25,51.86],[23.65,52.08],[24.08,50.50],[21.76,50.68]], '#e38c52', 0.10);
+  } else {
+    tints += tintPoly([[17.78,51.82],[18.52,52.66],[20.12,53.15],[22.84,54.63],[23.95,54.22],[22.58,52.66],[23.65,52.08],[24.08,50.50],[21.76,50.68],[19.22,50.08]], '#5e9668', 0.085);
+  }
+  out += `<defs><clipPath id="landClip"><use xlink:href="#land"/></clipPath></defs><g clip-path="url(#landClip)">${tints}</g>`;
+
+  // 1. Rich varied chromolithographic Baltic & Russian governorate borders
+  //    (vermilion-coral Baltics, alternating rose-carmine, ochre-gold, mauve-plum & teal-sage governorates!)
+  out += borderRibbon(pathLL(B.kurlandLivland), '#d45e4a', 6.4, 0.50);
+  out += borderRibbon(pathLL(B.livlandEstland), '#d45e4a', 6.2, 0.48);
+  out += borderRibbon(pathLL(B.livlandEast), '#cf6a58', 6.2, 0.46);
+  out += borderRibbon(pathLL(B.kurlandKowno), '#cf6a58', 6.4, 0.48);
 
   if (end >= 1843) {
-    out += borderRibbon(pathLL(B.kownoWilna), '#c98e6b', 4.8, 0.32);
+    out += borderRibbon(pathLL(B.kownoWilna), '#d69745', 5.8, 0.46);
   }
-  out += borderRibbon(pathLL(B.witebskSouth), '#c98c78', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.witebskNorthPskow), '#8ca67c', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.pskowNorth), '#c89b6e', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.petersburgNowgorod), '#92a88c', 4.6, 0.28);
-  out += borderRibbon(pathLL(B.wilnaGrodno), '#c88b76', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.wilnaMinsk), '#8ca67e', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.grodnoMinsk), '#c8996e', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.minskWolhynien), '#c88472', 4.8, 0.32);
-  out += borderRibbon(pathLL(B.minskMogilew), '#88a47c', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.mogilewSmolensk), '#c99870', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.mogilewTschernigow), '#c88672', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.tschernigowKiew), '#86a27b', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.wolhynienKiew), '#c8996e', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.wolhynienPodolien), '#88a27c', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.podolienKiew), '#c88672', 4.6, 0.30);
-  out += borderRibbon(pathLL(B.kiewPoltawa), '#88a27c', 4.6, 0.30);
+  out += borderRibbon(pathLL(B.witebskSouth), '#c96f7a', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.witebskNorthPskow), '#6a9688', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.pskowNorth), '#d49a48', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.petersburgNowgorod), '#9c789c', 5.4, 0.42);
+  out += borderRibbon(pathLL(B.wilnaGrodno), '#cc6d72', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.wilnaMinsk), '#6f9c7e', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.grodnoMinsk), '#d89b4c', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.minskWolhynien), '#cc6f78', 5.8, 0.46);
+  out += borderRibbon(pathLL(B.minskMogilew), '#9a7898', 5.6, 0.42);
+  out += borderRibbon(pathLL(B.mogilewSmolensk), '#d69a4a', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.mogilewTschernigow), '#cf6c6e', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.tschernigowKiew), '#6b9a84', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.wolhynienKiew), '#d89c4a', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.wolhynienPodolien), '#9b7798', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.podolienKiew), '#cf6c72', 5.6, 0.44);
+  out += borderRibbon(pathLL(B.kiewPoltawa), '#6a9886', 5.6, 0.44);
 
-  // 2. Period-evolving International & Polish/Nordic Borders!
+  // 2. Period-evolving International & Polish/Nordic Borders (vivid Debes double-sided washes!)
   if (end <= 1806) {
-    // 1800-1806: Third Partition borders! Prussia holds Warsaw/Bialystok, Austria holds West Galicia, Sweden holds Finland
-    out += intlBorder(B.prussiaRussia1800, '#d98a86', '#729e74', 8.0);
-    out += intlBorder(B.prussiaAustria1800, '#d98a86', '#dd9e76', 7.6);
-    out += intlBorder(B.austriaRussia1800, '#dd9e76', '#729e74', 8.0);
-    out += intlBorder(B.prussiaAustriaSilesia, '#d98a86', '#dd9e76', 6.8);
-    out += intlBorder(B.swedenRussia1800, '#d9bd72', '#729e74', 7.6);
-    out += borderRibbon(pathLL(B.galiciaHungary), '#d89c78', 4.6, 0.30);
-    out += borderRibbon(pathLL(B.ostWestPreussen), '#d8908a', 4.2, 0.28);
+    out += intlBorder(B.prussiaRussia1800, '#de6f78', '#5b966a', 9.4);
+    out += intlBorder(B.prussiaAustria1800, '#de6f78', '#e48e54', 9.0);
+    out += intlBorder(B.austriaRussia1800, '#e48e54', '#5b966a', 9.4);
+    out += intlBorder(B.prussiaAustriaSilesia, '#de6f78', '#e48e54', 8.0);
+    out += intlBorder(B.swedenRussia1800, '#dda844', '#5b966a', 9.0);
+    out += borderRibbon(pathLL(B.galiciaHungary), '#e08952', 5.4, 0.44);
+    out += borderRibbon(pathLL(B.ostWestPreussen), '#dc727a', 5.0, 0.42);
   } else if (end <= 1814) {
-    // 1807-1814: Napoleonic Duchy of Warsaw + 1809 Grand Duchy of Finland to Russia!
-    out += intlBorder(B.warsawPrussia1807, '#d98a86', '#88a878', 7.8);
-    out += intlBorder(B.bjelostokWest, '#88a878', '#729e74', 7.4);
+    out += intlBorder(B.warsawPrussia1807, '#de6f78', '#689c68', 9.2);
+    out += intlBorder(B.bjelostokWest, '#689c68', '#5b966a', 8.8);
     if (end >= 1809) {
-      out += intlBorder(B.austriaRussia1815, '#dd9e76', '#729e74', 7.8);
-      out += intlBorder(B.finlandRussia1809, '#dfba6e', '#729e74', 7.4);
+      out += intlBorder(B.austriaRussia1815, '#e48e54', '#5b966a', 9.2);
+      out += intlBorder(B.finlandRussia1809, '#e2a83c', '#5b966a', 8.8);
     } else {
-      out += intlBorder(B.prussiaAustria1800, '#88a878', '#dd9e76', 7.4);
-      out += intlBorder(B.austriaRussia1800, '#dd9e76', '#729e74', 7.8);
-      out += intlBorder(B.swedenRussia1800, '#d9bd72', '#729e74', 7.6);
+      out += intlBorder(B.prussiaAustria1800, '#689c68', '#e48e54', 8.8);
+      out += intlBorder(B.austriaRussia1800, '#e48e54', '#5b966a', 9.2);
+      out += intlBorder(B.swedenRussia1800, '#dda844', '#5b966a', 9.0);
     }
-    out += intlBorder(B.prussiaAustriaSilesia, '#d98a86', '#dd9e76', 6.8);
-    out += borderRibbon(pathLL(B.galiciaHungary), '#d89c78', 4.6, 0.30);
-    out += borderRibbon(pathLL(B.ostWestPreussen), '#d8908a', 4.2, 0.28);
+    out += intlBorder(B.prussiaAustriaSilesia, '#de6f78', '#e48e54', 8.0);
+    out += borderRibbon(pathLL(B.galiciaHungary), '#e08952', 5.4, 0.44);
+    out += borderRibbon(pathLL(B.ostWestPreussen), '#dc727a', 5.0, 0.42);
   } else {
-    // 1815-1904: Congress of Vienna international frontiers!
-    out += intlBorder(B.prussiaRussia1815, '#d98a86', '#729e74', 8.2);
-    out += intlBorder(B.austriaRussia1815, '#dd9e76', '#729e74', 8.2);
-    out += intlBorder(B.prussiaAustriaSilesia, '#d98a86', '#dd9e76', 7.0);
-    out += intlBorder(B.finlandRussia1809, '#dfba6e', '#729e74', 7.2);
-    out += borderRibbon(pathLL(B.polandRussiaEast), '#7b9c74', 5.8, 0.36, false);
-    out += borderRibbon(pathLL(B.galiciaHungary), '#d89c78', 4.8, 0.30);
-    out += borderRibbon(pathLL(B.ostWestPreussen), '#d8908a', 4.4, 0.28);
-    out += borderRibbon(pathLL(B.westPreussenPosen), '#d8908a', 4.4, 0.28);
+    out += intlBorder(B.prussiaRussia1815, '#de6f78', '#5b966a', 9.6);
+    out += intlBorder(B.austriaRussia1815, '#e48e54', '#5b966a', 9.6);
+    out += intlBorder(B.prussiaAustriaSilesia, '#de6f78', '#e48e54', 8.2);
+    out += intlBorder(B.finlandRussia1809, '#e2a83c', '#5b966a', 8.6);
+    out += borderRibbon(pathLL(B.polandRussiaEast), '#5a9464', 6.8, 0.48, false);
+    out += borderRibbon(pathLL(B.galiciaHungary), '#e08952', 5.6, 0.44);
+    out += borderRibbon(pathLL(B.ostWestPreussen), '#dc727a', 5.2, 0.42);
+    out += borderRibbon(pathLL(B.westPreussenPosen), '#dc727a', 5.2, 0.42);
 
-    // Free City of Kraków (1815-1846)
     if (end <= 1846) {
       const [kx, ky] = pt(19.95, 50.08);
-      out += `<ellipse cx="${kx}" cy="${ky}" rx="12" ry="7" fill="#e6cf8b" fill-opacity=".28" stroke="#6d5630" stroke-width=".85" stroke-dasharray="1.8 1"/>`;
+      out += `<ellipse cx="${kx}" cy="${ky}" rx="12" ry="7" fill="#ecc45e" fill-opacity=".34" stroke="#6d4e20" stroke-width=".9" stroke-dasharray="1.8 1"/>`;
     }
-    // 10 Vistula / Polish governorate subdivisions (1867+)
     if (end >= 1867) {
-      for (const seg of B.polInternal) {
-        out += borderRibbon(pathLL(seg), '#8ca680', 3.6, 0.26);
-      }
+      const polColors = ['#669a6e', '#cc7a74', '#d49d52', '#6e9688', '#c87e84', '#669a6e', '#d49d52', '#cc7a74', '#6e9688', '#669a6e'];
+      B.polInternal.forEach((seg, idx) => {
+        out += borderRibbon(pathLL(seg), polColors[idx % polColors.length], 4.2, 0.36);
+      });
     }
   }
 
@@ -400,7 +421,7 @@ function politicalBorders(end) {
 
   return (
     '<g fill="none" stroke-linejoin="round" stroke-linecap="round">' + out + '</g>' +
-    '<g text-anchor="middle" fill="#3a2c21" font-weight="bold">' + names + '</g>'
+    '<g class="region-titles" text-anchor="middle" fill="#3a2c21" font-weight="bold">' + names + '</g>'
   );
 }
 
@@ -580,9 +601,9 @@ function extendedRailways(end) {
   for (const [year, title, pts, narrow] of EXTRA_RAIL) {
     if (year > end) continue;
     const d = organicPathLL(pts, 1.9);
-    const ink = year > end - 5 ? '#ad2615' : '#85382a';
-    const w = narrow ? 1.3 : 1.85;
-    out += `<g><title>${year} · ${esc(title)}</title><path d="${d}" stroke="${ink}" stroke-width="${w}"/><path d="${d}" stroke="#f7e3c3" stroke-width=".58"${narrow ? ' stroke-dasharray="2 1.8"' : ''}/></g>`;
+    const ink = year > end - 5 ? '#c62414' : '#9c2c20';
+    const w = narrow ? 1.35 : 1.95;
+    out += `<g><title>${year} · ${esc(title)}</title><path d="${d}" stroke="${ink}" stroke-width="${w}"/><path d="${d}" stroke="#fbf0d9" stroke-width=".58"${narrow ? ' stroke-dasharray="2 1.8"' : ''}/></g>`;
   }
   return '<g fill="none" stroke-linejoin="round">' + out + '</g>';
 }
